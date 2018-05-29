@@ -49,28 +49,28 @@ public class BasicGameApp extends GameApplication {
 
             	player.translateX(5); // move right 5 pixels
             }
-        }, KeyCode.D);
+        }, KeyCode.RIGHT);
 
         input.addAction(new UserAction("Move Left") {
             @Override
             protected void onAction() {
                 player.translateX(-5); // move left 5 pixels
             }
-        }, KeyCode.A);
+        }, KeyCode.LEFT);
 
         input.addAction(new UserAction("Move Up") {
             @Override
             protected void onAction() {
                 player.translateY(-5); // move up 5 pixels
             }
-        }, KeyCode.W);
+        }, KeyCode.UP);
 
         input.addAction(new UserAction("Move Down") {
             @Override
             protected void onAction() {
                 player.translateY(5); // move down 5 pixels
             }
-        }, KeyCode.S);
+        }, KeyCode.DOWN);
     }
 
     @Override
