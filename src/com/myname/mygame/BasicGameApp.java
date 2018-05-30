@@ -12,20 +12,11 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import java.util.Map;
-
+import controller.Controller;
 public class BasicGameApp extends GameApplication {
 
-	private Entity player;
-
-    @Override
-    protected void initSettings(GameSettings settings) {
-
-    	settings.setWidth(600);
-        settings.setHeight(600);
-        settings.setTitle("Basic Game App");
-        settings.setVersion("0.1");
-    }
-
+Controller controller = new Controller();
+Entity player;
     public static void main(String[] args) {
         launch(args);
     }
@@ -34,44 +25,11 @@ public class BasicGameApp extends GameApplication {
     @Override
     protected void initGame() {
         player = Entities.builder()
-                         .at(300, 300)
-                         .viewFromNode(new Rectangle(25, 25, Color.BLUE))
+                         .at(700, 800)
+                         .viewFromNode(new Rectangle(250, 25, Color.BLUE))
                          .buildAndAttach(getGameWorld());
     }
 
-    @Override
-    protected void initInput() {
-        Input input = getInput();
-
-        input.addAction(new UserAction("Move Right") {
-            @Override
-            protected void onAction() {
-
-            	player.translateX(5); // move right 5 pixels
-            }
-        }, KeyCode.RIGHT);
-
-        input.addAction(new UserAction("Move Left") {
-            @Override
-            protected void onAction() {
-                player.translateX(-5); // move left 5 pixels
-            }
-        }, KeyCode.LEFT);
-
-        input.addAction(new UserAction("Move Up") {
-            @Override
-            protected void onAction() {
-                player.translateY(-5); // move up 5 pixels
-            }
-        }, KeyCode.UP);
-
-        input.addAction(new UserAction("Move Down") {
-            @Override
-            protected void onAction() {
-                player.translateY(5); // move down 5 pixels
-            }
-        }, KeyCode.DOWN);
-    }
 
     @Override
     protected void initUI() {
@@ -86,6 +44,18 @@ public class BasicGameApp extends GameApplication {
     protected void initGameVars(Map<String, Object> vars) {
         vars.put("pixelsMoved", 0);
     }
+
+
+	@Override
+	protected void initSettings(GameSettings settings) {
+		settings.setWidth(1600);
+        settings.setHeight(1600);
+        settings.setTitle("JavaMower");
+        settings.setVersion("1.0");
+
+	}
+
+
 
 
 }
