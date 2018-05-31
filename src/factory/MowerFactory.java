@@ -71,7 +71,7 @@ public class MowerFactory implements EntityFactory {
                 .build();
     }
 
-    @SpawnSymbol('0')
+    @SpawnSymbol('R')
     public Entity newRock(SpawnData data) {
         EntityView view = new EntityView(texture("rock.png"));
         view.setTranslateX(2.5);
