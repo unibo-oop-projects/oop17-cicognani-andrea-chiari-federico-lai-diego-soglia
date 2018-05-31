@@ -22,7 +22,7 @@ package model;
 	import collision.ColPlayerWeed;
 	import controller.Controller;
 	import collision.ColPlayerFuel;
-	import factory.Factory; //da cambiare a seconda del nome della classe Factory
+	import factory.MowerFactory; //da cambiare a seconda del nome della classe Factory
 	//import com.almasb.fxglgames.pacman.control.PlayerControl;
 
 	import factory.MowerType;
@@ -123,7 +123,7 @@ package model;
 
 	    @Override
 	    protected void initGame() {
-	        Factory factory = new Factory();
+	        MowerFactory factory = new MowerFactory();
 
 	        //getGameWorld().addEntityFactory(factory);
 
