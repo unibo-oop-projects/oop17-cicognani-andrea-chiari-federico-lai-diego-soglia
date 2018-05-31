@@ -211,20 +211,19 @@ package model;
 
 	    public void rockCut() {
 	    	inc("FUEL_ATM",-10);
-	        inc("weed", -1);
-	        inc("score", +50); //tagliare erba dà punteggio X
+	        inc("score", -50); //tagliare sassi -> malus al punteggio?
 	    }
 
 	    public void weedCut() {
 	    	inc("FUEL_ATM",-5);
 	        inc("weed", -1);
-	        inc("score", +50); //tagliare erba dà punteggio X
+	        inc("score", +25); //tagliare erba dà punteggio X
 	    }
 
 	    public void onFuelPickup() {
 	    	FUEL_ATM = 100;
 	        //inc("weed", -1);
-	        inc("score", +50); //tagliare erba dà punteggio X
+	        inc("score", +50); //prendere fuel dà punteggio X
 	    }
 
 
@@ -241,7 +240,7 @@ package model;
 	        }
 	    }
 
-	    private boolean requestNewGame = false;
+	    private boolean requestNewGame = false;// questa parte va cambiata, si perde solo alla fine del fuel
 
 	    public void onPlayerKilled() {
 	        requestNewGame = true;

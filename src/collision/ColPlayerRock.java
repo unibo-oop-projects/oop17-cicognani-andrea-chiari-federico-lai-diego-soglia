@@ -14,7 +14,7 @@ public class ColPlayerRock extends CollisionHandler {
 	    private JMowerApp app;
 
 	    public ColPlayerRock() {
-	        super(MowerType.PLAYER, MowerType.FUEL);
+	        super(MowerType.PLAYER, MowerType.ROCK);
 
 	        app = (JMowerApp) FXGL.getApp();
 	    }
