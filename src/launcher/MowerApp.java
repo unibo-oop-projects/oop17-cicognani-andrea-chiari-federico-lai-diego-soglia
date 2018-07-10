@@ -3,7 +3,7 @@ package launcher;
 import com.almasb.fxgl.app.ApplicationMode;
 
 import com.almasb.fxgl.app.GameApplication;
-
+import com.almasb.fxgl.entity.Entities;
 import com.almasb.fxgl.entity.Entity;
 
 import com.almasb.fxgl.entity.Level;
@@ -64,7 +64,71 @@ import static com.almasb.fxgl.app.DSLKt.inc;
 
  */
 
-public class MowerApp /*extends GameApplication*/ {
+public class MowerApp extends GameApplication {
+
+
+	private Entity player;
+
+
+	public static void main(String[] args) {
+	    launch(args);
+	}
+
+    @Override
+    protected void initSettings(GameSettings settings) {
+
+    	settings.setWidth(600);
+        settings.setHeight(600);
+        settings.setTitle("Basic Game App");
+        settings.setVersion("0.1");
+
+    }
+
+    @Override
+    protected void initGame() {
+        player = Entities.builder()
+                         .at(300, 300)
+                         //.viewFromNode(new Rectangle(25, 25, Color.BLUE))
+                         //.viewFromTexture("mower.png")
+
+                         .with(new PlayerControl())
+                         .buildAndAttach(getGameWorld());
+    }
+
+
+
+    @Override
+    protected void initInput() {
+        getInput().addAction(new UserAction("Right") {
+            @Override
+            protected void onAction() {
+                player.getComponent(PlayerControl.class).moveRight();
+            }
+        }, KeyCode.D);
+
+        getInput().addAction(new UserAction("Left") {
+            @Override
+            protected void onAction() {
+                player.getComponent(PlayerControl.class).moveLeft();
+            }
+        }, KeyCode.A);
+
+        getInput().addAction(new UserAction("Up") {
+            @Override
+            protected void onAction() {
+                player.getComponent(PlayerControl.class).moveUp();
+            }
+        }, KeyCode.W);
+
+        getInput().addAction(new UserAction("Down") {
+            @Override
+            protected void onAction() {
+                player.getComponent(PlayerControl.class).moveDown();
+            }
+        }, KeyCode.S);
+
+    }
+
 
 
 
