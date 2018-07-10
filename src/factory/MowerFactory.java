@@ -29,7 +29,7 @@ public class MowerFactory implements EntityFactory {
 
     @SpawnSymbol('0')
     public Entity newWeedPatch(SpawnData data) {
-        EntityView view = new EntityView(texture("weed.png"));
+        EntityView view = new EntityView(texture("weedimage.png"));
         view.setTranslateX(2.5);
 
         return Entities.builder()
@@ -58,7 +58,7 @@ public class MowerFactory implements EntityFactory {
 
     @SpawnSymbol('F')
     public Entity newFlowerPatch(SpawnData data) {
-        EntityView view = new EntityView(texture("flower.png"));
+        EntityView view = new EntityView(texture("flowersimage.png"));
         view.setTranslateX(2.5);
 
         return Entities.builder()
@@ -73,12 +73,27 @@ public class MowerFactory implements EntityFactory {
 
     @SpawnSymbol('R')
     public Entity newRock(SpawnData data) {
-        EntityView view = new EntityView(texture("rock.png"));
+        EntityView view = new EntityView(texture("rocksimage.png"));
         view.setTranslateX(2.5);
 
         return Entities.builder()
                 .from(data)
                 .type(MowerType.ROCK)
+                .bbox(new HitBox("Main", BoundingShape.box(40, 40)))
+                .viewFromNodeWithBBox(view)
+                .renderLayer(RenderLayer.BACKGROUND)
+                .with(new CollidableComponent(true))
+                .build();
+    }
+
+    @SpawnSymbol('T')
+    public Entity newTank(SpawnData data) {
+        EntityView view = new EntityView(texture("fuelimage.png"));
+        view.setTranslateX(2.5);
+
+        return Entities.builder()
+                .from(data)
+                .type(MowerType.FUEL)
                 .bbox(new HitBox("Main", BoundingShape.box(40, 40)))
                 .viewFromNodeWithBBox(view)
                 .renderLayer(RenderLayer.BACKGROUND)
