@@ -1,3 +1,14 @@
-/factory/
+/audio/
 /collision/
+/com/
+/controller/
+/entities/
+/factory/
 /model/
+/resources/
+/scoreboard/
+/view/
+/MowerApp.class
+/PacmanApp.class
+/launcher/
+/assets/
