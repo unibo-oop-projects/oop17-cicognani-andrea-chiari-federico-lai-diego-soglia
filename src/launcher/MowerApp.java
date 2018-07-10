@@ -13,14 +13,12 @@ import com.almasb.fxgl.extra.ai.pathfinding.AStarGrid;
 import com.almasb.fxgl.extra.ai.pathfinding.NodeState;
 
 import com.almasb.fxgl.input.UserAction;
-
 import com.almasb.fxgl.parser.text.TextLevelParser;
-
 import com.almasb.fxgl.settings.GameSettings;
 
 import com.almasb.fxgl.ui.UI;
 
-
+import com.almasb.fxgl.entity.TextEntityFactory;
 
 //import com.almasb.fxglgames.pacman.collision.PlayerCoinHandler;
 
@@ -69,6 +67,10 @@ public class MowerApp extends GameApplication {
 
 	private Entity player;
 
+	 public static final int BLOCK_SIZE = 40;
+
+	 public static final int MAP_SIZE = 21;
+
 
 	public static void main(String[] args) {
 	    launch(args);
@@ -77,22 +79,42 @@ public class MowerApp extends GameApplication {
     @Override
     protected void initSettings(GameSettings settings) {
 
-    	settings.setWidth(600);
-        settings.setHeight(600);
+    	settings.setWidth(800);
+        settings.setHeight(800);
         settings.setTitle("Basic Game App");
         settings.setVersion("0.1");
 
     }
 
+    private AStarGrid grid;
+
+    public AStarGrid getGrid() {
+        return grid;
+}
+
     @Override
     protected void initGame() {
-        player = Entities.builder()
-                         .at(300, 300)
-                         //.viewFromNode(new Rectangle(25, 25, Color.BLUE))
-                         //.viewFromTexture("mower.png")
+    	 MowerFactory factory = new MowerFactory();
 
-                         .with(new PlayerControl())
-                         .buildAndAttach(getGameWorld());
+         getGameWorld().addEntityFactory(factory);
+
+        TextLevelParser parser = new TextLevelParser(factory);
+
+         Level level = parser.parse("map.txt");
+         getGameWorld().setLevel(level);
+
+         // init the A* underlying grid and mark nodes where blocks are as not walkable
+         grid = new AStarGrid(MAP_SIZE, MAP_SIZE);
+         getGameWorld().getEntitiesByType(MowerType.WALL)
+                 .stream()
+                 .map(Entity::getPosition)
+                 .forEach(point -> {
+                     int x = (int) point.getX() / BLOCK_SIZE;
+                     int y = (int) point.getY() / BLOCK_SIZE;
+
+                     grid.setNodeState(x, y, NodeState.NOT_WALKABLE);
+ });
+
     }
 
 
@@ -104,28 +126,28 @@ public class MowerApp extends GameApplication {
             protected void onAction() {
                 player.getComponent(PlayerControl.class).moveRight();
             }
-        }, KeyCode.D);
+        }, KeyCode.RIGHT);
 
         getInput().addAction(new UserAction("Left") {
             @Override
             protected void onAction() {
                 player.getComponent(PlayerControl.class).moveLeft();
             }
-        }, KeyCode.A);
+        }, KeyCode.LEFT);
 
         getInput().addAction(new UserAction("Up") {
             @Override
             protected void onAction() {
                 player.getComponent(PlayerControl.class).moveUp();
             }
-        }, KeyCode.W);
+        }, KeyCode.UP);
 
         getInput().addAction(new UserAction("Down") {
             @Override
             protected void onAction() {
                 player.getComponent(PlayerControl.class).moveDown();
             }
-        }, KeyCode.S);
+        }, KeyCode.DOWN);
 
     }
 

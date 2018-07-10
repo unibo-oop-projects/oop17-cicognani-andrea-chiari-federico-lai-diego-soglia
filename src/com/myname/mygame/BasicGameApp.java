@@ -22,13 +22,13 @@ Entity player;
     }
 
 
-    @Override
+ /*   @Override
     protected void initGame() {
         player = Entities.builder()
                          .at(700, 800)
                          .viewFromNode(new Rectangle(250, 25, Color.BLUE))
                          .buildAndAttach(getGameWorld());
-    }
+    }*/
 
 
     @Override

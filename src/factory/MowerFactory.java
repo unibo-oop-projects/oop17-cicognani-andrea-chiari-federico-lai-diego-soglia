@@ -15,7 +15,7 @@ import javafx.util.Duration;
 import static com.almasb.fxgl.app.DSLKt.texture;
 
 
-public class MowerFactory implements EntityFactory {
+public class MowerFactory implements TextEntityFactory{
 
     @SpawnSymbol('1')
     public Entity newWall(SpawnData data) {
@@ -44,7 +44,7 @@ public class MowerFactory implements EntityFactory {
 
     @SpawnSymbol('P')
     public Entity newPlayer(SpawnData data) {
-        Texture view = texture("player.png").toAnimatedTexture(2, Duration.seconds(0.33));
+        Texture view = texture("mowerV2.png").toAnimatedTexture(2, Duration.seconds(0.33));
 
         return Entities.builder()
                 .from(data)
@@ -100,6 +100,25 @@ public class MowerFactory implements EntityFactory {
                 .with(new CollidableComponent(true))
                 .build();
     }
+
+	@Override
+	public int blockHeight() {
+		// TODO Auto-generated method stub
+		return 40;
+	}
+
+	@Override
+	public int blockWidth() {
+		// TODO Auto-generated method stub
+		return 40;
+	}
+
+	@Override
+	public char emptyChar() {
+		// TODO Auto-generated method stub
+		return ' ';
+	}
+
 
 
 }
