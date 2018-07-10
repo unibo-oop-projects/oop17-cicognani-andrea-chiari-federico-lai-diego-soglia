@@ -15,6 +15,8 @@ import javafx.util.Duration;
 import static com.almasb.fxgl.app.DSLKt.texture;
 
 
+import controller.PlayerControl;
+
 public class MowerFactory implements TextEntityFactory{
 
     @SpawnSymbol('1')
@@ -44,7 +46,7 @@ public class MowerFactory implements TextEntityFactory{
 
     @SpawnSymbol('P')
     public Entity newPlayer(SpawnData data) {
-        Texture view = texture("mowerV2.png").toAnimatedTexture(2, Duration.seconds(0.33));
+        Texture view = texture("mower.png").toAnimatedTexture(2, Duration.seconds(0.33));
 
         return Entities.builder()
                 .from(data)
@@ -52,7 +54,7 @@ public class MowerFactory implements TextEntityFactory{
                 .bbox(new HitBox("PLAYER_BODY", new Point2D(2, 2), BoundingShape.box(36, 36)))
                 .viewFromNode(view)
                 .with(new CollidableComponent(true))
-         //      .with(new PlayerControl())				cambiare il nome della classe che gestisce i controlli
+                .with(new PlayerControl())
                 .build();
     }
 

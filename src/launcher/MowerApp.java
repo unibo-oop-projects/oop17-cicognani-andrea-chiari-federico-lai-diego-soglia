@@ -18,6 +18,11 @@ import com.almasb.fxgl.settings.GameSettings;
 
 import com.almasb.fxgl.ui.UI;
 
+import collision.ColPlayerFlower;
+import collision.ColPlayerFuel;
+import collision.ColPlayerRock;
+import collision.ColPlayerWeed;
+
 import com.almasb.fxgl.entity.TextEntityFactory;
 
 //import com.almasb.fxglgames.pacman.collision.PlayerCoinHandler;
@@ -79,8 +84,8 @@ public class MowerApp extends GameApplication {
     @Override
     protected void initSettings(GameSettings settings) {
 
-    	settings.setWidth(800);
-        settings.setHeight(800);
+    	settings.setWidth(840);
+        settings.setHeight(500);
         settings.setTitle("Basic Game App");
         settings.setVersion("0.1");
 
@@ -100,7 +105,7 @@ public class MowerApp extends GameApplication {
 
         TextLevelParser parser = new TextLevelParser(factory);
 
-         Level level = parser.parse("map.txt");
+         Level level = parser.parse("map2.txt");
          getGameWorld().setLevel(level);
 
          // init the A* underlying grid and mark nodes where blocks are as not walkable
@@ -116,8 +121,21 @@ public class MowerApp extends GameApplication {
  });
 
     }
+    /*
+    @Override
 
+    protected void initPhysics() {
 
+        getPhysicsWorld().addCollisionHandler(new ColPlayerFlower());
+
+        getPhysicsWorld().addCollisionHandler(new ColPlayerFuel());
+
+        getPhysicsWorld().addCollisionHandler(new ColPlayerRock());
+
+        getPhysicsWorld().addCollisionHandler(new ColPlayerWeed());
+
+    }
+	*/
 
     @Override
     protected void initInput() {
@@ -126,28 +144,28 @@ public class MowerApp extends GameApplication {
             protected void onAction() {
                 player.getComponent(PlayerControl.class).moveRight();
             }
-        }, KeyCode.RIGHT);
+        }, KeyCode.D);
 
         getInput().addAction(new UserAction("Left") {
             @Override
             protected void onAction() {
                 player.getComponent(PlayerControl.class).moveLeft();
             }
-        }, KeyCode.LEFT);
+        }, KeyCode.A);
 
         getInput().addAction(new UserAction("Up") {
             @Override
             protected void onAction() {
                 player.getComponent(PlayerControl.class).moveUp();
             }
-        }, KeyCode.UP);
+        }, KeyCode.W);
 
         getInput().addAction(new UserAction("Down") {
             @Override
             protected void onAction() {
                 player.getComponent(PlayerControl.class).moveDown();
             }
-        }, KeyCode.DOWN);
+        }, KeyCode.S);
 
     }
 

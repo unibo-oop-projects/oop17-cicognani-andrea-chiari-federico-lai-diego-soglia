@@ -21,8 +21,8 @@ public class PlayerControl extends Component {
 	    public PlayerControl() {
 	        //animIdle = new AnimationChannel("mowerX.png", 3, 48, 45, Duration.seconds(0.2), 0, 0);
 	        //animWalk = new AnimationChannel("mowerX.png", 3, 48, 45, Duration.seconds(0.2), 0, 2);
-	        animIdleY = new AnimationChannel("mowerV2.png", 3, 96, 90, Duration.seconds(0.2), 0, 2);
-	        animWalkY = new AnimationChannel("mowerV2.png", 3, 96, 90, Duration.seconds(0.2), 0, 2);
+	        animIdleY = new AnimationChannel("mower.png", 3, 40, 40, Duration.seconds(0.2), 0, 2);
+	        animWalkY = new AnimationChannel("mower.png", 3, 40, 40, Duration.seconds(0.2), 0, 2);
 	        texture = new AnimatedTexture(animIdleY);
 
 	    }
