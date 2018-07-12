@@ -1,12 +1,12 @@
 /assets/
 /audio/
+/collision/
+/com/
+/controller/
 /entities/
+/factory/
 /launcher/
+/model/
 /resources/
 /scoreboard/
 /view/
-/factory/
-/com/
-/controller/
-/collision/
-/model/

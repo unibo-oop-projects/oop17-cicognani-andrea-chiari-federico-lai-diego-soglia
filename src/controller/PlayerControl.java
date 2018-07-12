@@ -14,6 +14,8 @@ public class PlayerControl extends Component {
 	    private int speedX = 0;
 	    private int speedY = 0;
 
+	    private static final int SPEED  = 160;
+
 	    private AnimatedTexture texture, textureY;
 	    private AnimationChannel animIdle, animWalk, animIdleY, animWalkY;
 
@@ -70,7 +72,7 @@ public class PlayerControl extends Component {
 	    public void moveRight() {
 
 	    	getEntity().setRotation(270);
-	    	speedX = 500;
+	    	speedX = SPEED;
 	        speedY = 0;
 
 
@@ -79,7 +81,7 @@ public class PlayerControl extends Component {
 	    public void moveLeft() {
 
 	    	getEntity().setRotation(90);
-	    	speedX = -500;
+	    	speedX = -SPEED;
 	        speedY = 0;
 
 	    }
@@ -87,14 +89,14 @@ public class PlayerControl extends Component {
 	    public void moveUp() {
 	    	getEntity().setRotation(180);
 	    	speedX = 0;
-	        speedY = -500;
+	        speedY = -SPEED;
 
 	    }
 
 	    public void moveDown() {
 	    	getEntity().setRotation(0);
 	    	speedX = 0;
-	        speedY = 500;
+	        speedY = SPEED;
 
 	    }
 }
