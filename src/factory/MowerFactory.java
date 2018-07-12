@@ -32,7 +32,7 @@ public class MowerFactory implements TextEntityFactory{
     @SpawnSymbol('0')
     public Entity newWeedPatch(SpawnData data) {
         EntityView view = new EntityView(texture("weedimage.png"));
-        view.setTranslateX(2.5);
+
 
         return Entities.builder()
                 .from(data)
@@ -61,7 +61,7 @@ public class MowerFactory implements TextEntityFactory{
     @SpawnSymbol('F')
     public Entity newFlowerPatch(SpawnData data) {
         EntityView view = new EntityView(texture("flowersimage.png"));
-        view.setTranslateX(2.5);
+
 
         return Entities.builder()
                 .from(data)
@@ -76,7 +76,7 @@ public class MowerFactory implements TextEntityFactory{
     @SpawnSymbol('R')
     public Entity newRock(SpawnData data) {
         EntityView view = new EntityView(texture("rocksimage.png"));
-        view.setTranslateX(2.5);
+
 
         return Entities.builder()
                 .from(data)
@@ -91,7 +91,7 @@ public class MowerFactory implements TextEntityFactory{
     @SpawnSymbol('T')
     public Entity newTank(SpawnData data) {
         EntityView view = new EntityView(texture("fuelimage.png"));
-        view.setTranslateX(2.5);
+
 
         return Entities.builder()
                 .from(data)

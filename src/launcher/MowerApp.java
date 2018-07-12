@@ -61,8 +61,10 @@ public class MowerApp extends GameApplication {
 
     @Override
     protected void initSettings(GameSettings settings) {
-        settings.setWidth(MAP_SIZE * BLOCK_SIZE + UI_SIZE);
-        settings.setHeight(MAP_SIZE * BLOCK_SIZE);
+    	settings.setWidth(840);
+        settings.setHeight(440);
+        //settings.setWidth(MAP_SIZE * BLOCK_SIZE + UI_SIZE);
+        //settings.setHeight(MAP_SIZE * BLOCK_SIZE);
         settings.setTitle("Reverse Pac-man");
         settings.setVersion("0.4");
         settings.setCloseConfirmation(true);
