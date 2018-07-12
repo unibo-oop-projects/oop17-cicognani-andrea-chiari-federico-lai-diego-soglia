@@ -8,6 +8,7 @@ import com.almasb.fxgl.extra.ai.pathfinding.AStarGrid;
 import com.almasb.fxgl.extra.ai.pathfinding.NodeState;
 import com.almasb.fxgl.input.UserAction;
 import com.almasb.fxgl.parser.text.TextLevelParser;
+import com.almasb.fxgl.physics.CollisionHandler;
 import com.almasb.fxgl.settings.GameSettings;
 import com.almasb.fxgl.ui.UI;
 
@@ -72,6 +73,8 @@ public class MowerApp extends GameApplication {
         settings.setApplicationMode(ApplicationMode.DEVELOPER);
     }
 
+
+
     @Override
     protected void initInput() {
         getInput().addAction(new UserAction("Up") {
@@ -108,7 +111,6 @@ public class MowerApp extends GameApplication {
     protected void initGameVars(Map<String, Object> vars) {
         vars.put("score", 0);
         vars.put("coins", 0);
-        vars.put("teleport", 0);
         vars.put("time", TIME_PER_LEVEL);
     }
 
@@ -135,6 +137,8 @@ public class MowerApp extends GameApplication {
                     grid.setNodeState(x, y, NodeState.NOT_WALKABLE);
                 });
 
+        getGameState().setValue("coins", getGameWorld().getEntitiesByType(MowerType.WEED).size());
+
         getMasterTimer().runAtInterval(
                 () -> inc("time", -1),
                 Duration.seconds(1)
@@ -143,6 +147,28 @@ public class MowerApp extends GameApplication {
         getGameState().<Integer>addListener("time", (old, now) -> {
             if (now == 0) {
                 onPlayerKilled();
+            }
+        });
+    }
+
+
+    @Override
+    protected void initPhysics() {
+        getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.WEED) {
+
+            // order of types is the same as passed into the constructor
+            @Override
+            protected void onCollisionBegin(Entity player, Entity weed) {
+
+            	inc("coins", -1);
+                inc("score", +50);
+
+
+
+                if (geti("coins") == 0) {
+                    gameOver();
+                }
+            	weed.removeFromWorld();
             }
         });
     }
@@ -184,19 +210,10 @@ public class MowerApp extends GameApplication {
         }
     }
 
-    public void onCoinPickup() {
-        inc("coins", -1);
-        inc("score", +50);
-
-        if (geti("score") % 2000 == 0) {
-            inc("teleport", +1);
-        }
-
-        if (geti("coins") == 0) {
-            gameOver();
-        }
-    }
 */
+
+
+
     private boolean requestNewGame = false;
 
     public void onPlayerKilled() {
