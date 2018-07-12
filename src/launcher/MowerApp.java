@@ -86,6 +86,7 @@ public class MowerApp extends GameApplication {
 
     	settings.setWidth(840);
         settings.setHeight(500);
+        settings.setCloseConfirmation(true);
         settings.setTitle("Basic Game App");
         settings.setVersion("0.1");
 
