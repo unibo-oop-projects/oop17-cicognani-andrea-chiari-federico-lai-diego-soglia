@@ -1,0 +1,265 @@
+17:17:51.081 [JavaFX Application Thread] DEBUG GameApplication      - Logger initialized
+17:17:51.097 [JavaFX Application Thread] DEBUG MainWindow           - Creating a JavaFX scene
+17:17:51.179 [JavaFX Application Thread] DEBUG MainWindow           - Target settings size: 840.0 x 440.0
+17:17:51.179 [JavaFX Application Thread] DEBUG MainWindow           - Scaled scene size:    840.0 x 440.0
+17:17:51.179 [JavaFX Application Thread] DEBUG MainWindow           - Scaled ratio: (1.0, 1.0)
+17:17:51.185 [JavaFX Application Thread] DEBUG GameApplication      - Starting FXGL
+17:17:51.194 [JavaFX Application Thread] INFO  FXGL                 - FXGL-0.5.1 on DESKTOP
+17:17:51.195 [JavaFX Application Thread] INFO  FXGL                 - Source code and latest versions at: https://github.com/AlmasB/FXGL
+17:17:51.195 [JavaFX Application Thread] INFO  FXGL                 -              Join the FXGL chat at: https://gitter.im/AlmasB/FXGL
+17:17:51.202 [JavaFX Application Thread] DEBUG FS                   - Loaded DesktopFSService
+17:17:51.203 [JavaFX Application Thread] DEBUG FXGL                 - Loading FXGL system data
+17:17:51.210 [JavaFX Application Thread] DEBUG DesktopFSService     - Reading from: system\fxgl.bundle
+17:17:51.218 [JavaFX Application Thread] DEBUG Bundle               - Logging bundle: FXGL
+17:17:51.219 [JavaFX Application Thread] DEBUG Bundle               - FXGL.offline.timer.version.check=2018-07-10T15:29:26.337
+17:17:51.242 [JavaFX Application Thread] DEBUG GameApplication      - FXGL started
+17:17:51.242 [JavaFX Application Thread] DEBUG GameApplication      - Logging game settings
+Title: Reverse Pac-man
+Version: 0.4
+Width: 840
+Height: 440
+Fullscreen: false
+Intro: false
+Menus: false
+Profiling: false
+Single step:false
+App Mode: DEVELOPER
+Menu Key: ESCAPE
+Stage Style: DECORATED
+Scene Factory: class com.almasb.fxgl.scene.SceneFactory
+Dialog Factory: class com.almasb.fxgl.ui.FXGLDialogFactory
+UI Factory: class com.almasb.fxgl.ui.FXGLUIFactory
+Notification Service: class com.almasb.fxgl.gameplay.notification.XboxNotificationView
+Exception Handler: class com.almasb.fxgl.app.FXGLExceptionHandler
+17:17:51.243 [JavaFX Application Thread] DEBUG GameApplication      - Configuring GameApplication
+17:17:51.243 [JavaFX Application Thread] DEBUG GameApplication      - Initializing state machine and application states
+17:17:51.254 [JavaFX Application Thread] DEBUG AssetLoader          - Loading from disk: /assets/ui/cursors/fxgl_default.png
+17:17:51.272 [JavaFX Application Thread] DEBUG AssetLoader          - Loading from disk: /assets/ui/cursors/fxgl_default.png
+17:17:51.291 [JavaFX Application Thread] DEBUG FXGLAssets           - Loading FXGLAssets
+17:17:51.319 [JavaFX Application Thread] DEBUG AssetLoader          - Loading from disk: /assets/ui/fonts/VarelaRound-Regular.ttf
+17:17:51.421 [JavaFX Application Thread] DEBUG AssetLoader          - Loading from disk: /assets/ui/fonts/lucida_console.ttf
+17:17:51.431 [JavaFX Application Thread] DEBUG AssetLoader          - Loading from disk: /assets/ui/css/fxgl_dark.css
+17:17:51.460 [JavaFX Application Thread] DEBUG AssetLoader          - Loading from disk: /assets/ui/cursors/fxgl_default.png
+17:17:51.495 [JavaFX Application Thread] DEBUG AssetLoader          - Loading from disk: /assets/ui/cursors/fxgl_default.png
+17:17:51.512 [JavaFX Application Thread] DEBUG GameScene            - Game scene initialized: 840x440
+17:17:51.515 [JavaFX Application Thread] DEBUG GameWorld            - Game world initialized
+17:17:51.562 [JavaFX Application Thread] DEBUG PhysicsWorld         - Physics world initialized: appHeight=440, physics.ppm=50,0
+17:17:51.578 [JavaFX Application Thread] DEBUG Input                - Registered new binding: Pause - Esc
+17:17:51.593 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+17:17:51.632 [JavaFX Application Thread] DEBUG AppStateMachine      - StartupState -> StartupState
+17:17:51.636 [JavaFX Application Thread] INFO  GameApplication      - Game configuration took:  0,392 sec
+17:17:51.638 [JavaFX Application Thread] DEBUG AssetLoader          - Loading from disk: /assets/textures/fxgl_icon.png
+17:17:51.650 [JavaFX Application Thread] DEBUG MainWindow           - Opening main window
+17:17:51.794 [JavaFX Application Thread] DEBUG MainWindow           - Window border size: (6.0, 29.0)
+17:17:51.796 [JavaFX Application Thread] DEBUG MainWindow           - Scaled size: 840.0 x 440.0
+17:17:51.796 [JavaFX Application Thread] DEBUG MainWindow           - Scaled ratio: (1.0, 1.0)
+17:17:51.797 [JavaFX Application Thread] DEBUG MainWindow           - Scene size: 840.0 x 440.0
+17:17:51.797 [JavaFX Application Thread] DEBUG MainWindow           - Stage size: 846.0 x 469.0
+17:17:51.797 [JavaFX Application Thread] DEBUG GameApplication      - Running preInit()
+17:17:51.798 [JavaFX Application Thread] DEBUG Input                - Registered new binding: Screenshot - P
+17:17:51.799 [JavaFX Application Thread] DEBUG Input                - Registered new binding: Dev Options - CTRL+0
+17:17:51.799 [JavaFX Application Thread] DEBUG Input                - Registered new binding: System info dump - CTRL+9
+17:17:51.800 [JavaFX Application Thread] DEBUG Input                - Registered new binding: Restart - CTRL+R
+17:17:51.800 [JavaFX Application Thread] DEBUG Input                - Registered new binding: Up - Up
+17:17:51.800 [JavaFX Application Thread] DEBUG Input                - Registered new binding: Down - Down
+17:17:51.800 [JavaFX Application Thread] DEBUG Input                - Registered new binding: Left - Left
+17:17:51.801 [JavaFX Application Thread] DEBUG Input                - Registered new binding: Right - Right
+17:17:51.837 [JavaFX Application Thread] DEBUG GameApplication      - Starting main loop
+17:17:51.839 [JavaFX Application Thread] DEBUG StartupState         - STARTUP
+17:17:51.839 [JavaFX Application Thread] DEBUG GameApplication      - Starting new game
+17:17:51.839 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+17:17:51.848 [JavaFX Application Thread] DEBUG AppStateMachine      - StartupState -> LoadingState
+17:17:51.856 [FXGL Background Thread 1 ] DEBUG InitAppTask          - Clearing previous game
+17:17:51.856 [FXGL Background Thread 1 ] DEBUG GameWorld            - Clearing game world
+17:17:51.856 [FXGL Background Thread 1 ] DEBUG PhysicsWorld         - Clearing physics world
+17:17:51.856 [FXGL Background Thread 1 ] DEBUG GameScene            - Clearing game scene
+17:17:51.858 [FXGL Background Thread 1 ] DEBUG InitAppTask          - Initializing Game
+17:17:51.894 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from disk: /assets/text/map2.txt
+17:17:51.962 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from disk: /assets/textures/weedimage.png
+17:17:51.968 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.970 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.971 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.972 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.972 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.974 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.978 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.980 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.981 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.982 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.983 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.985 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.987 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.988 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.989 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.990 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.991 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.992 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.993 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.993 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.994 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from disk: /assets/textures/flowersimage.png
+17:17:51.995 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:51.996 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:51.997 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:51.997 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.998 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.998 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:51.999 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.000 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.000 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.001 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.002 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.002 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.003 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.004 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.004 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.005 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.006 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.006 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.007 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.007 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.008 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.009 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.009 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from disk: /assets/textures/rocksimage.png
+17:17:52.010 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.011 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.011 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.012 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.013 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.013 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.014 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.014 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.015 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.015 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.017 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.017 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.018 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.019 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.019 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.020 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.020 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.021 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.021 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.022 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.022 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.023 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.024 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.024 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.025 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.025 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.026 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.026 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.027 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.027 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.028 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.028 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.029 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.029 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.030 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.031 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.031 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from disk: /assets/textures/mower.png
+17:17:52.036 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/mower.png
+17:17:52.036 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/mower.png
+17:17:52.036 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.036 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.037 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.038 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.038 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.038 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.039 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.039 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.040 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.041 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.041 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.042 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.042 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.042 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.043 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.043 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.044 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.044 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.044 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.045 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.045 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.045 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.046 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.046 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.047 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.047 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.047 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.048 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.048 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.049 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.049 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.050 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.050 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.051 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.051 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.052 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.053 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/rocksimage.png
+17:17:52.054 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.054 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.055 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.055 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.056 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.056 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.057 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.058 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.059 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.059 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.060 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.060 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.061 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.061 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.061 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.062 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.062 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.062 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.063 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.063 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.063 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.064 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.064 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/flowersimage.png
+17:17:52.064 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.065 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.065 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.066 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.066 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.067 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.067 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.067 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.068 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.068 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.068 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.069 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.069 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.069 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.070 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.071 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.071 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.072 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.072 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.073 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.073 [FXGL Background Thread 1 ] DEBUG AssetLoader          - Loading from cache: /assets/textures/weedimage.png
+17:17:52.082 [FXGL Background Thread 1 ] DEBUG GameWorld            - Clearing removable entities
+17:17:52.082 [FXGL Background Thread 1 ] DEBUG GameWorld            - Setting level: com.almasb.fxgl.entity.Level@601aa107
+17:17:52.083 [FXGL Background Thread 1 ] DEBUG GameScene            - Creating render group for layer: BACKGROUND(1000)
+17:17:52.090 [FXGL Background Thread 1 ] DEBUG GameScene            - Creating render group for layer: DEFAULT(100000)
+17:17:52.098 [FXGL Background Thread 1 ] DEBUG InitAppTask          - Initializing Physics
+17:17:52.099 [FXGL Background Thread 1 ] DEBUG InitAppTask          - Initializing UI
+17:17:52.099 [FXGL Background Thread 1 ] DEBUG InitAppTask          - Initialization Complete
+17:17:52.100 [FXGL Background Thread 1 ] INFO  InitAppTask          - Game initialization took: 0,244 sec
+17:17:52.107 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+17:17:52.126 [JavaFX Application Thread] DEBUG AppStateMachine      - LoadingState -> PlayState
+17:18:23.840 [JavaFX Application Thread] DEBUG AssetLoader          - Loading from disk: /assets/properties/languages/english.properties
+17:18:23.844 [JavaFX Application Thread] DEBUG AppStateMachine      - Push state: DialogSubState
+17:18:23.844 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+17:18:23.845 [JavaFX Application Thread] DEBUG AppStateMachine      - PlayState -> DialogSubState
+17:18:25.463 [JavaFX Application Thread] DEBUG AppStateMachine      - Pop state: DialogSubState
+17:18:25.464 [JavaFX Application Thread] DEBUG Input                - Clearing active input actions
+17:18:25.464 [JavaFX Application Thread] DEBUG AppStateMachine      - PlayState <- DialogSubState
+17:18:25.464 [JavaFX Application Thread] DEBUG GameApplication      - Exiting game application
+17:18:25.465 [JavaFX Application Thread] DEBUG GameApplication      - Shutting down background threads
+17:18:25.466 [JavaFX Application Thread] DEBUG GameApplication      - Exiting FXGL
+17:18:25.466 [JavaFX Application Thread] DEBUG FXGL                 - Saving FXGL system data
+17:18:25.468 [JavaFX Application Thread] DEBUG DesktopFSService     - Writing to: system\fxgl.bundle
+17:18:25.472 [JavaFX Application Thread] DEBUG GameApplication      - Closing logger and exiting JavaFX

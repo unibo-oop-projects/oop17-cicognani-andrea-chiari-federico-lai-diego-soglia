@@ -10,6 +10,7 @@ import com.almasb.fxgl.input.UserAction;
 import com.almasb.fxgl.parser.text.TextLevelParser;
 import com.almasb.fxgl.physics.CollisionHandler;
 import com.almasb.fxgl.settings.GameSettings;
+import com.almasb.fxgl.time.TimerAction;
 import com.almasb.fxgl.ui.UI;
 
 import collision.ColPlayerFlower;
@@ -52,7 +53,11 @@ public class MowerApp extends GameApplication {
 
     public PlayerControl getPlayerControl() {
         return getPlayer().getComponent(PlayerControl.class);
+
     }
+
+
+
 
     private AStarGrid grid;
 
@@ -71,6 +76,7 @@ public class MowerApp extends GameApplication {
         settings.setCloseConfirmation(true);
         settings.setProfilingEnabled(false);
         settings.setApplicationMode(ApplicationMode.DEVELOPER);
+
     }
 
 
@@ -143,6 +149,10 @@ public class MowerApp extends GameApplication {
                 () -> inc("time", -1),
                 Duration.seconds(1)
         );
+
+        getMasterTimer().runAtInterval(() -> {
+        	gameOver();
+        }, Duration.millis(10000));
 
         getGameState().<Integer>addListener("time", (old, now) -> {
             if (now == 0) {
@@ -221,7 +231,7 @@ public class MowerApp extends GameApplication {
     }
 
     private void gameOver() {
-        getDisplay().showMessageBox("Demo Over. Press OK to exit", this::exit);
+        getDisplay().showMessageBox("Hai perso coglione ahahahahah", this::exit);
     }
 
     public static void main(String[] args) {
