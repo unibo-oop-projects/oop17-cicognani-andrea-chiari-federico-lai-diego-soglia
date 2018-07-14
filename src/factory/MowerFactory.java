@@ -32,7 +32,7 @@ public class MowerFactory implements TextEntityFactory{
     @SpawnSymbol('0')
     public Entity newWeedPatch(SpawnData data) {
         EntityView view = new EntityView(texture("weedimage.png"));
-        
+
 
         return Entities.builder()
                 .from(data)
@@ -88,6 +88,8 @@ public class MowerFactory implements TextEntityFactory{
                 .build();
     }
 
+
+    @Spawns("fuel")
     @SpawnSymbol('T')
     public Entity newTank(SpawnData data) {
         EntityView view = new EntityView(texture("fuelimage.png"));
