@@ -53,7 +53,14 @@ public class MowerApp extends GameApplication {
 	private Entity player, wall, fuel;
 
 	// seconds
-	public static final int TIME_PER_LEVEL = 10;
+	public static final int TIME_PER_LEVEL = 20;
+	public static final int FUEL_SPAWN_TIME = 5;
+
+
+	//variabili per provare gli spawn della tanica
+	public static final int XFUELPOS = 300;
+	public static final int YFUELPOS = 300;
+
 
 	public Entity getPlayer() {
 		return getGameWorld().getSingleton(MowerType.PLAYER).get();
@@ -119,7 +126,7 @@ public class MowerApp extends GameApplication {
 	@Override
 	protected void initGameVars(Map<String, Object> vars) {
 		vars.put("score", 0);
-		vars.put("coins", 0);
+		vars.put("weedtiles", 0);
 		vars.put("time", TIME_PER_LEVEL);
 	}
 
@@ -137,16 +144,19 @@ public class MowerApp extends GameApplication {
 		// init the A* underlying grid and mark nodes where blocks are as not
 		// walkable
 		grid = new AStarGrid(MAP_SIZE, MAP_SIZE);
-		getGameWorld().getEntitiesByType(MowerType.WALL).stream().map(Entity::getPosition).forEach(point -> {
-			int x = (int) point.getX() / BLOCK_SIZE;
-			int y = (int) point.getY() / BLOCK_SIZE;
 
-			grid.setNodeState(x, y, NodeState.NOT_WALKABLE);
-		});
+		 getGameWorld().getEntitiesByType(MowerType.BLOCK)
+		 	.stream()
+		 	.map(Entity::getPosition)
+		 	.forEach(point -> {
+		 			int x = (int) point.getX() / BLOCK_SIZE;
+		 			int y = (int) point.getY() / BLOCK_SIZE;
 
-		getGameState().setValue("coins", getGameWorld().getEntitiesByType(MowerType.WEED).size());
+		 			grid.setNodeState(x, y, NodeState.NOT_WALKABLE);
+         });
 
-		//getMasterTimer().runAtInterval(() -> inc("time", -1), Duration.seconds(1));
+		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
+
 
 		getMasterTimer().runAtInterval(() -> {
 			inc("time", -1);
@@ -160,14 +170,10 @@ public class MowerApp extends GameApplication {
 		}, Duration.seconds(1));
 
 
-	/*	getMasterTimer().runOnceAfter(() -> {
-			onPlayerKilled(); // per testare il gioco fino alla fine per ora,
-			// commentare questa riga
-		}, Duration.seconds(20));*/
-
+		//spawn iniziale della tanica
 		getMasterTimer().runOnceAfter(() -> {
-			getGameWorld().spawn("fuel", 300, 300);
-		}, Duration.seconds(5));
+			getGameWorld().spawn("fuel", XFUELPOS,YFUELPOS );
+		}, Duration.seconds(FUEL_SPAWN_TIME));
 
 
 		// playerControl = new PlayerControl();
@@ -186,10 +192,10 @@ public class MowerApp extends GameApplication {
 			@Override
 			protected void onCollisionBegin(Entity player, Entity weed) {
 
-				inc("coins", -1);
+				inc("weedtiles", -1);
 				inc("score", +50);
 
-				if (geti("coins") == 0) {
+				if (geti("weedtiles") == 0) {
 					gameOver();
 				}
 				System.out.println("Raccolto erba, score attuale: " + geti("score"));
@@ -204,7 +210,6 @@ public class MowerApp extends GameApplication {
 			protected void onCollisionBegin(Entity player, Entity rock) {
 
 				inc("time", -5);
-				// inc("coins", -1);
 				inc("score", -150);
 				System.out.println("Passato su un sasso, score attuale: " + geti("score"));
 
@@ -217,7 +222,6 @@ public class MowerApp extends GameApplication {
 			@Override
 			protected void onCollisionBegin(Entity player, Entity flower) {
 				inc("time", -3);
-				// inc("coins", -1);
 				inc("score", -50);
 				System.out.println("Tagliato fiore, score attuale: " + geti("score"));
 				flower.removeFromWorld();
@@ -229,21 +233,20 @@ public class MowerApp extends GameApplication {
 			// order of types is the same as passed into the constructor
 			@Override
 			protected void onCollisionBegin(Entity player, Entity fuel) {
-				inc("time", 5);
 
-				// inc("coins", -1);
+				getGameState().setValue("time", TIME_PER_LEVEL);
 				inc("score", +75);
-				System.out.println("Presa tanica, ora hai: " + geti("coins") + "come livello di benzina "
+				System.out.println("Presa tanica, ora hai: " + geti("weedtiles") + "come livello di benzina "
 						+ ", score attuale:  " + geti("score"));
 				getMasterTimer().runOnceAfter(() -> {
-					getGameWorld().spawn("fuel", 300, 300);
-				}, Duration.seconds(5));
+					getGameWorld().spawn("fuel", XFUELPOS, YFUELPOS);
+				}, Duration.seconds(FUEL_SPAWN_TIME));
 
 				fuel.removeFromWorld();
 			}
 		});
 
-		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.WALL) {
+		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.BLOCK) {
 
 			// order of types is the same as passed into the constructor
 			@Override

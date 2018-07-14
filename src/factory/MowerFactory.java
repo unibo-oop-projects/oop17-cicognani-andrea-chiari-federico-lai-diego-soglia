@@ -19,15 +19,34 @@ import controller.PlayerControl;
 
 public class MowerFactory implements TextEntityFactory{
 
-    @SpawnSymbol('1')
+
+
+	 @SpawnSymbol('1')
+	    public Entity newBlock(SpawnData data) {
+
+		 EntityView view = new EntityView(texture("wall.png"));
+
+		 return Entities.builder()
+	        		.from(data)
+	                .type(MowerType.BLOCK)
+	                .viewFromNodeWithBBox(view)
+	                .renderLayer(RenderLayer.BACKGROUND)
+	                .build();
+	}
+
+
+	/*@SpawnSymbol('1')
     public Entity newWall(SpawnData data) {
-        return Entities.builder()
+    	 EntityView view = new EntityView(texture("wall.png"));
+
+    	return Entities.builder()
                 .from(data)
                 .type(MowerType.WALL)
-                .viewFromNodeWithBBox(new EntityView(new Rectangle(40, 40)))
+                .viewFromNodeWithBBox(view)
                 .renderLayer(RenderLayer.BACKGROUND)
                 .build();
     }
+*/
 
     @SpawnSymbol('0')
     public Entity newWeedPatch(SpawnData data) {
