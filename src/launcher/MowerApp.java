@@ -57,18 +57,18 @@ public class MowerApp extends GameApplication {
 	public static final int TIME_PER_LEVEL = 20;
 	public static final int FUEL_SPAWN_TIME = 5;
 	private int MAX = 500;
-	
+
 	private int randomFuelPos() {
 		int randomPos = ThreadLocalRandom.current().nextInt(0, MAX + 1);
 		return randomPos;
 	}
-	
-	
+
+
 	//variabili per provare gli spawn della tanica
 	private int XFUELPOS = randomFuelPos(); //era 300
-	
+
 	private int YFUELPOS = randomFuelPos(); //era 300
-	
+
 
 	public Entity getPlayer() {
 		return getGameWorld().getSingleton(MowerType.PLAYER).get();
@@ -129,6 +129,13 @@ public class MowerApp extends GameApplication {
 			}
 		}, KeyCode.RIGHT);
 
+		getInput().addAction(new UserAction("Turbo") {
+			@Override
+			protected void onAction() {
+				getPlayerControl().turbo();
+			}
+		}, KeyCode.SPACE);
+
 	}
 
 	@Override
@@ -188,7 +195,7 @@ public class MowerApp extends GameApplication {
 
 		// playerControl = new PlayerControl();
 
-		
+
 	}
 
 	// v Collisions v
