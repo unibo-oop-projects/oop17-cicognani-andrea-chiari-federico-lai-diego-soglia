@@ -30,6 +30,7 @@ import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 
 import static com.almasb.fxgl.app.DSLKt.geti;
 import static com.almasb.fxgl.app.DSLKt.inc;
@@ -55,12 +56,19 @@ public class MowerApp extends GameApplication {
 	// seconds
 	public static final int TIME_PER_LEVEL = 20;
 	public static final int FUEL_SPAWN_TIME = 5;
-
-
+	private int MAX = 500;
+	
+	private int randomFuelPos() {
+		int randomPos = ThreadLocalRandom.current().nextInt(0, MAX + 1);
+		return randomPos;
+	}
+	
+	
 	//variabili per provare gli spawn della tanica
-	public static final int XFUELPOS = 300;
-	public static final int YFUELPOS = 300;
-
+	private int XFUELPOS = randomFuelPos(); //era 300
+	
+	private int YFUELPOS = randomFuelPos(); //era 300
+	
 
 	public Entity getPlayer() {
 		return getGameWorld().getSingleton(MowerType.PLAYER).get();
@@ -81,8 +89,8 @@ public class MowerApp extends GameApplication {
 	protected void initSettings(GameSettings settings) {
 		settings.setWidth(840);
 		settings.setHeight(440);
-		// settings.setWidth(MAP_SIZE * BLOCK_SIZE + UI_SIZE);
-		// settings.setHeight(MAP_SIZE * BLOCK_SIZE);
+		settings.setWidth(MAP_SIZE * BLOCK_SIZE + UI_SIZE);
+		settings.setHeight(MAP_SIZE * BLOCK_SIZE);
 		settings.setTitle("JMower");
 		settings.setVersion("v0.1");
 		settings.setCloseConfirmation(true);
@@ -160,7 +168,7 @@ public class MowerApp extends GameApplication {
 
 		getMasterTimer().runAtInterval(() -> {
 			inc("time", -1);
-			System.out.println("tempo" + geti("time"));
+			System.out.println("Tempo rimanente: " + geti("time"));
 			getGameState().<Integer>addListener("time", (old, now) -> {
 				if (now <= 0) {
 					onPlayerKilled();
@@ -173,13 +181,14 @@ public class MowerApp extends GameApplication {
 		//spawn iniziale della tanica
 		getMasterTimer().runOnceAfter(() -> {
 			getGameWorld().spawn("fuel", XFUELPOS,YFUELPOS );
+			XFUELPOS = randomFuelPos();
+			YFUELPOS = randomFuelPos();
 		}, Duration.seconds(FUEL_SPAWN_TIME));
 
 
 		// playerControl = new PlayerControl();
 
-		// wall.addComponent(new CollidableComponent(false));
-
+		
 	}
 
 	// v Collisions v
@@ -208,11 +217,10 @@ public class MowerApp extends GameApplication {
 			// order of types is the same as passed into the constructor
 			@Override
 			protected void onCollisionBegin(Entity player, Entity rock) {
-
 				inc("time", -5);
 				inc("score", -150);
 				System.out.println("Passato su un sasso, score attuale: " + geti("score"));
-
+				rock.removeFromWorld();
 			}
 		});
 
@@ -236,10 +244,12 @@ public class MowerApp extends GameApplication {
 
 				getGameState().setValue("time", TIME_PER_LEVEL);
 				inc("score", +75);
-				System.out.println("Presa tanica, ora hai: " + geti("weedtiles") + "come livello di benzina "
+				System.out.println("Presa tanica, ora hai: " + geti("weedtiles") + " come livello di benzina"
 						+ ", score attuale:  " + geti("score"));
 				getMasterTimer().runOnceAfter(() -> {
 					getGameWorld().spawn("fuel", XFUELPOS, YFUELPOS);
+					XFUELPOS = ThreadLocalRandom.current().nextInt(0, MAX + 1);
+					YFUELPOS = ThreadLocalRandom.current().nextInt(0, MAX + 1);
 				}, Duration.seconds(FUEL_SPAWN_TIME));
 
 				fuel.removeFromWorld();
@@ -250,7 +260,8 @@ public class MowerApp extends GameApplication {
 
 			// order of types is the same as passed into the constructor
 			@Override
-			protected void onCollisionBegin(Entity player, Entity wall) {
+			protected void onCollisionBegin(Entity player, Entity block) {
+				block.addComponent(new CollidableComponent(false));
 			}
 		});
 
