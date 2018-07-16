@@ -227,7 +227,6 @@ public class MowerApp extends GameApplication {
 				inc("time", -5);
 				inc("score", -150);
 				System.out.println("Passato su un sasso, score attuale: " + geti("score"));
-				rock.removeFromWorld();
 			}
 		});
 
