@@ -15,7 +15,7 @@ public class PlayerControl extends Component {
 	    private int speedY = 0;
 
 	    private static final int SPEED  = 160;
-	    private static final int TURBO = 160;
+	    private static final int TURBO = 200;
 
 
 	    private AnimatedTexture texture, textureY;
@@ -105,6 +105,11 @@ public class PlayerControl extends Component {
 
 	    public void turbo(){
 
+
+
+	    if(speedX == 0 && speedY == 0){
+
+	    }else{
 	    	if(speedX == 0 ){
 
 	    		if(speedY > 0){
@@ -129,5 +134,6 @@ public class PlayerControl extends Component {
 	    	}
 
 	    }
+	   }
 
 }
