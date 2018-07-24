@@ -6,7 +6,12 @@
 
 package model;
 
-
+/*
+ *
+ * THIS FILE IS USELESS
+ *
+ *
+ */
 	import com.almasb.fxgl.app.ApplicationMode;
 	import com.almasb.fxgl.app.GameApplication;
 	import com.almasb.fxgl.entity.Entity;
@@ -20,7 +25,7 @@ package model;
 	import collision.ColPlayerFlower;
 	import collision.ColPlayerRock;
 	import collision.ColPlayerWeed;
-	import controller.Controller;
+	//import controller.Controller;
 	import collision.ColPlayerFuel;
 	import factory.MowerFactory; //da cambiare a seconda del nome della classe Factory
 	//import com.almasb.fxglgames.pacman.control.PlayerControl;
@@ -193,7 +198,7 @@ package model;
 	        }
 	    }*/
 
-	    //questo qui sotto è tutto ciò che ci serve per gestire score e timer vari!
+	    //questo qui sotto ï¿½ tutto ciï¿½ che ci serve per gestire score e timer vari!
 
 	    public void flowerCut() {
 	    	inc("FUEL_ATM",-5);
@@ -217,13 +222,13 @@ package model;
 	    public void weedCut() {
 	    	inc("FUEL_ATM",-5);
 	        inc("weed", -1);
-	        inc("score", +25); //tagliare erba dà punteggio X
+	        inc("score", +25); //tagliare erba dï¿½ punteggio X
 	    }
 
 	    public void onFuelPickup() {
 	    	FUEL_ATM = 100;
 	        //inc("weed", -1);
-	        inc("score", +50); //prendere fuel dà punteggio X
+	        inc("score", +50); //prendere fuel dï¿½ punteggio X
 	    }
 
 

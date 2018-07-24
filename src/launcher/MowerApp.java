@@ -27,6 +27,8 @@ import factory.MowerFactory;
 import factory.MowerType;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.Text;
 import javafx.util.Duration;
 
 import java.util.Map;
@@ -37,11 +39,6 @@ import static com.almasb.fxgl.app.DSLKt.inc;
 
 /**
  * Java Mower Launcher
- *
- *
- *
- *
- *
  */
 public class MowerApp extends GameApplication {
 
@@ -56,7 +53,9 @@ public class MowerApp extends GameApplication {
 	// seconds
 	public static final int TIME_PER_LEVEL = 20;
 	public static final int FUEL_SPAWN_TIME = 5;
-	private int MAX = 500;
+	private int MAX = 400;
+
+	private Text uiText;
 
 	private int randomFuelPos() {
 		int randomPos = ThreadLocalRandom.current().nextInt(0, MAX + 1);
@@ -91,12 +90,26 @@ public class MowerApp extends GameApplication {
 		settings.setHeight(440);
 		settings.setWidth(MAP_SIZE * BLOCK_SIZE + UI_SIZE);
 		settings.setHeight(MAP_SIZE * BLOCK_SIZE);
-		settings.setTitle("JMower");
+		settings.setTitle("Java Mower");
 		settings.setVersion("v0.1");
 		settings.setCloseConfirmation(true);
 		settings.setProfilingEnabled(false);
 		settings.setApplicationMode(ApplicationMode.DEVELOPER);
+		settings.setIntroEnabled(false);
+		settings.setMenuEnabled(true);
 
+	}
+
+	protected void initUI(){
+	    uiText = new Text();
+	    uiText.setTranslateX(1000);
+	    uiText.setTranslateY(0);
+	    uiText.setFont(Font.font(18));
+	    System.out.println(uiText);
+
+	    //uiText.textProperty(geti("score"));
+
+	    //getSceneManager().addUINodes(uiText);
 	}
 
 	@Override
@@ -104,28 +117,28 @@ public class MowerApp extends GameApplication {
 		getInput().addAction(new UserAction("Up") {
 			@Override
 			protected void onAction() {
-				getPlayerControl().moveUp();
+				getPlayerControl().up();
 			}
 		}, KeyCode.UP);
 
 		getInput().addAction(new UserAction("Down") {
 			@Override
 			protected void onAction() {
-				getPlayerControl().moveDown();
+				getPlayerControl().down();
 			}
 		}, KeyCode.DOWN);
 
 		getInput().addAction(new UserAction("Left") {
 			@Override
 			protected void onAction() {
-				getPlayerControl().moveLeft();
+				getPlayerControl().left();
 			}
 		}, KeyCode.LEFT);
 
 		getInput().addAction(new UserAction("Right") {
 			@Override
 			protected void onAction() {
-				getPlayerControl().moveRight();
+				getPlayerControl().right();
 			}
 		}, KeyCode.RIGHT);
 
@@ -184,7 +197,6 @@ public class MowerApp extends GameApplication {
 
 		}, Duration.seconds(1));
 
-
 		//spawn iniziale della tanica
 		getMasterTimer().runOnceAfter(() -> {
 			getGameWorld().spawn("fuel", XFUELPOS,YFUELPOS );
@@ -192,10 +204,7 @@ public class MowerApp extends GameApplication {
 			YFUELPOS = randomFuelPos();
 		}, Duration.seconds(FUEL_SPAWN_TIME));
 
-
 		// playerControl = new PlayerControl();
-
-
 	}
 
 	// v Collisions v
@@ -315,7 +324,7 @@ public class MowerApp extends GameApplication {
 	}
 
 	private void gameOver() {
-		// VITTORIA, TUTTA L'ERBA È STATA TAGLIATA
+		// VITTORIA, TUTTA L'ERBA ï¿½ STATA TAGLIATA
 		getDisplay().showMessageBox("Hai tagliato tutta l'erba in tempo, congratulazioni!", this::exit);
 
 	}

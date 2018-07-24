@@ -2,6 +2,6 @@ package factory;
 
 public enum MowerType {
 
-	PLAYER, WEED, FUEL, ROCK, FLOWER, BLOCK
+	PLAYER, WEED, FUEL, ROCK, FLOWER, BLOCK, WALL
 
 }
