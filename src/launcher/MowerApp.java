@@ -155,7 +155,7 @@ public class MowerApp extends GameApplication {
 	protected void initGameVars(Map<String, Object> vars) {
 		vars.put("score", 0);
 		vars.put("weedtiles", 0);
-		vars.put("time", TIME_PER_LEVEL);
+		vars.put("gas", TIME_PER_LEVEL);
 	}
 
 	@Override
@@ -187,9 +187,9 @@ public class MowerApp extends GameApplication {
 
 
 		getMasterTimer().runAtInterval(() -> {
-			inc("time", -1);
-			System.out.println("Tempo rimanente: " + geti("time"));
-			getGameState().<Integer>addListener("time", (old, now) -> {
+			inc("gas", -1);
+			System.out.println("Tempo rimanente: " + geti("gas"));
+			getGameState().<Integer>addListener("gas", (old, now) -> {
 				if (now <= 0) {
 					onPlayerKilled();
 				}
@@ -233,7 +233,7 @@ public class MowerApp extends GameApplication {
 			// order of types is the same as passed into the constructor
 			@Override
 			protected void onCollisionBegin(Entity player, Entity rock) {
-				inc("time", -5);
+				inc("gas", -5);
 				inc("score", -150);
 				System.out.println("Passato su un sasso, score attuale: " + geti("score"));
 			}
@@ -244,7 +244,7 @@ public class MowerApp extends GameApplication {
 			// order of types is the same as passed into the constructor
 			@Override
 			protected void onCollisionBegin(Entity player, Entity flower) {
-				inc("time", -3);
+				inc("gas", -3);
 				inc("score", -50);
 				System.out.println("Tagliato fiore, score attuale: " + geti("score"));
 				flower.removeFromWorld();
@@ -257,7 +257,7 @@ public class MowerApp extends GameApplication {
 			@Override
 			protected void onCollisionBegin(Entity player, Entity fuel) {
 
-				getGameState().setValue("time", TIME_PER_LEVEL);
+				getGameState().setValue("gas", TIME_PER_LEVEL);
 				inc("score", +75);
 				System.out.println("Presa tanica, ora hai: " + geti("weedtiles") + " come livello di benzina"
 						+ ", score attuale:  " + geti("score"));
