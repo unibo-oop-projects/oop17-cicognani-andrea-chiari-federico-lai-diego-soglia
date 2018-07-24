@@ -1,4 +1,4 @@
-package com.myname.mygame;
+/*package com.myname.mygame;
 
 
 import com.almasb.fxgl.app.GameApplication;
@@ -28,7 +28,7 @@ Entity player;
                          .at(700, 800)
                          .viewFromNode(new Rectangle(250, 25, Color.BLUE))
                          .buildAndAttach(getGameWorld());
-    }*/
+    }
 
 
     @Override
@@ -59,3 +59,4 @@ Entity player;
 
 
 }
+*/

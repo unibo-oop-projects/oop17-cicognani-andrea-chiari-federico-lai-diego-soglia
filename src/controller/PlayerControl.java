@@ -71,7 +71,7 @@ public class PlayerControl extends Component {
 
         move(0, -5 * speed);
 
-        rotation.setValue(270);
+        rotation.setValue(180);
         view.getView().setScaleX(1);
     }
 
@@ -80,26 +80,26 @@ public class PlayerControl extends Component {
 
         move(0, 5 * speed);
 
-        rotation.setValue(90);
+        rotation.setValue(0);
         view.getView().setScaleX(1);
     }
 
     public void left() {
         moveDir = MoveDirection.LEFT;
 
-        move(-5 * speed, 0);
+        move(-5 * speed,0);
 
         view.getView().setScaleX(-1);
-        rotation.setValue(0);
+        rotation.setValue(90);
     }
 
     public void right() {
         moveDir = MoveDirection.RIGHT;
 
-        move(5 * speed, 0);
+        move(5 * speed,0);
 
         view.getView().setScaleX(1);
-        rotation.setValue(0);
+        rotation.setValue(270);
     }
 
     /*private void playFadeAnimation() {
