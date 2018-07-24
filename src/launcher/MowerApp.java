@@ -23,6 +23,7 @@ import collision.ColPlayerFuel;
 import collision.ColPlayerRock;
 import collision.ColPlayerWeed;
 import controller.PlayerControl;
+import controller.MowerUiController;
 import factory.MowerFactory;
 import factory.MowerType;
 import javafx.scene.input.KeyCode;
@@ -30,6 +31,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
+import launcher.Menu;
 
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
@@ -100,12 +102,19 @@ public class MowerApp extends GameApplication {
 
 	}
 
+	private MowerUiController uiController;
+
 	protected void initUI(){
-	    uiText = new Text();
-	    uiText.setTranslateX(1000);
-	    uiText.setTranslateY(0);
-	    uiText.setFont(Font.font(18));
-	    System.out.println(uiText);
+		uiController = new MowerUiController();
+        getStateMachine().getPlayState().addStateListener(uiController);
+
+        UI ui = getAssetLoader().loadUI("mower_ui.fxml", uiController);
+        ui.getRoot().setTranslateX(MAP_SIZE * BLOCK_SIZE);
+
+        uiController.getLabelScore().textProperty().bind(getGameState().intProperty("score").asString("Score:\n[%d]"));
+        uiController.getLabelPercent().textProperty().bind(getGameState().intProperty("percent").asString("Remaining Weed:\n[%d]"));
+
+        getGameScene().addUI(ui);
 
 	    //uiText.textProperty(geti("score"));
 
@@ -155,6 +164,8 @@ public class MowerApp extends GameApplication {
 	protected void initGameVars(Map<String, Object> vars) {
 		vars.put("score", 0);
 		vars.put("weedtiles", 0);
+		vars.put("totalweed", 0);
+		vars.put("percent", 0);
 		vars.put("gas", TIME_PER_LEVEL);
 	}
 
@@ -184,6 +195,7 @@ public class MowerApp extends GameApplication {
          });
 
 		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
+		getGameState().setValue("totalweed", getGameWorld().getEntitiesByType(MowerType.WEED).size());
 
 
 		getMasterTimer().runAtInterval(() -> {
@@ -217,8 +229,18 @@ public class MowerApp extends GameApplication {
 			@Override
 			protected void onCollisionBegin(Entity player, Entity weed) {
 
+
+
 				inc("weedtiles", -1);
 				inc("score", +50);
+
+				int remainingWeed = geti("weedtiles");
+				int total =  geti("totalweed");
+
+				//getGameState().setValue("percent", ( geti("weedtiles") / geti("totalweed")) * 100);
+				//int x = ( remainingWeed / total) * 100;
+				//getGameState().setValue("percent", x);
+
 
 				if (geti("weedtiles") == 0) {
 					gameOver();
@@ -282,14 +304,12 @@ public class MowerApp extends GameApplication {
 
 	}
 
-	/*
-	 * @Override protected void initPhysics() {
-	 * getPhysicsWorld().addCollisionHandler(new ColPlayerFlower());
-	 * getPhysicsWorld().addCollisionHandler(new ColPlayerFuel());
-	 * getPhysicsWorld().addCollisionHandler(new ColPlayerRock());
-	 * getPhysicsWorld().addCollisionHandler(new ColPlayerWeed()); }
-	 */
+
 	private ProgressBar timeBar;
+
+
+
+
 
 	/*
 	 * private PacmanUIController uiController;
