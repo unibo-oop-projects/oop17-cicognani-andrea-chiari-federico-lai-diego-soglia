@@ -26,6 +26,8 @@ import controller.PlayerControl;
 import controller.MowerUiController;
 import factory.MowerFactory;
 import factory.MowerType;
+import javafx.application.ConditionalFeature;
+import javafx.scene.effect.Effect;
 import javafx.scene.input.KeyCode;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -48,14 +50,17 @@ public class MowerApp extends GameApplication {
 
 	public static final int MAP_SIZE = 21;
 
-	private static final int UI_SIZE = 200;
+	private static final int UI_SIZE = 40;
 
 	private Entity player, wall, fuel;
 
 	// seconds
 	public static final int TIME_PER_LEVEL = 20;
 	public static final int FUEL_SPAWN_TIME = 5;
+
 	private int MAX = 400;
+
+	public static int total;
 
 	private Text uiText;
 
@@ -102,6 +107,8 @@ public class MowerApp extends GameApplication {
 
 	}
 
+
+
 	private MowerUiController uiController;
 
 	protected void initUI(){
@@ -109,10 +116,9 @@ public class MowerApp extends GameApplication {
         getStateMachine().getPlayState().addStateListener(uiController);
 
         UI ui = getAssetLoader().loadUI("mower_ui.fxml", uiController);
-        ui.getRoot().setTranslateX(MAP_SIZE * BLOCK_SIZE);
+        ui.getRoot().setTranslateX(MAP_SIZE /* BLOCK_SIZE*/);
 
-        uiController.getLabelScore().textProperty().bind(getGameState().intProperty("score").asString("Score:\n[%d]"));
-        uiController.getLabelPercent().textProperty().bind(getGameState().intProperty("percent").asString("Remaining Weed:\n[%d]"));
+        uiController.getLabelScore().textProperty().bind(getGameState().intProperty("score").asString("Score:\n%d"));
 
         getGameScene().addUI(ui);
 
@@ -164,8 +170,6 @@ public class MowerApp extends GameApplication {
 	protected void initGameVars(Map<String, Object> vars) {
 		vars.put("score", 0);
 		vars.put("weedtiles", 0);
-		vars.put("totalweed", 0);
-		vars.put("percent", 0);
 		vars.put("gas", TIME_PER_LEVEL);
 	}
 
@@ -195,8 +199,8 @@ public class MowerApp extends GameApplication {
          });
 
 		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
-		getGameState().setValue("totalweed", getGameWorld().getEntitiesByType(MowerType.WEED).size());
 
+		total = geti("weedtiles");
 
 		getMasterTimer().runAtInterval(() -> {
 			inc("gas", -1);
@@ -233,14 +237,6 @@ public class MowerApp extends GameApplication {
 
 				inc("weedtiles", -1);
 				inc("score", +50);
-
-				int remainingWeed = geti("weedtiles");
-				int total =  geti("totalweed");
-
-				//getGameState().setValue("percent", ( geti("weedtiles") / geti("totalweed")) * 100);
-				//int x = ( remainingWeed / total) * 100;
-				//getGameState().setValue("percent", x);
-
 
 				if (geti("weedtiles") == 0) {
 					gameOver();

@@ -19,41 +19,50 @@ public class MowerUiController implements UIController, StateListener {
     private Pane root;
 
     private ProgressBar timeBar;
+    private ProgressBar percentBar;
 
     @FXML
     private Label labelScore;
 
-    @FXML
-    private Label labelPercent;
 
     public Label getLabelScore() {
         return labelScore;
     }
 
-    public Label getLabelPercent() {
-        return labelPercent;
-    }
 
     @Override
     public void init() {
         timeBar = new ProgressBar(false);
-        timeBar.setHeight(50);
-        timeBar.setTranslateX(0);
-        timeBar.setTranslateY(100);
-        timeBar.setRotate(-90);
-        timeBar.setFill(Color.GREEN);
+        timeBar.setHeight(20);
+        timeBar.setTranslateX(300);
+        timeBar.setTranslateY(10);
+        timeBar.setRotate(0);
+        timeBar.setFill(Color.BLUE);
         timeBar.setLabelVisible(false);
         timeBar.setMaxValue(MowerApp.TIME_PER_LEVEL);
         timeBar.setMinValue(0);
         timeBar.setCurrentValue(MowerApp.TIME_PER_LEVEL);
         timeBar.currentValueProperty().bind(FXGL.getApp().getGameState().intProperty("gas"));
 
-        root.getChildren().addAll(timeBar);
+        percentBar = new ProgressBar(false);
+        percentBar.setHeight(20);
+        percentBar.setTranslateX(700);
+        percentBar.setTranslateY(210);
+        percentBar.setRotate(-90);
+        percentBar.setFill(Color.GREEN);
+        percentBar.setLabelVisible(false);
+        percentBar.setMaxValue(MowerApp.total);
+        percentBar.setMinValue(0);
+        percentBar.setCurrentValue(MowerApp.total);
+        percentBar.currentValueProperty().bind(FXGL.getApp().getGameState().intProperty("weedtiles"));
+
+
+        root.getChildren().addAll(timeBar, percentBar);
 
 
 
-        labelScore.setFont(FXGL.getUIFactory().newFont(10));
-        labelPercent.setFont(FXGL.getUIFactory().newFont(10));
+        labelScore.setFont(FXGL.getUIFactory().newFont(15));
+
     }
 
     @Override

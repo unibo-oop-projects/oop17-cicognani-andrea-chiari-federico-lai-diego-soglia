@@ -49,7 +49,7 @@ public class MowerFactory implements TextEntityFactory {
 
         return Entities.builder().from(data).type(MowerType.PLAYER)
                 //.bbox(new HitBox("PLAYER_BODY", new Point2D(2, 2), BoundingShape.box(36, 36))).viewFromNode(view)
-                .bbox(new HitBox("PLAYER_BODY", new Point2D(2, 2), BoundingShape.box(20, 20))).viewFromNode(view)
+                .bbox(new HitBox("PLAYER_BODY", new Point2D(2, 2), BoundingShape.box(33, 33))).viewFromNode(view)
                 .with(new CollidableComponent(true)).with(new PlayerControl()).build();
     }
 
