@@ -1,284 +1,441 @@
 package launcher;
 
-import javafx.beans.property.SimpleBooleanProperty;
-import javafx.beans.property.SimpleStringProperty;
-import javafx.collections.ObservableList;
-import javafx.geometry.Insets;
+import com.almasb.fxgl.app.FXGL;
+
+import com.almasb.fxgl.app.GameApplication;
+
+import com.almasb.fxgl.scene.FXGLMenu;
+
+import com.almasb.fxgl.scene.menu.MenuType;
+
+import com.almasb.fxgl.util.Supplier;
+
+
+
 import javafx.geometry.Pos;
-import javafx.scene.Group;
+
 import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.control.Slider;
-import javafx.scene.effect.Glow;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
+import javafx.scene.control.Button;
+
+import javafx.scene.control.ToggleButton;
+
+import javafx.scene.control.ToggleGroup;
+
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Region;
+
+import javafx.scene.layout.Pane;
+
 import javafx.scene.layout.VBox;
+
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
+
+import javafx.scene.shape.Rectangle;
+
 import javafx.scene.text.Text;
-import javafx.stage.Screen;
 
-public class Menu extends Parent {
 
-    private ObservableList<Node> menuRoot;
 
-    Font font = Font.font(50);
+/**
 
-    public final SimpleBooleanProperty newGameEvent = new SimpleBooleanProperty();
+ * @author
 
-    public Menu() {
-        Region bg = new Region();
-        //bg.prefWidthProperty().bind(Config.appWidth);
-       // bg.prefHeightProperty().bind(Config.appHeight);
+ */
 
-        bg.setBackground(new Background(new BackgroundFill(Color.BLACK, null, null)));
-/*
-        Text textLogo = new Text("GRAVITY");
-        textLogo.setFont(font);
-        textLogo.setFill(Color.WHITE);
-        textLogo.setTranslateX(Config.APP_W / 2 - 200);
-        textLogo.setTranslateY(150);
+public class Menu extends FXGLMenu {
+
+
+
+    private VBox vbox = new VBox(50);
+
+
+
+    private Node menuBody;
+
+
+
+    public Menu(GameApplication app, MenuType type) {
+
+        super(app, type);
+
+
+
+        menuBody = type == MenuType.MAIN_MENU
+
+                ? createMenuBodyMainMenu()
+
+                : createMenuBodyGameMenu();
+
+
+
+        vbox.getChildren().addAll(new Pane(), new Pane());
+
+        vbox.setTranslateX(50);
+
+        vbox.setTranslateY(50);
+
+
+
+        contentRoot.setTranslateX(280);
+
+        contentRoot.setTranslateY(130);
+
+
+
+        menuRoot.getChildren().add(vbox);
+
+        contentRoot.getChildren().add(EMPTY);
+
+
+
+        vbox.getChildren().set(0, makeMenuBar());
+
+
+
+        activeProperty().addListener((observable, wasActive, isActive) -> {
+
+            if (!isActive) {
+
+                // the scene is no longer active so reset everything
+
+                // so that next time scene is active everything is loaded properly
+
+                switchMenuTo(menuBody);
+
+                switchMenuContentTo(EMPTY);
+
+            }
+
+        });
+
+    }
+
+
+
+    @Override
+
+    protected Node createBackground(double width, double height) {
+
+        return new Rectangle(app.getWidth(), app.getHeight(), Color.GREEN);
+
+    }
+
+
+
+    @Override
+
+    protected Node createTitleView(String title) {
+
+        Text titleView = FXGL.getUIFactory().newText(app.getSettings().getTitle(), 18);
+
+        titleView.setTranslateY(30);
+
+        return titleView;
+
+    }
+
+
+
+    @Override
+
+    protected Node createVersionView(String version) {
+
+        Text view = FXGL.getUIFactory().newText(version, 16);
+
+        view.setTranslateX(app.getWidth() - view.getLayoutBounds().getWidth());
+
+        view.setTranslateY(20);
+
+        return view;
+
+    }
+
+
+
+    @Override
+
+    protected Node createProfileView(String profileName) {
+
+        Text view = FXGL.getUIFactory().newText(profileName, 24);
+
+        view.setTranslateX(app.getWidth() - view.getLayoutBounds().getWidth());
+
+        view.setTranslateY(50);
+
+        return view;
+
+    }
+
+
+
+    @Override
+
+    protected void switchMenuTo(Node menuBox) {
+
+        vbox.getChildren().set(1, menuBox);
+
+    }
+
+
+
+    @Override
+
+    protected void switchMenuContentTo(Node content) {
+
+        contentRoot.getChildren().set(0, content);
+
+    }
+
+
+
+    private HBox makeMenuBar() {
+
+        ToggleButton tb1 = new ToggleButton("MAIN MENU");
+
+        ToggleButton tb2 = new ToggleButton("OPTIONS");
+
+       // ToggleButton tb3 = new ToggleButton("EXTRA");
+
+         tb1.setText("mainMenu");
+
+        tb2.setText("options");
+
+       // tb3.setText("extra");
+
+        tb1.setFont(FXGL.getUIFactory().newFont(18));
+
+        tb2.setFont(FXGL.getUIFactory().newFont(18));
+
+        //tb3.setFont(FXGL.getUIFactory().newFont(18));
+
+
+
+        ToggleGroup group = new ToggleGroup();
+
+        tb1.setToggleGroup(group);
+
+        tb2.setToggleGroup(group);
+
+       // tb3.setToggleGroup(group);
+
+
+
+        tb1.setUserData(menuBody);
+
+        tb2.setUserData(makeOptionsMenu());
+
+       //b3.setUserData(makeExtraMenu());
+
+
+
+        group.selectedToggleProperty().addListener((obs, old, newToggle) -> {
+
+            if (newToggle == null) {
+
+                group.selectToggle(old);
+
+                return;
+
+            }
+
+            switchMenuTo((Node)newToggle.getUserData());
+
+        });
+
+        group.selectToggle(tb1);
+
+
+
+        HBox hbox = new HBox(10, tb1, tb2/*, tb3*/);
+
+        hbox.setAlignment(Pos.TOP_CENTER);
+
+        return hbox;
+
+    }
+
+
+
+    private VBox createMenuBodyMainMenu() {
+
+        Button btnContinue = createActionButton("continue", this::fireContinue);
+
+        Button btnNew = createActionButton("newGame", this::fireNewGame);
+
+        Button btnLoad = createContentButton("load", this::createContentLoad);
+
+        Button btnLogout = createActionButton("logout", this::fireLogout);
+
+        Button btnExit = createActionButton("exit", this::fireExit);
+
+
+
+        btnContinue.disableProperty().bind(listener.hasSavesProperty().not());
+
+
+
+        return new VBox(10, btnContinue, btnNew, btnLoad, btnLogout, btnExit);
+
+    }
+
+
+
+    private VBox createMenuBodyGameMenu() {
+
+        Button btnResume = createActionButton("resume", this::fireResume);
+
+        Button btnSave = createActionButton("save", this::fireSave);
+
+        Button btnLoad = createContentButton("load", this::createContentLoad);
+
+        Button btnExit = createActionButton("exit", this::fireExitToMainMenu);
+
+
+
+        return new VBox(10, btnResume, btnSave, btnLoad, btnExit);
+
+    }
+
+
+
+    private VBox makeOptionsMenu() {
+
+
+
+        Button btnControls = createContentButton("controls", this::createContentControls);
+
+        Button btnVideo = createContentButton("video", this::createContentVideo);
+
+        Button btnAudio = createContentButton("audio", this::createContentAudio);
+
+
+
+        return new VBox(10, btnControls, btnVideo, btnAudio);
+
+    }
+
+
+
+   /* private VBox makeExtraMenu() {
+
+        Button btnCredits = createContentButton("credits", this::createContentCredits);
+
+        //Button btnTrophies = createContentButton("trophies", this::createContentAchievements);
+
+
+
+        return new VBox(10, btnCredits, btnTrophies);
+
+    }
 */
-        Group menuGroup = new Group();
-        menuRoot = menuGroup.getChildren();
-
-        // main menu
-        MenuItem itemResume = new MenuItem("New Game");
-        itemResume.setOnMouseClicked(event -> {
-            newGameEvent.set(true);
-            itemResume.setEnabled(false);
-        });
-        MenuItem itemContinue = new MenuItem("Continue");
-        itemContinue.setEnabled(false);
-        MenuItem itemOptions = new MenuItem("Options");
-        MenuItem itemCredits = new MenuItem("Credits");
-        itemCredits.setMenuContent(new MenuContent() {
-            @Override
-            protected void createContent(VBox vbox) {
-                Text textHead = new Text("This project makes use of:");
-                textHead.setFont(font);
-                textHead.setFill(Color.WHITE);
-
-                Text textJFX = new Text("Graphics Library and Application Framework: JavaFX 8.0.25");
-                textJFX.setFont(font);
-                textJFX.setFill(Color.WHITE);
-
-                Text textJBOX = new Text("Physics Engine: JBox2d 2.2.1.1 (jbox2d.org)");
-                textJBOX.setFont(font);
-                textJBOX.setFill(Color.WHITE);
-
-                Text textRES = new Text("Various in-game resources: (opengameart.org)");
-                textRES.setFont(font);
-                textRES.setFill(Color.WHITE);
-
-                vbox.getChildren().addAll(textHead, textJFX, textJBOX, textRES);
-            }
-        });
-        MenuItem itemExit = new MenuItem("Exit");
-        itemExit.setOnMouseClicked(event -> System.exit(0));
-
-        MenuBox menuMain = new MenuBox(itemResume, itemContinue, itemOptions, itemCredits, itemExit);
-
-        // options
-        MenuItem itemControls = new MenuItem("Controls");
-        itemControls.setMenuContent(new MenuContent() {
-            @Override
-            protected void createContent(VBox vbox) {
-                Text textHead = new Text("Here players will be able to change key bindings");
-                textHead.setFont(font);
-                textHead.setFill(Color.WHITE);
-
-                vbox.getChildren().add(textHead);
-            }
-        });
-        MenuItem itemVideo = new MenuItem("Video");
-        itemVideo.setMenuContent(new MenuContent() {
-            @Override
-            protected void createContent(VBox vbox) {
-                Text textHead = new Text("Resolutions:");
-                textHead.setFont(font);
-                textHead.setFill(Color.WHITE);
-
-                vbox.getChildren().add(textHead);
-
-                Screen screen = Screen.getPrimary();
-                int maxWidth = (int)screen.getBounds().getWidth();
-                int maxHeight = (int)screen.getBounds().getHeight();
-
-     /*           for (int i = 0; i <= 5; i += 2) {
-                    float ratio = 1 + i*0.1f;
-                    VideoMode mode = new VideoMode((int)(Config.APP_W * ratio), (int)(Config.APP_H * ratio), ratio);
-
-                    if (mode.width <= maxWidth && mode.height <= maxHeight) {
-                        MenuItem textMode = new MenuItem(mode.width + " X " + mode.height);
-                        textMode.setOnMouseClicked(event -> {
-                            Config.resolutionScale.set(mode.ratio);
-                        });
-                        vbox.getChildren().add(textMode);
-                    }
-                }*/
-            }
-        });
-        MenuItem itemAudio = new MenuItem("Audio");
-        itemAudio.setMenuContent(new MenuContent() {
-            @Override
-            protected void createContent(VBox vbox) {
-                Slider slider = new Slider(0, 1.0, 0.5);
-               // Config.volume.bind(slider.valueProperty());
-
-                Text textVolume = new Text();
-                textVolume.setFont(font);
-                textVolume.setFill(Color.WHITE);
-            //    textVolume.textProperty().bind(new SimpleStringProperty("Volume: ").concat(slider.valueProperty().multiply(100).asString("%.0f")).concat("%"));
-
-                HBox boxVolume = new HBox(slider, textVolume);
-                boxVolume.setAlignment(Pos.CENTER);
-
-                vbox.getChildren().addAll(boxVolume);
-            }
-        });
-
-        MenuBox menuOptions = new MenuBox(itemControls, itemVideo, itemAudio);
-
-        // add relationships
-        itemOptions.setChildMenu(menuOptions);
-
-        menuRoot.add(menuMain);
-        menuRoot.add(new MenuContent() {
-            @Override
-            protected void createContent(VBox vbox) {
-            }
-        });
-
-        switchMenuTo(menuMain);
-        getChildren().addAll(bg, menuGroup);
-    }
-
-    private void switchMenuTo(MenuBox menu) {
-        menu.setTranslateX(200);
-        menu.setTranslateY(300);
-        menuRoot.set(0, menu);
-    }
-
-    private void switchMenuContentTo(MenuContent content) {
-        content.setTranslateX(700);
-        content.setTranslateY(300);
-        menuRoot.set(1, content);
-    }
-
-    private abstract class MenuContent extends Parent {
-        protected abstract void createContent(VBox vbox);
-
-        public MenuContent() {
-            VBox vbox = new VBox();
-            vbox.setPadding(new Insets(50, 0, 0, 0));
-            createContent(vbox);
-            getChildren().add(vbox);
-        }
-    }
-
-    private class MenuBox extends VBox {
-        public MenuBox(MenuItem... items) {
-            super(items);
-            for (MenuItem item : items) {
-                item.setMenuParent(this);
-            }
-        }
-    }
 
     /**
-     * Menu item will do one of the following:
+
+     * Creates a new button with given name that performs given action on click/press.
+
      *
-     * 1. some action
-     * 2. open child menu
-     * 3. show menu content;
+
+     * @param name  button name
+
+     * @param action button action
+
+     * @return new button
+
      */
 
-    private class MenuItem extends Parent {
-        private MenuBox menuParent;
-        private MenuContent menuContent;
+    protected final Button createActionButton(String name, Runnable action) {
 
-        public MenuItem(String name) {
-            Text text = new Text(name);
-            text.setFill(Color.WHITE);
-            text.setFont(Font.font(48));
+        Button btn = FXGL.getUIFactory().newButton(name);
 
-            getChildren().addAll(text);
+        btn.setOnAction(e -> action.run());
 
-            this.setOnMouseEntered(event -> {
-                text.setStroke(Color.BLUE);
-            });
+        return btn;
 
-            this.setOnMouseExited(event -> {
-                text.setStroke(null);
-            });
-
-            this.setOnMousePressed(event -> {
-                this.setEffect(new Glow(1));
-            });
-
-            this.setOnMouseReleased(event -> {
-                this.setEffect(null);
-            });
-        }
-
-        public void setText(String name) {
-            Text text = new Text(name);
-            text.setFill(Color.WHITE);
-            text.setFont(Font.font(48));
-            getChildren().set(0, text);
-        }
-
-        public void setMenuParent(MenuBox menu) {
-            menuParent = menu;
-        }
-
-        public void setMenuContent(MenuContent content) {
-            menuContent = content;
-            this.setOnMouseClicked(event -> {
-                switchMenuContentTo(menuContent);
-            });
-        }
-
-        public MenuBox getMenuParent() {
-            return menuParent;
-        }
-
-        public MenuContent getMenuContent() {
-            return menuContent;
-        }
-
-        public void setEnabled(boolean b) {
-            this.setDisable(!b);
-            this.setOpacity(b ? 1 : 0.33);
-        }
-
-        public void setChildMenu(MenuBox menu) {
-            MenuItem back = new MenuItem("<--");
-            menu.getChildren().add(0, back);
-
-            back.setOnMouseClicked(evt -> {
-                switchMenuTo(MenuItem.this.menuParent);
-            });
-
-            this.setOnMouseClicked(event -> {
-                switchMenuTo(menu);
-            });
-        }
     }
 
-    private static class VideoMode {
-        private int width, height;
-        private float ratio;
 
-        public VideoMode(int w, int h, float ratio) {
-            this.width = w;
-            this.height = h;
-            this.ratio = ratio;
-        }
+
+    /**
+
+     * Creates a new button with given name that performs given action on click/press.
+
+     *
+
+     * @param name  button name (with binding)
+
+     * @param action button action
+
+     * @return new button
+
+     */
+/*
+    protected final Button createActionButton(StringBinding name, Runnable action) {
+
+        Button btn = FXGL.getUIFactory().newButton(name);
+
+        btn.setOnAction(e -> action.run());
+
+        return btn;
+
     }
+
+*/
+
+    /**
+
+     * Creates a new button with given name that sets given content on click/press.
+
+     *
+
+     * @param name  button name
+
+     * @param contentSupplier content supplier
+
+     * @return new button
+
+     */
+
+    @SuppressWarnings("unchecked")
+
+    protected final Button createContentButton(String name, Supplier<MenuContent> contentSupplier) {
+
+        Button btn = FXGL.getUIFactory().newButton(name);
+
+        btn.setUserData(contentSupplier);
+
+        btn.setOnAction(e -> switchMenuContentTo(((Supplier<MenuContent>)btn.getUserData()).get()));
+
+        return btn;
+
+    }
+
+
+
+    /**
+
+     * Creates a new button with given name that sets given content on click/press.
+
+     *
+
+     * @param name  button name (with binding)
+
+     * @param contentSupplier content supplier
+
+     * @return new button
+
+     */
+/*
+    @SuppressWarnings("unchecked")
+
+    protected final Button createContentButton(StringBinding name, Supplier<MenuContent> contentSupplier) {
+
+        Button btn = FXGL.getUIFactory().newButton(name);
+
+        btn.setUserData(contentSupplier);
+
+        btn.setOnAction(e -> switchMenuContentTo(((Supplier<MenuContent>)btn.getUserData()).get()));
+
+        return btn;
+
+    }*/
+
 }
-
-

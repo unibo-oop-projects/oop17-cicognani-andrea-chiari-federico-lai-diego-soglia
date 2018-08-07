@@ -25,6 +25,7 @@ import collision.ColPlayerRock;
 import collision.ColPlayerWeed;
 import controller.PlayerControl;
 import controller.MowerUiController;
+import factory.MenuFactory;
 import factory.MowerFactory;
 import factory.MowerType;
 import javafx.application.ConditionalFeature;
@@ -115,6 +116,7 @@ public class MowerApp extends GameApplication {
 		settings.setIntroEnabled(false);
 		settings.setMenuEnabled(true);
 
+		settings.setSceneFactory(new MenuFactory());
 	}
 
 
