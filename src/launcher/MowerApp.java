@@ -9,6 +9,7 @@ import com.almasb.fxgl.entity.components.CollidableComponent;
 import com.almasb.fxgl.extra.ai.pathfinding.AStarGrid;
 import com.almasb.fxgl.extra.ai.pathfinding.NodeState;
 import com.almasb.fxgl.input.UserAction;
+import com.almasb.fxgl.io.FS;
 import com.almasb.fxgl.parser.text.TextLevelParser;
 import com.almasb.fxgl.physics.CollisionHandler;
 import com.almasb.fxgl.settings.GameSettings;
@@ -34,6 +35,7 @@ import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
 import launcher.Menu;
+import scoreboard.Scoreboard;
 
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
@@ -52,6 +54,9 @@ public class MowerApp extends GameApplication {
 
 	private static final int UI_SIZE = 40;
 
+	 public static final String SAVE_DATA_NAME = "./hiscore.dat";
+	 public static final int ACHIEVEMENT_MASTER_SCORER = 1000;
+
 	private Entity player, wall, fuel;
 
 	// seconds
@@ -61,6 +66,11 @@ public class MowerApp extends GameApplication {
 	private int MAX = 400;
 
 	public static int total;
+
+	private int highScore;
+    private String highScoreName;
+
+    private Scoreboard savedData = null;
 
 	private Text uiText;
 
@@ -173,8 +183,25 @@ public class MowerApp extends GameApplication {
 		vars.put("gas", TIME_PER_LEVEL);
 	}
 
-	@Override
-	protected void initGame() {
+
+	 @Override
+	    protected void initGame() {
+
+	        // we have to use file system directly, since we are running without menus
+	        FS.<Scoreboard>readDataTask(SAVE_DATA_NAME)
+	                .onSuccess(data -> savedData = data)
+	                .onFailure(ignore -> {})
+	                .run();
+
+	        initGame(savedData == null
+	                ? new Scoreboard("CPU", ACHIEVEMENT_MASTER_SCORER)
+	                : savedData);
+	    }
+
+
+
+
+	 private void initGame(Scoreboard data) {
 		MowerFactory factory = new MowerFactory();
 
 		getGameWorld().addEntityFactory(factory);
@@ -183,6 +210,10 @@ public class MowerApp extends GameApplication {
 
 		Level level = parser.parse("map2.txt");
 		getGameWorld().setLevel(level);
+
+		highScoreName = data.getName();
+        highScore = data.getHighScore();
+
 
 		// init the A* underlying grid and mark nodes where blocks are as not
 		// walkable
@@ -207,7 +238,7 @@ public class MowerApp extends GameApplication {
 			System.out.println("Tempo rimanente: " + geti("gas"));
 			getGameState().<Integer>addListener("gas", (old, now) -> {
 				if (now <= 0) {
-					onPlayerKilled();
+					showGameOver();
 				}
 			});
 
@@ -344,6 +375,31 @@ public class MowerApp extends GameApplication {
 		getDisplay().showMessageBox("Hai tagliato tutta l'erba in tempo, congratulazioni!", this::exit);
 
 	}
+
+	private void showGameOver() {
+        getDisplay().showConfirmationBox("Demo Over. Play Again?", yes -> {
+            if (yes) {
+                getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
+                startNewGame();
+            } else {
+
+                int score = getGameState().getInt("score");
+
+                if (score > highScore) {
+                    getDisplay().showInputBox("High Score! Enter your name", playerName -> {
+
+                        // we have to use file system directly, since we are running without menus
+                        FS.writeDataTask(new Scoreboard(playerName, score), SAVE_DATA_NAME).run();
+
+                        exit();
+                    });
+                } else {
+                    exit();
+                }
+            }
+        });
+    }
+
 
 	public static void main(String[] args) {
 		launch(args);
