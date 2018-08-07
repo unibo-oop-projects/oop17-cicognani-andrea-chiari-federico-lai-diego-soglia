@@ -50,13 +50,11 @@ import static com.almasb.fxgl.app.DSLKt.inc;
 public class MowerApp extends GameApplication {
 
 	public static final int BLOCK_SIZE = 40;
-
 	public static final int MAP_SIZE = 21;
-
 	private static final int UI_SIZE = 40;
 
-	 public static final String SAVE_DATA_NAME = "./hiscore.dat";
-	 public static final int ACHIEVEMENT_MASTER_SCORER = 1000;
+	public static final String SAVE_DATA_NAME = "./hiscore.dat";
+	public static final int ACHIEVEMENT_MASTER_SCORER = 1000;
 
 	private Entity player, wall, fuel;
 
@@ -65,13 +63,12 @@ public class MowerApp extends GameApplication {
 	public static final int FUEL_SPAWN_TIME = 5;
 
 	private int MAX = 400;
-
 	public static int total;
 
 	private int highScore;
-    private String highScoreName;
+	private String highScoreName;
 
-    private Scoreboard savedData = null;
+	private Scoreboard savedData = null;
 
 	private Text uiText;
 
@@ -80,12 +77,14 @@ public class MowerApp extends GameApplication {
 		return randomPos;
 	}
 
+	// variabili per provare gli spawn della tanica
+	private int XFUELPOS = randomFuelPos(); // era 300
 
-	//variabili per provare gli spawn della tanica
-	private int XFUELPOS = randomFuelPos(); //era 300
+	private int YFUELPOS = randomFuelPos(); // era 300
 
-	private int YFUELPOS = randomFuelPos(); //era 300
-
+	// variabili per gestione dei livelli
+	private String[] mapSelection = { "map1.txt", "map2.txt", "map3.txt" };
+	private int gameLevel = 0;
 
 	public Entity getPlayer() {
 		return getGameWorld().getSingleton(MowerType.PLAYER).get();
@@ -119,24 +118,22 @@ public class MowerApp extends GameApplication {
 		settings.setSceneFactory(new MenuFactory());
 	}
 
-
-
 	private MowerUiController uiController;
 
-	protected void initUI(){
+	protected void initUI() {
 		uiController = new MowerUiController();
-        getStateMachine().getPlayState().addStateListener(uiController);
+		getStateMachine().getPlayState().addStateListener(uiController);
 
-        UI ui = getAssetLoader().loadUI("mower_ui.fxml", uiController);
-        ui.getRoot().setTranslateX(MAP_SIZE /* BLOCK_SIZE*/);
+		UI ui = getAssetLoader().loadUI("mower_ui.fxml", uiController);
+		ui.getRoot().setTranslateX(MAP_SIZE /* BLOCK_SIZE */);
 
-        uiController.getLabelScore().textProperty().bind(getGameState().intProperty("score").asString("Score:\n%d"));
+		uiController.getLabelScore().textProperty().bind(getGameState().intProperty("score").asString("Score:\n%d"));
 
-        getGameScene().addUI(ui);
+		getGameScene().addUI(ui);
 
-	    //uiText.textProperty(geti("score"));
+		// uiText.textProperty(geti("score"));
 
-	    //getSceneManager().addUINodes(uiText);
+		// getSceneManager().addUINodes(uiText);
 	}
 
 	@Override
@@ -185,51 +182,41 @@ public class MowerApp extends GameApplication {
 		vars.put("gas", TIME_PER_LEVEL);
 	}
 
+	@Override
+	protected void initGame() {
 
-	 @Override
-	    protected void initGame() {
+		// we have to use file system directly, since we are running without
+		// menus
+		FS.<Scoreboard>readDataTask(SAVE_DATA_NAME).onSuccess(data -> savedData = data).onFailure(ignore -> {
+		}).run();
 
-	        // we have to use file system directly, since we are running without menus
-	        FS.<Scoreboard>readDataTask(SAVE_DATA_NAME)
-	                .onSuccess(data -> savedData = data)
-	                .onFailure(ignore -> {})
-	                .run();
+		initGame(savedData == null ? new Scoreboard("CPU", ACHIEVEMENT_MASTER_SCORER) : savedData);
+	}
 
-	        initGame(savedData == null
-	                ? new Scoreboard("CPU", ACHIEVEMENT_MASTER_SCORER)
-	                : savedData);
-	    }
-
-
-
-
-	 private void initGame(Scoreboard data) {
+	private void mapSelector(String map) {
 		MowerFactory factory = new MowerFactory();
-
 		getGameWorld().addEntityFactory(factory);
-
 		TextLevelParser parser = new TextLevelParser(factory);
-
-		Level level = parser.parse("map2.txt");
+		Level level = parser.parse(map);
 		getGameWorld().setLevel(level);
+	}
+
+	private void initGame(Scoreboard data) {
+		mapSelector(mapSelection[gameLevel]);
 
 		highScoreName = data.getName();
-        highScore = data.getHighScore();
-
+		highScore = data.getHighScore();
 
 		// init the A* underlying grid and mark nodes where blocks are as not
 		// walkable
 		grid = new AStarGrid(MAP_SIZE, MAP_SIZE);
 
-		 getGameWorld().getEntitiesByType(MowerType.BLOCK)
-		 	.stream()
-		 	.map(Entity::getPosition)
-		 	.forEach(point -> {
-		 			int x = (int) point.getX() / BLOCK_SIZE;
-		 			int y = (int) point.getY() / BLOCK_SIZE;
+		getGameWorld().getEntitiesByType(MowerType.BLOCK).stream().map(Entity::getPosition).forEach(point -> {
+			int x = (int) point.getX() / BLOCK_SIZE;
+			int y = (int) point.getY() / BLOCK_SIZE;
 
-		 			grid.setNodeState(x, y, NodeState.NOT_WALKABLE);
-         });
+			grid.setNodeState(x, y, NodeState.NOT_WALKABLE);
+		});
 
 		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
 
@@ -246,9 +233,9 @@ public class MowerApp extends GameApplication {
 
 		}, Duration.seconds(1));
 
-		//spawn iniziale della tanica
+		// spawn iniziale della tanica
 		getMasterTimer().runOnceAfter(() -> {
-			getGameWorld().spawn("fuel", XFUELPOS,YFUELPOS );
+			getGameWorld().spawn("fuel", XFUELPOS, YFUELPOS);
 			XFUELPOS = randomFuelPos();
 			YFUELPOS = randomFuelPos();
 		}, Duration.seconds(FUEL_SPAWN_TIME));
@@ -265,8 +252,6 @@ public class MowerApp extends GameApplication {
 			// order of types is the same as passed into the constructor
 			@Override
 			protected void onCollisionBegin(Entity player, Entity weed) {
-
-
 
 				inc("weedtiles", -1);
 				inc("score", +50);
@@ -333,12 +318,7 @@ public class MowerApp extends GameApplication {
 
 	}
 
-
 	private ProgressBar timeBar;
-
-
-
-
 
 	/*
 	 * private PacmanUIController uiController;
@@ -371,37 +351,55 @@ public class MowerApp extends GameApplication {
 		getDisplay().showMessageBox("Benzina finita. Mi dispiace!", this::exit);
 		requestNewGame = true;
 	}
+	
+	//resets all paramethers required and loads new levels
+	private void nextMap(){
+		if(gameLevel>=mapSelection.length){
+			gameLevel=0;
+			showGameOver();
+		}else{
+		getGameWorld().clear();
+		mapSelector(mapSelection[gameLevel]);
+		getGameState().setValue("gas", TIME_PER_LEVEL);
+		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
+		}
+	}
+	
+	
 
 	private void gameOver() {
 		// VITTORIA, TUTTA L'ERBA � STATA TAGLIATA
-		getDisplay().showMessageBox("Hai tagliato tutta l'erba in tempo, congratulazioni!", this::exit);
+		getDisplay().showMessageBox("Hai tagliato tutta l'erba in tempo, congratulazioni!", () -> {
+			gameLevel++;
+			nextMap();
+		});
 
 	}
 
 	private void showGameOver() {
-        getDisplay().showConfirmationBox("Demo Over. Play Again?", yes -> {
-            if (yes) {
-                getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
-                startNewGame();
-            } else {
+		getDisplay().showConfirmationBox("Demo Over. Play Again?", yes -> {
+			if (yes) {
+				getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
+				startNewGame();
+			} else {
 
-                int score = getGameState().getInt("score");
+				int score = getGameState().getInt("score");
 
-                if (score > highScore) {
-                    getDisplay().showInputBox("High Score! Enter your name", playerName -> {
+				if (score > highScore) {
+					getDisplay().showInputBox("High Score! Enter your name", playerName -> {
 
-                        // we have to use file system directly, since we are running without menus
-                        FS.writeDataTask(new Scoreboard(playerName, score), SAVE_DATA_NAME).run();
+						// we have to use file system directly, since we are
+						// running without menus
+						FS.writeDataTask(new Scoreboard(playerName, score), SAVE_DATA_NAME).run();
 
-                        exit();
-                    });
-                } else {
-                    exit();
-                }
-            }
-        });
-    }
-
+						exit();
+					});
+				} else {
+					exit();
+				}
+			}
+		});
+	}
 
 	public static void main(String[] args) {
 		launch(args);
