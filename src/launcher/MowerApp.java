@@ -71,11 +71,7 @@ public class MowerApp extends GameApplication {
 	private Scoreboard savedData = null;
 
 	private Text uiText;
-
-	private int randomFuelPos() {
-		int randomPos = ThreadLocalRandom.current().nextInt(0, MAX + 1);
-		return randomPos;
-	}
+	private AStarGrid grid;
 
 	// variabili per provare gli spawn della tanica
 	private int XFUELPOS = randomFuelPos(); // era 300
@@ -83,8 +79,14 @@ public class MowerApp extends GameApplication {
 	private int YFUELPOS = randomFuelPos(); // era 300
 
 	// variabili per gestione dei livelli
-	private String[] mapSelection = { "map1.txt", "map2.txt", "map3.txt" };
+	private String[] mapSelection = { "map1.txt", "map2.txt", "map3.txt"};
 	private int gameLevel = 0;
+
+
+	private int randomFuelPos() {
+		int randomPos = ThreadLocalRandom.current().nextInt(0, MAX + 1);
+		return randomPos;
+	}
 
 	public Entity getPlayer() {
 		return getGameWorld().getSingleton(MowerType.PLAYER).get();
@@ -94,8 +96,6 @@ public class MowerApp extends GameApplication {
 		return getPlayer().getComponent(PlayerControl.class);
 
 	}
-
-	private AStarGrid grid;
 
 	public AStarGrid getGrid() {
 		return grid;
@@ -114,7 +114,6 @@ public class MowerApp extends GameApplication {
 		settings.setApplicationMode(ApplicationMode.DEVELOPER);
 		settings.setIntroEnabled(false);
 		settings.setMenuEnabled(true);
-
 		settings.setSceneFactory(new MenuFactory());
 	}
 
@@ -201,6 +200,27 @@ public class MowerApp extends GameApplication {
 		getGameWorld().setLevel(level);
 	}
 
+	private void timerStart(){
+		getMasterTimer().runAtInterval(() -> {
+			inc("gas", -1);
+			System.out.println("Tempo rimanente: " + geti("gas"));
+			getGameState().<Integer>addListener("gas", (old, now) -> {
+				if (now <= 0) {
+					showGameOver();
+				}
+			});
+
+		}, Duration.seconds(1));
+
+		// spawn iniziale della tanica
+		getMasterTimer().runOnceAfter(() -> {
+			getGameWorld().spawn("fuel", XFUELPOS, YFUELPOS);
+			XFUELPOS = randomFuelPos();
+			YFUELPOS = randomFuelPos();
+		}, Duration.seconds(FUEL_SPAWN_TIME));
+
+	}
+
 	private void initGame(Scoreboard data) {
 		mapSelector(mapSelection[gameLevel]);
 
@@ -219,26 +239,10 @@ public class MowerApp extends GameApplication {
 		});
 
 		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
-
 		total = geti("weedtiles");
 
-		getMasterTimer().runAtInterval(() -> {
-			inc("gas", -1);
-			System.out.println("Tempo rimanente: " + geti("gas"));
-			getGameState().<Integer>addListener("gas", (old, now) -> {
-				if (now <= 0) {
-					showGameOver();
-				}
-			});
-
-		}, Duration.seconds(1));
-
-		// spawn iniziale della tanica
-		getMasterTimer().runOnceAfter(() -> {
-			getGameWorld().spawn("fuel", XFUELPOS, YFUELPOS);
-			XFUELPOS = randomFuelPos();
-			YFUELPOS = randomFuelPos();
-		}, Duration.seconds(FUEL_SPAWN_TIME));
+		//timers start
+		timerStart();
 
 		// playerControl = new PlayerControl();
 	}
@@ -344,14 +348,6 @@ public class MowerApp extends GameApplication {
 	 *
 	 */
 
-	private boolean requestNewGame = false;
-
-	// GAMEOVER, BENZINA FINITA
-	public void onPlayerKilled() {
-		getDisplay().showMessageBox("Benzina finita. Mi dispiace!", this::exit);
-		requestNewGame = true;
-	}
-	
 	//resets all paramethers required and loads new levels
 	private void nextMap(){
 		if(gameLevel>=mapSelection.length){
@@ -360,12 +356,12 @@ public class MowerApp extends GameApplication {
 		}else{
 		getGameWorld().clear();
 		mapSelector(mapSelection[gameLevel]);
+		getMasterTimer().clear();
+		timerStart();
 		getGameState().setValue("gas", TIME_PER_LEVEL);
 		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
 		}
 	}
-	
-	
 
 	private void gameOver() {
 		// VITTORIA, TUTTA L'ERBA � STATA TAGLIATA
@@ -376,22 +372,27 @@ public class MowerApp extends GameApplication {
 
 	}
 
+// GAMEOVER, BENZINA FINITA
+	public void onPlayerKilled() {
+		getDisplay().showMessageBox("Benzina finita. Mi dispiace!", () -> {
+			showGameOver();
+		});
+	}
+
 	private void showGameOver() {
 		getDisplay().showConfirmationBox("Demo Over. Play Again?", yes -> {
 			if (yes) {
 				getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
+				gameLevel=0;
+				getGameState().clear();
 				startNewGame();
 			} else {
-
 				int score = getGameState().getInt("score");
-
 				if (score > highScore) {
 					getDisplay().showInputBox("High Score! Enter your name", playerName -> {
-
 						// we have to use file system directly, since we are
 						// running without menus
 						FS.writeDataTask(new Scoreboard(playerName, score), SAVE_DATA_NAME).run();
-
 						exit();
 					});
 				} else {
