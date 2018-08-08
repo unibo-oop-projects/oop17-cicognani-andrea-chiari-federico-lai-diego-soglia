@@ -56,6 +56,9 @@ public class MowerApp extends GameApplication {
 	public static final String SAVE_DATA_NAME = "./hiscore.dat";
 	public static final int ACHIEVEMENT_MASTER_SCORER = 1000;
 
+	public static final int XRANDPOS = 0;
+	public static final int YRANDPOS = 0;
+
 	private Entity player, wall, fuel;
 
 	// seconds
@@ -317,6 +320,50 @@ public class MowerApp extends GameApplication {
 			@Override
 			protected void onCollisionBegin(Entity player, Entity block) {
 				block.addComponent(new CollidableComponent(false));
+			}
+		});
+
+
+		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.GRAVEL) {
+
+			// order of types is the same as passed into the constructor
+			@Override
+			protected void onCollisionBegin(Entity player, Entity gravel) {
+
+				inc("gas", -5);
+				inc("score", -50);
+				System.out.println("Tagliato fiore, score attuale: " + geti("score"));
+				gravel.removeFromWorld();
+				for(int x = 0; x<4; x++){
+				int xrandpos = ThreadLocalRandom.current().nextInt(0, MAX + 1);
+				int yrandpos = ThreadLocalRandom.current().nextInt(0, MAX + 1);
+				getGameWorld().spawn("sgravel", xrandpos, yrandpos);
+
+				}
+			}
+		});
+
+		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.SGRAVEL) {
+
+			// order of types is the same as passed into the constructor
+			@Override
+			protected void onCollisionBegin(Entity player, Entity sgravel) {
+
+				inc("gas", -3);
+				inc("score", -50);
+				sgravel.removeFromWorld();
+
+			}
+		});
+
+		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.SLOWER) {
+
+
+			@Override
+			protected void onCollisionBegin(Entity player, Entity slower) {
+
+
+
 			}
 		});
 

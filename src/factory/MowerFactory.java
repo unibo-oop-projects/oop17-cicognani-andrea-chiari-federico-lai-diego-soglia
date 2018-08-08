@@ -84,6 +84,38 @@ public class MowerFactory implements TextEntityFactory {
                 .build();
     }
 
+
+    @SpawnSymbol('G')
+    public Entity newGravel(SpawnData data) {
+        EntityView view = new EntityView(texture("rocksimage.png"));
+        view.setTranslateX(2.5);
+
+        return Entities.builder().from(data).type(MowerType.GRAVEL).bbox(new HitBox("Main", BoundingShape.box(40, 40)))
+                .viewFromNodeWithBBox(view).renderLayer(RenderLayer.BACKGROUND).with(new CollidableComponent(true))
+                .build();
+    }
+
+    @Spawns("sgravel")
+    public Entity newSGravel(SpawnData data) {
+        EntityView view = new EntityView(texture("rocksimage.png"));
+        view.setTranslateX(2.5);
+
+        return Entities.builder().from(data).type(MowerType.SGRAVEL).bbox(new HitBox("Main", BoundingShape.box(40, 40)))
+                .viewFromNodeWithBBox(view).renderLayer(RenderLayer.BACKGROUND).with(new CollidableComponent(true))
+                .build();
+    }
+
+    @SpawnSymbol('S')
+    public Entity newSlower(SpawnData data) {
+        EntityView view = new EntityView(texture("rocksimage.png"));
+        view.setTranslateX(2.5);
+
+        return Entities.builder().from(data).type(MowerType.SLOWER).bbox(new HitBox("Main", BoundingShape.box(40, 40)))
+                .viewFromNodeWithBBox(view).renderLayer(RenderLayer.BACKGROUND).with(new CollidableComponent(true))
+                .build();
+    }
+
+
     @Override
     public int blockHeight() {
 
