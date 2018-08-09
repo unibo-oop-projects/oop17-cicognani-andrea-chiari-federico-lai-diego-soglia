@@ -18,6 +18,8 @@ import com.almasb.fxgl.ui.ProgressBar;
 import com.almasb.fxgl.ui.UI;
 import com.almasb.fxgl.ui.UIController;
 import com.sun.javafx.geom.Rectangle;
+import com.almasb.fxgl.app.FXGL;
+import com.almasb.fxgl.input.Input;
 
 import collision.ColPlayerFlower;
 import collision.ColPlayerFuel;
@@ -103,6 +105,14 @@ public class MowerApp extends GameApplication {
 	public AStarGrid getGrid() {
 		return grid;
 	}
+
+	// background music (menu and in game)
+	@Override
+	protected void preInit() {
+	        getAudioPlayer().setGlobalSoundVolume(0.2);
+	        getAudioPlayer().setGlobalMusicVolume(0.2);
+
+	        FXGL.getAudioPlayer().loopBGM("bgm.mp3");}
 
 	@Override
 	protected void initSettings(GameSettings settings) {
