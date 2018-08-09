@@ -9,7 +9,7 @@
 <?import javafx.scene.canvas.Canvas?>
 <?import com.almasb.fxgl.ui.ProgressBar?>
 
-<Pane fx:id="root" prefWidth="800" prefHeight="40"
+<Pane fx:id="root" prefWidth="840" prefHeight="440"
       xmlns="http://javafx.com/javafx/8.0.60"
       xmlns:fx="http://javafx.com/fxml/1">
 

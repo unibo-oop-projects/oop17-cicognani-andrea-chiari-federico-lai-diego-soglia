@@ -54,10 +54,10 @@ public class PlayerControl extends Component {
         speed = tpf * 60;
 
         if (position.getX() < 0) {
-            position.setX(MowerApp.BLOCK_SIZE * MowerApp.MAP_SIZE - bbox.getWidth() - 5);
+            position.setX(MowerApp.BLOCK_SIZE * MowerApp.MAP_SIZE_X - bbox.getWidth() - 5);
         }
 
-        if (bbox.getMaxXWorld() > MowerApp.BLOCK_SIZE * MowerApp.MAP_SIZE) {
+        if (bbox.getMaxXWorld() > MowerApp.BLOCK_SIZE * MowerApp.MAP_SIZE_X) {
             position.setX(0);
         }
     }

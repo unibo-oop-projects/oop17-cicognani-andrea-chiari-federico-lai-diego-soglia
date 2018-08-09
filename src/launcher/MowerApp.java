@@ -50,8 +50,8 @@ import static com.almasb.fxgl.app.DSLKt.inc;
 public class MowerApp extends GameApplication {
 
 	public static final int BLOCK_SIZE = 40;
-	public static final int MAP_SIZE = 21;
-	private static final int UI_SIZE = 40;
+	public static final int MAP_SIZE_X = 21;
+	public static final int MAP_SIZE_Y = 11;
 
 	public static final String SAVE_DATA_NAME = "./hiscore.dat";
 	public static final int ACHIEVEMENT_MASTER_SCORER = 1000;
@@ -106,14 +106,11 @@ public class MowerApp extends GameApplication {
 
 	@Override
 	protected void initSettings(GameSettings settings) {
-		settings.setWidth(840);
-		settings.setHeight(440);
-		settings.setWidth(MAP_SIZE * BLOCK_SIZE + UI_SIZE);
-		settings.setHeight(MAP_SIZE * BLOCK_SIZE);
+		settings.setWidth(MAP_SIZE_X * BLOCK_SIZE);
+		settings.setHeight(MAP_SIZE_Y * BLOCK_SIZE);
 		settings.setTitle("Java Mower");
 		settings.setVersion("v0.1");
 		settings.setCloseConfirmation(true);
-		settings.setProfilingEnabled(false);
 		settings.setApplicationMode(ApplicationMode.DEVELOPER);
 		settings.setIntroEnabled(false);
 		settings.setMenuEnabled(true);
@@ -127,7 +124,7 @@ public class MowerApp extends GameApplication {
 		getStateMachine().getPlayState().addStateListener(uiController);
 
 		UI ui = getAssetLoader().loadUI("mower_ui.fxml", uiController);
-		ui.getRoot().setTranslateX(MAP_SIZE /* BLOCK_SIZE */);
+		ui.getRoot().setTranslateX(MAP_SIZE_X /* BLOCK_SIZE */);
 
 		uiController.getLabelScore().textProperty().bind(getGameState().intProperty("score").asString("Score:\n%d"));
 
@@ -232,7 +229,7 @@ public class MowerApp extends GameApplication {
 
 		// init the A* underlying grid and mark nodes where blocks are as not
 		// walkable
-		grid = new AStarGrid(MAP_SIZE, MAP_SIZE);
+		grid = new AStarGrid(MAP_SIZE_X, MAP_SIZE_Y);
 
 		getGameWorld().getEntitiesByType(MowerType.BLOCK).stream().map(Entity::getPosition).forEach(point -> {
 			int x = (int) point.getX() / BLOCK_SIZE;
@@ -266,7 +263,8 @@ public class MowerApp extends GameApplication {
 				if (geti("weedtiles") == 0) {
 					gameOver();
 				}
-				System.out.println("Raccolto erba, score attuale: " + geti("score"));
+				System.out.println("Raccolto erba" + geti("weedtiles")+", score attuale: " + geti("score"));
+				System.out.println(total);
 				weed.removeFromWorld();
 			}
 		});
@@ -369,32 +367,6 @@ public class MowerApp extends GameApplication {
 
 	}
 
-	private ProgressBar timeBar;
-
-	/*
-	 * private PacmanUIController uiController;
-	 *
-	 * @Override protected void initUI() { uiController = new
-	 * PacmanUIController();
-	 * getStateMachine().getPlayState().addStateListener(uiController);
-	 *
-	 * UI ui = getAssetLoader().loadUI("pacman_ui.fxml", uiController);
-	 * ui.getRoot().setTranslateX(MAP_SIZE * BLOCK_SIZE);
-	 *
-	 * uiController.getLabelScore().textProperty().bind(getGameState().
-	 * intProperty("score").asString("Score:\n[%d]"));
-	 * uIController.getLabelTeleport().textProperty().bind(getGameState().
-	 * intProperty("teleport").asString("Teleports:\n[%d]"));
-	 *
-	 * getGameScene().addUI(ui); }
-	 *
-	 * @Override protected void onPostUpdate(double tpf) { if (requestNewGame) {
-	 * requestNewGame = false;
-	 * getStateMachine().getPlayState().removeStateListener(uiController);
-	 * startNewGame(); } }
-	 *
-	 */
-
 	//resets all paramethers required and loads new levels
 	private void nextMap(){
 		if(gameLevel>=mapSelection.length){
@@ -407,6 +379,8 @@ public class MowerApp extends GameApplication {
 		timerStart();
 		getGameState().setValue("gas", TIME_PER_LEVEL);
 		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
+		total = geti("weedtiles");
+		initUI();
 		}
 	}
 
