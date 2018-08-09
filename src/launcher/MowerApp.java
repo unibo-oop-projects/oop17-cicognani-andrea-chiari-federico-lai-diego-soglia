@@ -84,8 +84,9 @@ public class MowerApp extends GameApplication {
 	private int YFUELPOS = randomFuelPos(); // era 300
 
 	// variabili per gestione dei livelli
-	private String[] mapSelection = { "map1.txt", "map2.txt", "map3.txt"};
+	private String[] mapSelection = { "map1.txt", "maptry.txt", "map2.txt", "map3.txt"};
 	private int gameLevel = 0;
+	boolean gameOver = false;
 
 
 	private int randomFuelPos() {
@@ -216,9 +217,12 @@ public class MowerApp extends GameApplication {
 			System.out.println("Tempo rimanente: " + geti("gas"));
 			getGameState().<Integer>addListener("gas", (old, now) -> {
 				if (now <= 0) {
-					showGameOver();
+					gameOver=true;
 				}
 			});
+			if(gameOver==true){
+				showGameOver();
+			}
 
 		}, Duration.seconds(1));
 
@@ -350,6 +354,7 @@ public class MowerApp extends GameApplication {
 				int xrandpos = ThreadLocalRandom.current().nextInt(0, MAX + 1);
 				int yrandpos = ThreadLocalRandom.current().nextInt(0, MAX + 1);
 				getGameWorld().spawn("sgravel", xrandpos, yrandpos);
+				getGameWorld().spawn("grass", gravel.getX(), gravel.getY());
 
 				}
 			}
@@ -373,7 +378,6 @@ public class MowerApp extends GameApplication {
 
 			@Override
 			protected void onCollisionBegin(Entity player, Entity water) {
-
 				showGameOver();
 
 
@@ -420,8 +424,8 @@ public class MowerApp extends GameApplication {
 		getDisplay().showConfirmationBox("Demo Over. Play Again?", yes -> {
 			if (yes) {
 				getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
+				gameOver = false;
 				gameLevel=0;
-				getGameState().clear();
 				startNewGame();
 			} else {
 				int score = getGameState().getInt("score");
