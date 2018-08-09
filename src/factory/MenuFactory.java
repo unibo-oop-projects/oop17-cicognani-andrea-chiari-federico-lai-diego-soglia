@@ -18,7 +18,7 @@ public class MenuFactory extends SceneFactory {
 	@Override
 	public FXGLMenu newGameMenu(GameApplication app) {
 
-		return super.newGameMenu(app);
+		return new Menu(app, MenuType.GAME_MENU);
 	}
 
 }

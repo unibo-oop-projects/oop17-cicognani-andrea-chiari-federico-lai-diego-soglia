@@ -261,10 +261,6 @@ public class Menu extends FXGLMenu {
 
         Button btnNew = createActionButton("newGame", this::fireNewGame);
 
-        Button btnLoad = createContentButton("load", this::createContentLoad);
-
-        Button btnLogout = createActionButton("logout", this::fireLogout);
-
         Button btnExit = createActionButton("exit", this::fireExit);
 
 
@@ -273,7 +269,7 @@ public class Menu extends FXGLMenu {
 
 
 
-        return new VBox(10, btnContinue, btnNew, btnLoad, btnLogout, btnExit);
+        return new VBox(10, btnContinue, btnNew, btnExit);
 
     }
 
@@ -283,15 +279,11 @@ public class Menu extends FXGLMenu {
 
         Button btnResume = createActionButton("resume", this::fireResume);
 
-        Button btnSave = createActionButton("save", this::fireSave);
-
-        Button btnLoad = createContentButton("load", this::createContentLoad);
-
         Button btnExit = createActionButton("exit", this::fireExitToMainMenu);
 
 
 
-        return new VBox(10, btnResume, btnSave, btnLoad, btnExit);
+        return new VBox(10, btnResume, btnExit);
 
     }
 
@@ -303,13 +295,11 @@ public class Menu extends FXGLMenu {
 
         Button btnControls = createContentButton("controls", this::createContentControls);
 
-        Button btnVideo = createContentButton("video", this::createContentVideo);
-
         Button btnAudio = createContentButton("audio", this::createContentAudio);
 
 
 
-        return new VBox(10, btnControls, btnVideo, btnAudio);
+        return new VBox(10, btnControls, btnAudio);
 
     }
 
