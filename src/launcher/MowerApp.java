@@ -228,7 +228,7 @@ public class MowerApp extends GameApplication {
 			XFUELPOS = randomFuelPos();
 			YFUELPOS = randomFuelPos();
 		}, Duration.seconds(FUEL_SPAWN_TIME));
-		
+
 		getGameWorld().spawn("grass", getPlayer().getPosition());
 
 	}
@@ -368,16 +368,18 @@ public class MowerApp extends GameApplication {
 			}
 		});
 
-		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.SLOWER) {
+		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.WATER) {
 
 
 			@Override
-			protected void onCollisionBegin(Entity player, Entity slower) {
+			protected void onCollisionBegin(Entity player, Entity water) {
 
+				showGameOver();
 
 
 			}
 		});
+
 
 	}
 

@@ -32,8 +32,8 @@ public class MowerFactory implements TextEntityFactory {
                 .renderLayer(RenderLayer.BACKGROUND).build();
 
     }
-    
-    
+
+
     @Spawns("grass")
 	@SpawnSymbol(' ')
     public Entity newGrass(SpawnData data) {
@@ -117,12 +117,12 @@ public class MowerFactory implements TextEntityFactory {
                 .build();
     }
 
-    @SpawnSymbol('S')
-    public Entity newSlower(SpawnData data) {
+    @SpawnSymbol('W')
+    public Entity newWater(SpawnData data) {
         EntityView view = new EntityView(texture("rocksimage.png"));
         view.setTranslateX(2.5);
 
-        return Entities.builder().from(data).type(MowerType.SLOWER).bbox(new HitBox("Main", BoundingShape.box(40, 40)))
+        return Entities.builder().from(data).type(MowerType.WATER).bbox(new HitBox("Main", BoundingShape.box(40, 40)))
                 .viewFromNodeWithBBox(view).renderLayer(RenderLayer.BACKGROUND).with(new CollidableComponent(true))
                 .build();
     }
