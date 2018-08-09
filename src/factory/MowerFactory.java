@@ -32,6 +32,18 @@ public class MowerFactory implements TextEntityFactory {
                 .renderLayer(RenderLayer.BACKGROUND).build();
 
     }
+    
+    
+    @Spawns("grass")
+	@SpawnSymbol(' ')
+    public Entity newGrass(SpawnData data) {
+        EntityView view = new EntityView(texture("grassimage.png"));
+
+        return Entities.builder().from(data).type(MowerType.GRASS).viewFromNodeWithBBox(view)
+                .renderLayer(RenderLayer.BACKGROUND).build();
+
+    }
+
 
     @SpawnSymbol('0')
     public Entity newWeedPatch(SpawnData data) {

@@ -228,6 +228,8 @@ public class MowerApp extends GameApplication {
 			XFUELPOS = randomFuelPos();
 			YFUELPOS = randomFuelPos();
 		}, Duration.seconds(FUEL_SPAWN_TIME));
+		
+		getGameWorld().spawn("grass", getPlayer().getPosition());
 
 	}
 
@@ -275,6 +277,7 @@ public class MowerApp extends GameApplication {
 				}
 				System.out.println("Raccolto erba" + geti("weedtiles")+", score attuale: " + geti("score"));
 				System.out.println(total);
+				getGameWorld().spawn("grass", weed.getX(), weed.getY());
 				weed.removeFromWorld();
 			}
 		});
@@ -298,6 +301,7 @@ public class MowerApp extends GameApplication {
 				inc("gas", -3);
 				inc("score", -50);
 				System.out.println("Tagliato fiore, score attuale: " + geti("score"));
+				getGameWorld().spawn("grass", flower.getX(), flower.getY());
 				flower.removeFromWorld();
 			}
 		});
