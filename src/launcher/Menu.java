@@ -145,6 +145,8 @@ public class Menu extends FXGLMenu {
 
         view.setTranslateY(20);
 
+        view.setVisible(false);
+
         return view;
 
     }
@@ -160,6 +162,8 @@ public class Menu extends FXGLMenu {
         view.setTranslateX(app.getWidth() - view.getLayoutBounds().getWidth());
 
         view.setTranslateY(50);
+
+        view.setVisible(false);
 
         return view;
 

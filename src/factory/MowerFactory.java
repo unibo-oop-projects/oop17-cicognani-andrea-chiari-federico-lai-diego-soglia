@@ -67,7 +67,7 @@ public class MowerFactory implements TextEntityFactory {
 
     @SpawnSymbol('F')
     public Entity newFlowerPatch(SpawnData data) {
-        EntityView view = new EntityView(texture("flowersimage.png"));
+        EntityView view = new EntityView(texture("flowersimageV2.png"));
         view.setTranslateX(2.5);
 
         return Entities.builder().from(data).type(MowerType.FLOWER).bbox(new HitBox("Main", BoundingShape.box(40, 40)))
@@ -77,7 +77,7 @@ public class MowerFactory implements TextEntityFactory {
 
     @SpawnSymbol('R')
     public Entity newRock(SpawnData data) {
-        EntityView view = new EntityView(texture("rocksimage.png"));
+        EntityView view = new EntityView(texture("rocksimageV2.png"));
         view.setTranslateX(2.5);
 
         return Entities.builder().from(data).type(MowerType.ROCK).bbox(new HitBox("Main", BoundingShape.box(40, 40)))
@@ -99,7 +99,7 @@ public class MowerFactory implements TextEntityFactory {
 
     @SpawnSymbol('G')
     public Entity newGravel(SpawnData data) {
-        EntityView view = new EntityView(texture("rocksimage.png"));
+        EntityView view = new EntityView(texture("gravel.png"));
         view.setTranslateX(2.5);
 
         return Entities.builder().from(data).type(MowerType.GRAVEL).bbox(new HitBox("Main", BoundingShape.box(40, 40)))
@@ -119,7 +119,7 @@ public class MowerFactory implements TextEntityFactory {
 
     @SpawnSymbol('W')
     public Entity newWater(SpawnData data) {
-        EntityView view = new EntityView(texture("rocksimage.png"));
+        EntityView view = new EntityView(texture("water.png"));
         view.setTranslateX(2.5);
 
         return Entities.builder().from(data).type(MowerType.WATER).bbox(new HitBox("Main", BoundingShape.box(40, 40)))
