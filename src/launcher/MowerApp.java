@@ -405,7 +405,6 @@ public class MowerApp extends GameApplication {
 		}else{
 		getGameWorld().clear();
 		mapSelector(getMapByMode());
-		getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
 		getMasterTimer().clear();
 		timerStart();
 		getGameState().setValue("gas", TIME_PER_LEVEL);
