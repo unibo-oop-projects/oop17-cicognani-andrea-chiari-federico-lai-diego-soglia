@@ -114,8 +114,8 @@ public class MowerApp extends GameApplication {
 	// background music (menu and in game)
 	@Override
 	protected void preInit() {
-	        getAudioPlayer().setGlobalSoundVolume(0.2);
-	        getAudioPlayer().setGlobalMusicVolume(0.2);
+	        getAudioPlayer().setGlobalSoundVolume(0.4);
+	        getAudioPlayer().setGlobalMusicVolume(0.1);
 
 	        FXGL.getAudioPlayer().loopBGM("bgm.mp3");}
 

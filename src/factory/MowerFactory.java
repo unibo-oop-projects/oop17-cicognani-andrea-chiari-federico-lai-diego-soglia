@@ -91,6 +91,8 @@ public class MowerFactory implements TextEntityFactory {
         EntityView view = new EntityView(texture("fuelimage.png"));
         view.setTranslateX(2.5);
 
+        FXGL.getAudioPlayer().playSound("spawn.wav");
+
         return Entities.builder().from(data).type(MowerType.FUEL).bbox(new HitBox("Main", BoundingShape.box(40, 40)))
                 .viewFromNodeWithBBox(view).renderLayer(RenderLayer.BACKGROUND).with(new CollidableComponent(true))
                 .build();
