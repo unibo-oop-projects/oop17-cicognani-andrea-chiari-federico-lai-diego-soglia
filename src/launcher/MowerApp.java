@@ -84,8 +84,10 @@ public class MowerApp extends GameApplication {
 	private int YFUELPOS = randomFuelPos(); // era 300
 
 	// variabili per gestione dei livelli
-	private String[] mapSelection = { "map1.txt", "maptry.txt", "map2.txt", "map3.txt"};
+	private String[] CMmapSelection = {"map1.txt", "maptry.txt", "map2.txt", "map3.txt"};
+	private String[] HMmapSelection = {"Hardmap1.txt", "Hardmap2.txt", "Hardmap3.txt"};
 	private int gameLevel = 0;
+	boolean gameMode = true;
 	boolean gameOver = false;
 
 
@@ -237,8 +239,9 @@ public class MowerApp extends GameApplication {
 
 	}
 
-	private void initGame(Scoreboard data) {
-		mapSelector(mapSelection[gameLevel]);
+	private void initGame(Scoreboard data) {		
+		
+		mapSelector(getMapByMode());
 
 		highScoreName = data.getName();
 		highScore = data.getHighScore();
@@ -379,22 +382,28 @@ public class MowerApp extends GameApplication {
 			@Override
 			protected void onCollisionBegin(Entity player, Entity water) {
 				showGameOver();
-
-
 			}
 		});
-
-
 	}
+	
+	private String getMapByMode(){
+		return gameMode ? HMmapSelection[gameLevel] : CMmapSelection[gameLevel];
+	}
+	
+	private String[] getGameMode(){
+		return gameMode ? HMmapSelection : CMmapSelection;
+	}
+
 
 	//resets all paramethers required and loads new levels
 	private void nextMap(){
-		if(gameLevel>=mapSelection.length){
+		if(gameLevel>=getGameMode().length){
 			gameLevel=0;
 			showGameOver();
 		}else{
 		getGameWorld().clear();
-		mapSelector(mapSelection[gameLevel]);
+		mapSelector(getMapByMode());
+		getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
 		getMasterTimer().clear();
 		timerStart();
 		getGameState().setValue("gas", TIME_PER_LEVEL);
@@ -424,9 +433,13 @@ public class MowerApp extends GameApplication {
 		getDisplay().showConfirmationBox("Demo Over. Play Again?", yes -> {
 			if (yes) {
 				getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
-				gameOver = false;
-				gameLevel=0;
-				startNewGame();
+				if(gameMode){
+					nextMap();
+				} else {
+					gameOver = false;
+					gameLevel=0;
+					startNewGame();
+				}
 			} else {
 				int score = getGameState().getInt("score");
 				if (score > highScore) {
