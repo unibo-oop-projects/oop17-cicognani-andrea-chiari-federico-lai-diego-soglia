@@ -87,7 +87,7 @@ public class MowerApp extends GameApplication {
 	private String[] CMmapSelection = {"map1.txt", "maptry.txt", "map2.txt", "map3.txt"};
 	private String[] HMmapSelection = {"Hardmap1.txt", "Hardmap2.txt", "Hardmap3.txt"};
 	private int gameLevel = 0;
-	boolean gameMode = true;
+	public static boolean gameMode = false;
 	boolean gameOver = false;
 
 
@@ -108,6 +108,8 @@ public class MowerApp extends GameApplication {
 	public AStarGrid getGrid() {
 		return grid;
 	}
+
+
 
 	// background music (menu and in game)
 	@Override
@@ -239,8 +241,8 @@ public class MowerApp extends GameApplication {
 
 	}
 
-	private void initGame(Scoreboard data) {		
-		
+	private void initGame(Scoreboard data) {
+
 		mapSelector(getMapByMode());
 
 		highScoreName = data.getName();
@@ -385,11 +387,11 @@ public class MowerApp extends GameApplication {
 			}
 		});
 	}
-	
+
 	private String getMapByMode(){
 		return gameMode ? HMmapSelection[gameLevel] : CMmapSelection[gameLevel];
 	}
-	
+
 	private String[] getGameMode(){
 		return gameMode ? HMmapSelection : CMmapSelection;
 	}

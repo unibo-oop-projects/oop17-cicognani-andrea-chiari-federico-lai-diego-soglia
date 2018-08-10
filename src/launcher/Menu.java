@@ -10,8 +10,8 @@ import com.almasb.fxgl.scene.menu.MenuType;
 
 import com.almasb.fxgl.util.Supplier;
 
-
-
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 
 import javafx.scene.Node;
@@ -33,7 +33,7 @@ import javafx.scene.shape.Rectangle;
 
 import javafx.scene.text.Text;
 
-
+import launcher.MowerApp;
 
 /**
 
@@ -115,8 +115,8 @@ public class Menu extends FXGLMenu {
 
     protected Node createBackground(double width, double height) {
 
-        return new Rectangle(app.getWidth(), app.getHeight(), Color.GREEN);
-
+        //return new Rectangle(app.getWidth(), app.getHeight(), Color.GREEN);
+        return FXGL.getAssetLoader().loadTexture("menu.png");
     }
 
 
@@ -125,9 +125,11 @@ public class Menu extends FXGLMenu {
 
     protected Node createTitleView(String title) {
 
-        Text titleView = FXGL.getUIFactory().newText(app.getSettings().getTitle(), 18);
+        Text titleView = FXGL.getUIFactory().newText(app.getSettings().getTitle(), 30);
 
-        titleView.setTranslateY(30);
+        titleView.setTranslateY(50);
+        titleView.setTranslateX(400);
+        titleView.setFill(Color.GREEN);
 
         return titleView;
 
@@ -197,19 +199,19 @@ public class Menu extends FXGLMenu {
 
         ToggleButton tb2 = new ToggleButton("OPTIONS");
 
-       // ToggleButton tb3 = new ToggleButton("EXTRA");
 
-         tb1.setText("mainMenu");
-
+        tb1.setText("menu");
         tb2.setText("options");
+        tb1.setTextFill(Color.GREEN);
+        tb2.setTextFill(Color.GREEN);
 
-       // tb3.setText("extra");
+
 
         tb1.setFont(FXGL.getUIFactory().newFont(18));
 
         tb2.setFont(FXGL.getUIFactory().newFont(18));
 
-        //tb3.setFont(FXGL.getUIFactory().newFont(18));
+
 
 
 
@@ -219,7 +221,7 @@ public class Menu extends FXGLMenu {
 
         tb2.setToggleGroup(group);
 
-       // tb3.setToggleGroup(group);
+
 
 
 
@@ -227,7 +229,7 @@ public class Menu extends FXGLMenu {
 
         tb2.setUserData(makeOptionsMenu());
 
-       //b3.setUserData(makeExtraMenu());
+
 
 
 
@@ -261,23 +263,43 @@ public class Menu extends FXGLMenu {
 
     private VBox createMenuBodyMainMenu() {
 
-        Button btnContinue = createActionButton("continue", this::fireContinue);
 
-        Button btnNew = createActionButton("newGame", this::fireNewGame);
 
+        Button btnNew = createActionButton("go!", this::fireNewGame);
+        Button btnGamemode = createContentButton("select mode", () -> new MenuContent(makeGamemodeMenu()));
+        Button btnScore = createActionButton("no tocca troia", null);
         Button btnExit = createActionButton("exit", this::fireExit);
 
+   /*     Button btnGamemode = FXGL.getUIFactory().newButton("select mode");
+
+        btnGamemode.setUserData(createContentGamemode());
+
+        btnGamemode.setOnAction(e -> switchMenuContentTo(((Supplier<MenuContent>)btnGamemode.getUserData()).get()));
+	*/
 
 
-        btnContinue.disableProperty().bind(listener.hasSavesProperty().not());
+  /*      Button btnGamemode=new Button("select mode");
+        btnGamemode.setOnAction(new EventHandler<ActionEvent>() {
+            @Override public void handle(ActionEvent e) {
+            	if(MowerApp.gameMode=true)MowerApp.gameMode=false;
+            	else MowerApp.gameMode=true;
+            }
+        });
+*/
 
-
-
-        return new VBox(10, btnContinue, btnNew, btnExit);
+        return new VBox(10, btnNew, btnGamemode, btnScore, btnExit);
 
     }
 
+    private VBox makeGamemodeMenu() {
+    	Button btnClassic = FXGL.getUIFactory().newButton("classic mode");
+    	btnClassic.setOnAction(e -> MowerApp.gameMode=false);
+        Button btnHard = FXGL.getUIFactory().newButton("hard mode");
+        btnHard.setOnAction(e -> MowerApp.gameMode=true);
 
+
+        return new VBox(10, btnClassic, btnHard);
+    }
 
     private VBox createMenuBodyGameMenu() {
 
@@ -308,19 +330,12 @@ public class Menu extends FXGLMenu {
     }
 
 
-
-   /* private VBox makeExtraMenu() {
-
-        Button btnCredits = createContentButton("credits", this::createContentCredits);
-
-        //Button btnTrophies = createContentButton("trophies", this::createContentAchievements);
+    private Supplier<MenuContent> createContentGamemode(){
 
 
 
-        return new VBox(10, btnCredits, btnTrophies);
-
+    	return null;
     }
-*/
 
     /**
 
@@ -346,33 +361,6 @@ public class Menu extends FXGLMenu {
 
     }
 
-
-
-    /**
-
-     * Creates a new button with given name that performs given action on click/press.
-
-     *
-
-     * @param name  button name (with binding)
-
-     * @param action button action
-
-     * @return new button
-
-     */
-/*
-    protected final Button createActionButton(StringBinding name, Runnable action) {
-
-        Button btn = FXGL.getUIFactory().newButton(name);
-
-        btn.setOnAction(e -> action.run());
-
-        return btn;
-
-    }
-
-*/
 
     /**
 
@@ -402,34 +390,5 @@ public class Menu extends FXGLMenu {
 
     }
 
-
-
-    /**
-
-     * Creates a new button with given name that sets given content on click/press.
-
-     *
-
-     * @param name  button name (with binding)
-
-     * @param contentSupplier content supplier
-
-     * @return new button
-
-     */
-/*
-    @SuppressWarnings("unchecked")
-
-    protected final Button createContentButton(StringBinding name, Supplier<MenuContent> contentSupplier) {
-
-        Button btn = FXGL.getUIFactory().newButton(name);
-
-        btn.setUserData(contentSupplier);
-
-        btn.setOnAction(e -> switchMenuContentTo(((Supplier<MenuContent>)btn.getUserData()).get()));
-
-        return btn;
-
-    }*/
-
 }
+
