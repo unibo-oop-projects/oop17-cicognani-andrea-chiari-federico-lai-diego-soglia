@@ -30,6 +30,7 @@ import controller.MowerUiController;
 import factory.MenuFactory;
 import factory.MowerFactory;
 import factory.MowerType;
+import gamemode.RandomMap;
 import javafx.application.ConditionalFeature;
 import javafx.scene.effect.Effect;
 import javafx.scene.input.KeyCode;
@@ -85,9 +86,8 @@ public class MowerApp extends GameApplication {
 
 	// variabili per gestione dei livelli
 	private String[] CMmapSelection = {"map1.txt", "maptry.txt", "map2.txt", "map3.txt"};
-	private String[] HMmapSelection = {"Hardmap1.txt", "Hardmap2.txt", "Hardmap3.txt"};
 	private int gameLevel = 0;
-	public static boolean gameMode = false;
+	public static boolean gameMode = true;
 	boolean gameOver = false;
 
 
@@ -387,22 +387,24 @@ public class MowerApp extends GameApplication {
 			}
 		});
 	}
-
-	private String getMapByMode(){
-		return gameMode ? HMmapSelection[gameLevel] : CMmapSelection[gameLevel];
-	}
-
-	private String[] getGameMode(){
-		return gameMode ? HMmapSelection : CMmapSelection;
+	public String getMapByMode(){
+		if(gameMode){
+			new RandomMap("src/assets/text/");
+			return "RandomMap.txt";
+		}else{
+			return CMmapSelection[gameLevel];
+		}
 	}
 
 
 	//resets all paramethers required and loads new levels
 	private void nextMap(){
-		if(gameLevel>=getGameMode().length){
-			gameLevel=0;
-			showGameOver();
-		}else{
+		if(gameMode==false){
+			if(gameLevel>=CMmapSelection.length){
+				gameLevel=0;
+				showGameOver();
+			}
+		}
 		getGameWorld().clear();
 		mapSelector(getMapByMode());
 		getMasterTimer().clear();
@@ -411,7 +413,6 @@ public class MowerApp extends GameApplication {
 		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
 		total = geti("weedtiles");
 		initUI();
-		}
 	}
 
 	private void gameOver() {
@@ -434,13 +435,9 @@ public class MowerApp extends GameApplication {
 		getDisplay().showConfirmationBox("Demo Over. Play Again?", yes -> {
 			if (yes) {
 				getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
-				if(gameMode){
-					nextMap();
-				} else {
-					gameOver = false;
-					gameLevel=0;
-					startNewGame();
-				}
+				gameOver = false;
+				gameLevel=0;
+				startNewGame();
 			} else {
 				int score = getGameState().getInt("score");
 				if (score > highScore) {
