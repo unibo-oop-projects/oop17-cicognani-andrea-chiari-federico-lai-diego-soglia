@@ -38,7 +38,7 @@ public class RandomMap {
 	private String path;
 
 	public RandomMap(String path) {
-		
+
 		this.path = path;
 
 		try {
@@ -49,13 +49,13 @@ public class RandomMap {
 			}
 		    BufferedWriter bw = new BufferedWriter(new FileWriter(file));
 		    randomSelector();
-		 
-		    
+
+
 			for(int i = 0; i < rows ; i++){
 			  	bw.write(writeLine(i));
 			  	bw.newLine();
 			}
-		  			
+
 			bw.close();
 		}
 		catch (Exception e) {
@@ -130,7 +130,7 @@ public class RandomMap {
 		secondBlock=randomBlock();
 		thirdBlock=randomBlock();
 		fourthBlock=randomBlock();
-				
+
 		for(int i = 0; i<4; i++){
 			line[i] = lineMaker(i);
 		}

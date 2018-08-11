@@ -31,6 +31,7 @@ import factory.MenuFactory;
 import factory.MowerFactory;
 import factory.MowerType;
 import gamemode.RandomMap;
+import gamemode.SpawnPosition;
 import javafx.application.ConditionalFeature;
 import javafx.scene.effect.Effect;
 import javafx.scene.input.KeyCode;
@@ -80,21 +81,14 @@ public class MowerApp extends GameApplication {
 	private AStarGrid grid;
 
 	// variabili per provare gli spawn della tanica
-	private int XFUELPOS = randomFuelPos(); // era 300
-
-	private int YFUELPOS = randomFuelPos(); // era 300
+	private int XFUELPOS = (SpawnPosition.getXCoo()-1)*40;
+	private int YFUELPOS = (SpawnPosition.getXCoo()-1)*40; 
 
 	// variabili per gestione dei livelli
 	private String[] CMmapSelection = {"map1.txt", "maptry.txt", "map2.txt", "map3.txt"};
 	private int gameLevel = 0;
 	public static boolean gameMode = true;
 	boolean gameOver = false;
-
-
-	private int randomFuelPos() {
-		int randomPos = ThreadLocalRandom.current().nextInt(0, MAX + 1);
-		return randomPos;
-	}
 
 	public Entity getPlayer() {
 		return getGameWorld().getSingleton(MowerType.PLAYER).get();
@@ -214,6 +208,14 @@ public class MowerApp extends GameApplication {
 		Level level = parser.parse(map);
 		getGameWorld().setLevel(level);
 	}
+	
+	public void fuelSpawnPosition(){
+		new SpawnPosition("src/assets/text/", getMapByMode());
+		XFUELPOS = (SpawnPosition.getXCoo()-1)*40;
+		YFUELPOS = (SpawnPosition.getYCoo()-1)*40;
+		getGameWorld().spawn("fuel", XFUELPOS, YFUELPOS);
+		System.out.println("xpos" + XFUELPOS + "ypos" + YFUELPOS);
+	}
 
 	private void timerStart(){
 		getMasterTimer().runAtInterval(() -> {
@@ -232,9 +234,7 @@ public class MowerApp extends GameApplication {
 
 		// spawn iniziale della tanica
 		getMasterTimer().runOnceAfter(() -> {
-			getGameWorld().spawn("fuel", XFUELPOS, YFUELPOS);
-			XFUELPOS = randomFuelPos();
-			YFUELPOS = randomFuelPos();
+			fuelSpawnPosition();
 		}, Duration.seconds(FUEL_SPAWN_TIME));
 
 		getGameWorld().spawn("grass", getPlayer().getPosition());
@@ -326,9 +326,7 @@ public class MowerApp extends GameApplication {
 				System.out.println("Presa tanica, ora hai: " + geti("weedtiles") + " come livello di benzina"
 						+ ", score attuale:  " + geti("score"));
 				getMasterTimer().runOnceAfter(() -> {
-					getGameWorld().spawn("fuel", XFUELPOS, YFUELPOS);
-					XFUELPOS = ThreadLocalRandom.current().nextInt(0, MAX + 1);
-					YFUELPOS = ThreadLocalRandom.current().nextInt(0, MAX + 1);
+					fuelSpawnPosition();
 				}, Duration.seconds(FUEL_SPAWN_TIME));
 
 				fuel.removeFromWorld();
