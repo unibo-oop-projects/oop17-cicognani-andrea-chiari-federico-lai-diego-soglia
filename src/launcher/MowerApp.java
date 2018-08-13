@@ -69,7 +69,8 @@ public class MowerApp extends GameApplication {
 	public static final int TIME_PER_LEVEL = 20;
 	public static final int FUEL_SPAWN_TIME = 5;
 
-	private int MAX = 400;
+	private static final int MIN = 2;
+	private static final int MAX = 10;
 	public static int total;
 
 	private int highScore;
@@ -81,8 +82,8 @@ public class MowerApp extends GameApplication {
 	private AStarGrid grid;
 
 	// variabili per provare gli spawn della tanica
-	private int XFUELPOS = (SpawnPosition.getXCoo()-1)*40;
-	private int YFUELPOS = (SpawnPosition.getXCoo()-1)*40; 
+	private int XFUELPOS = (SpawnPosition.getXCoo())*40;
+	private int YFUELPOS = (SpawnPosition.getXCoo())*40; 
 
 	// variabili per gestione dei livelli
 	private String[] CMmapSelection = {"map1.txt", "maptry.txt", "map2.txt", "map3.txt"};
@@ -211,8 +212,8 @@ public class MowerApp extends GameApplication {
 	
 	public void fuelSpawnPosition(){
 		new SpawnPosition("src/assets/text/", getMapByMode());
-		XFUELPOS = (SpawnPosition.getXCoo()-1)*40;
-		YFUELPOS = (SpawnPosition.getYCoo()-1)*40;
+		XFUELPOS = (SpawnPosition.getXCoo()-1)*BLOCK_SIZE;
+		YFUELPOS = (SpawnPosition.getYCoo()-1)*BLOCK_SIZE;
 		getGameWorld().spawn("fuel", XFUELPOS, YFUELPOS);
 		System.out.println("xpos" + XFUELPOS + "ypos" + YFUELPOS);
 	}
@@ -354,8 +355,8 @@ public class MowerApp extends GameApplication {
 				System.out.println("Tagliato fiore, score attuale: " + geti("score"));
 				gravel.removeFromWorld();
 				for(int x = 0; x<4; x++){
-				int xrandpos = ThreadLocalRandom.current().nextInt(0, MAX + 1);
-				int yrandpos = ThreadLocalRandom.current().nextInt(0, MAX + 1);
+				int xrandpos = (ThreadLocalRandom.current().nextInt(MIN, MAX + 10))*BLOCK_SIZE;
+				int yrandpos = (ThreadLocalRandom.current().nextInt(MIN, MAX))*BLOCK_SIZE;
 				getGameWorld().spawn("sgravel", xrandpos, yrandpos);
 				getGameWorld().spawn("grass", gravel.getX(), gravel.getY());
 

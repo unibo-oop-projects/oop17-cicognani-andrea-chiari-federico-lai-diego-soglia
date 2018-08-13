@@ -29,8 +29,8 @@ public class SpawnPosition {
 			BufferedReader br = new BufferedReader(new FileReader(file));
 
 			do {
-					randomCol = ThreadLocalRandom.current().nextInt(min, max + 11);
-					randomRow = ThreadLocalRandom.current().nextInt(min, max + 1);
+					randomCol = ThreadLocalRandom.current().nextInt(min, max + 10);
+					randomRow = ThreadLocalRandom.current().nextInt(min, max);
 				
 
 				for (int i = 0; i < randomRow; i++) {
