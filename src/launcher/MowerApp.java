@@ -56,7 +56,7 @@ public class MowerApp extends GameApplication {
 
 	private static final int MIN = 2;
 	private static final int MAX = 10;
-	public static int total;
+
 
 	private int highScore;
 	private String highScoreName;
@@ -101,6 +101,7 @@ public class MowerApp extends GameApplication {
 
 	@Override
 	protected void initSettings(GameSettings settings) {
+
 		settings.setWidth(MAP_SIZE_X * BLOCK_SIZE);
 		settings.setHeight(MAP_SIZE_Y * BLOCK_SIZE);
 		settings.setTitle("Java Mower");
@@ -110,6 +111,7 @@ public class MowerApp extends GameApplication {
 		settings.setIntroEnabled(false);
 		settings.setMenuEnabled(true);
 		settings.setSceneFactory(new MenuFactory());
+
 	}
 
 	private MowerUiController uiController;
@@ -119,15 +121,11 @@ public class MowerApp extends GameApplication {
 		getStateMachine().getPlayState().addStateListener(uiController);
 
 		UI ui = getAssetLoader().loadUI("mower_ui.fxml", uiController);
-		ui.getRoot().setTranslateX(MAP_SIZE_X /* BLOCK_SIZE */);
+		ui.getRoot().setTranslateX(MAP_SIZE_X);
 
 		uiController.getLabelScore().textProperty().bind(getGameState().intProperty("score").asString("Score:\n%d"));
-
+		uiController.getPercentBar().maxValueProperty().bind(getGameState().intProperty("total"));
 		getGameScene().addUI(ui);
-
-		// uiText.textProperty(geti("score"));
-
-		// getSceneManager().addUINodes(uiText);
 	}
 
 	@Override
@@ -174,6 +172,7 @@ public class MowerApp extends GameApplication {
 		vars.put("score", 0);
 		vars.put("weedtiles", 0);
 		vars.put("gas", TIME_PER_LEVEL);
+		vars.put("total", 0);
 	}
 
 	@Override
@@ -246,8 +245,7 @@ public class MowerApp extends GameApplication {
 		});
 
 		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
-		total = geti("weedtiles");
-
+		getGameState().setValue("total", getGameWorld().getEntitiesByType(MowerType.WEED).size());
 		//timers start
 		timerStart();
 
@@ -271,7 +269,7 @@ public class MowerApp extends GameApplication {
 					gameOver();
 				}
 				System.out.println("Raccolto erba" + geti("weedtiles")+", score attuale: " + geti("score"));
-				System.out.println(total);
+				System.out.println(geti("total"));
 				getGameWorld().spawn("grass", weed.getX(), weed.getY());
 				weed.removeFromWorld();
 			}
@@ -395,7 +393,7 @@ public class MowerApp extends GameApplication {
 		timerStart();
 		getGameState().setValue("gas", TIME_PER_LEVEL);
 		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
-		total = geti("weedtiles");
+		getGameState().setValue("total", getGameWorld().getEntitiesByType(MowerType.WEED).size());
 		initUI();
 	}
 

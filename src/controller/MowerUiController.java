@@ -41,7 +41,6 @@ public class MowerUiController implements UIController, StateListener {
         timeBar.setLabelVisible(false);
         timeBar.setMaxValue(MowerApp.TIME_PER_LEVEL);
         timeBar.setMinValue(0);
-        timeBar.setCurrentValue(MowerApp.TIME_PER_LEVEL);
         timeBar.currentValueProperty().bind(FXGL.getApp().getGameState().intProperty("gas"));
 
         percentBar = new ProgressBar(false);
@@ -51,9 +50,7 @@ public class MowerUiController implements UIController, StateListener {
         percentBar.setRotate(-90);
         percentBar.setFill(Color.GREEN);
         percentBar.setLabelVisible(false);
-        percentBar.setMaxValue(MowerApp.total);
         percentBar.setMinValue(0);
-        percentBar.setCurrentValue(MowerApp.total);
         percentBar.currentValueProperty().bind(FXGL.getApp().getGameState().intProperty("weedtiles"));
 
 
@@ -64,6 +61,13 @@ public class MowerUiController implements UIController, StateListener {
         labelScore.setFont(FXGL.getUIFactory().newFont(15));
 
     }
+
+    public ProgressBar getPercentBar(){
+
+    	return percentBar;
+
+    }
+
 
     @Override
     public void onUpdate(double tpf) {
