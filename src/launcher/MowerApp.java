@@ -2,7 +2,6 @@ package launcher;
 
 import com.almasb.fxgl.app.ApplicationMode;
 import com.almasb.fxgl.app.GameApplication;
-import com.almasb.fxgl.entity.Entities;
 import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.entity.Level;
 import com.almasb.fxgl.entity.components.CollidableComponent;
@@ -13,18 +12,9 @@ import com.almasb.fxgl.io.FS;
 import com.almasb.fxgl.parser.text.TextLevelParser;
 import com.almasb.fxgl.physics.CollisionHandler;
 import com.almasb.fxgl.settings.GameSettings;
-import com.almasb.fxgl.time.TimerAction;
-import com.almasb.fxgl.ui.ProgressBar;
 import com.almasb.fxgl.ui.UI;
-import com.almasb.fxgl.ui.UIController;
-import com.sun.javafx.geom.Rectangle;
 import com.almasb.fxgl.app.FXGL;
-import com.almasb.fxgl.input.Input;
 
-import collision.ColPlayerFlower;
-import collision.ColPlayerFuel;
-import collision.ColPlayerRock;
-import collision.ColPlayerWeed;
 import controller.PlayerControl;
 import controller.MowerUiController;
 import factory.MenuFactory;
@@ -32,14 +22,9 @@ import factory.MowerFactory;
 import factory.MowerType;
 import gamemode.RandomMap;
 import gamemode.SpawnPosition;
-import javafx.application.ConditionalFeature;
-import javafx.scene.effect.Effect;
 import javafx.scene.input.KeyCode;
-import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
-import launcher.Menu;
 import scoreboard.Scoreboard;
 
 import java.util.Map;
@@ -83,12 +68,12 @@ public class MowerApp extends GameApplication {
 
 	// variabili per provare gli spawn della tanica
 	private int XFUELPOS = (SpawnPosition.getXCoo())*40;
-	private int YFUELPOS = (SpawnPosition.getXCoo())*40; 
+	private int YFUELPOS = (SpawnPosition.getXCoo())*40;
 
 	// variabili per gestione dei livelli
 	private String[] CMmapSelection = {"map1.txt", "maptry.txt", "map2.txt", "map3.txt"};
 	private int gameLevel = 0;
-	public static boolean gameMode = true;
+	public static boolean gameMode = false;
 	boolean gameOver = false;
 
 	public Entity getPlayer() {
@@ -209,7 +194,7 @@ public class MowerApp extends GameApplication {
 		Level level = parser.parse(map);
 		getGameWorld().setLevel(level);
 	}
-	
+
 	public void fuelSpawnPosition(){
 		new SpawnPosition("src/assets/text/", getMapByMode());
 		XFUELPOS = (SpawnPosition.getXCoo()-1)*BLOCK_SIZE;

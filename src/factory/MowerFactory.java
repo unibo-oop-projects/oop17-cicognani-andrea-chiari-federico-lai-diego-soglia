@@ -111,7 +111,7 @@ public class MowerFactory implements TextEntityFactory {
 
     @Spawns("sgravel")
     public Entity newSGravel(SpawnData data) {
-        EntityView view = new EntityView(texture("rocksimage.png"));
+        EntityView view = new EntityView(texture("sgravel.png"));
         view.setTranslateX(2.5);
 
         return Entities.builder().from(data).type(MowerType.SGRAVEL).bbox(new HitBox("Main", BoundingShape.box(40, 40)))
