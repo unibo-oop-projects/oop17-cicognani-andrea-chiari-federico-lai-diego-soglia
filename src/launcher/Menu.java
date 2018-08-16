@@ -1,32 +1,21 @@
 package launcher;
 
 import com.almasb.fxgl.app.FXGL;
-
 import com.almasb.fxgl.app.GameApplication;
-
 import com.almasb.fxgl.scene.FXGLMenu;
-
 import com.almasb.fxgl.scene.menu.MenuType;
-
 import com.almasb.fxgl.util.Supplier;
 
 import javafx.geometry.Pos;
 
 import javafx.scene.Node;
 import javafx.scene.control.Button;
-
 import javafx.scene.control.ToggleButton;
-
 import javafx.scene.control.ToggleGroup;
-
 import javafx.scene.layout.HBox;
-
 import javafx.scene.layout.Pane;
-
 import javafx.scene.layout.VBox;
-
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
 import launcher.MowerApp;
@@ -43,10 +32,7 @@ public class Menu extends FXGLMenu {
 
     private VBox vbox = new VBox(50);
 
-
-
     private Node menuBody;
-
 
 
     public Menu(GameApplication app, MenuType type) {
@@ -73,7 +59,7 @@ public class Menu extends FXGLMenu {
 
         contentRoot.setTranslateX(280);
 
-        contentRoot.setTranslateY(130);
+        contentRoot.setTranslateY(154);
 
 
 
@@ -126,6 +112,7 @@ public class Menu extends FXGLMenu {
         titleView.setTranslateY(50);
         titleView.setTranslateX(400);
         titleView.setFill(Color.WHITE);
+
         return titleView;
 
     }
@@ -190,21 +177,22 @@ public class Menu extends FXGLMenu {
 
     private HBox makeMenuBar() {
 
-        ToggleButton tb1 = new ToggleButton("MAIN MENU");
+        ToggleButton tb1 = new ToggleButton("MAIN MENU",FXGL.getAssetLoader().loadTexture("menuimage.png"));
 
-        ToggleButton tb2 = new ToggleButton("OPTIONS");
+        ToggleButton tb2 = new ToggleButton("OPTIONS", FXGL.getAssetLoader().loadTexture("option.png"));
 
 
         tb1.setText("menu");
         tb2.setText("options");
-        tb1.setTextFill(Color.GREEN);
-        tb2.setTextFill(Color.GREEN);
+        tb1.setTextFill(Color.WHITE);
+        tb2.setTextFill(Color.WHITE);
 
 
         tb1.setFont(FXGL.getUIFactory().newFont(25));
 
         tb2.setFont(FXGL.getUIFactory().newFont(25));
-
+        tb1.setStyle("-fx-base: green;");
+        tb2.setStyle("-fx-base: green;");
 
         ToggleGroup group = new ToggleGroup();
 
@@ -212,10 +200,12 @@ public class Menu extends FXGLMenu {
 
         tb2.setToggleGroup(group);
 
-
         tb1.setUserData(menuBody);
 
         tb2.setUserData(makeOptionsMenu());
+
+        tb1.setOnAction(e -> switchMenuContentTo(EMPTY));
+        tb2.setOnAction(e -> switchMenuContentTo(EMPTY));
 
 
         group.selectedToggleProperty().addListener((obs, old, newToggle) -> {
@@ -234,9 +224,7 @@ public class Menu extends FXGLMenu {
 
         group.selectToggle(tb1);
 
-
-
-        HBox hbox = new HBox(10, tb1, tb2/*, tb3*/);
+        HBox hbox = new HBox(10, tb1, tb2);
 
         hbox.setAlignment(Pos.TOP_CENTER);
 
@@ -251,8 +239,8 @@ public class Menu extends FXGLMenu {
 
 
         Button btnNew = createActionButton("go!", this::fireNewGame);
-        Button btnGamemode = createContentButton("select mode", () -> new MenuContent(makeGamemodeMenu()));
-        Button btnScore = createActionButton("no tocca troia", null);
+        Button btnGamemode = createContentButton("select mode", () -> new MenuContent(createGamemodeMenu()));
+        Button btnScore = createActionButton("donttouchbitch", null);
         Button btnExit = createActionButton("exit", this::fireExit);
 
 
@@ -260,14 +248,16 @@ public class Menu extends FXGLMenu {
 
     }
 
-    private VBox makeGamemodeMenu() {
+    private VBox createGamemodeMenu() {
     	Button btnClassic = FXGL.getUIFactory().newButton("classic mode");
     	btnClassic.setOnAction(e -> MowerApp.gameMode=false);
 
         Button btnHard = FXGL.getUIFactory().newButton("hard mode");
         btnHard.setOnAction(e -> MowerApp.gameMode=true);
-
+        //VBox box = new VBox(10, btnClassic, btnHard);
+        //box.setTranslateY(22);
         return new VBox(10, btnClassic, btnHard);
+        //return box;
     }
 
     private VBox createMenuBodyGameMenu() {

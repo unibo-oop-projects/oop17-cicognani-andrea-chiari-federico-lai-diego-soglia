@@ -23,7 +23,6 @@ import factory.MowerType;
 import gamemode.RandomMap;
 import gamemode.SpawnPosition;
 import javafx.scene.input.KeyCode;
-import javafx.scene.text.Text;
 import javafx.util.Duration;
 import scoreboard.Scoreboard;
 
@@ -48,7 +47,7 @@ public class MowerApp extends GameApplication {
 	public static final int XRANDPOS = 0;
 	public static final int YRANDPOS = 0;
 
-	private Entity player, wall, fuel;
+
 
 	// seconds
 	public static final int TIME_PER_LEVEL = 20;
@@ -63,7 +62,6 @@ public class MowerApp extends GameApplication {
 
 	private Scoreboard savedData = null;
 
-	private Text uiText;
 	private AStarGrid grid;
 
 	// variabili per provare gli spawn della tanica
@@ -365,7 +363,9 @@ public class MowerApp extends GameApplication {
 
 			@Override
 			protected void onCollisionBegin(Entity player, Entity water) {
-				showGameOver();
+				getDisplay().showMessageBox("Oh no, you fell into the water. Game over!", () -> {
+					showGameOver();
+				});
 			}
 		});
 	}
@@ -399,7 +399,7 @@ public class MowerApp extends GameApplication {
 
 	private void gameOver() {
 		// VITTORIA, TUTTA L'ERBA � STATA TAGLIATA
-		getDisplay().showMessageBox("Hai tagliato tutta l'erba in tempo, congratulazioni!", () -> {
+		getDisplay().showMessageBox("Level completed, well done!", () -> {
 			gameLevel++;
 			nextMap();
 		});
@@ -408,13 +408,13 @@ public class MowerApp extends GameApplication {
 
 // GAMEOVER, BENZINA FINITA
 	public void onPlayerKilled() {
-		getDisplay().showMessageBox("Benzina finita. Mi dispiace!", () -> {
+		getDisplay().showMessageBox("Out of fuel. Game over!", () -> {
 			showGameOver();
 		});
 	}
 
 	private void showGameOver() {
-		getDisplay().showConfirmationBox("Demo Over. Play Again?", yes -> {
+		getDisplay().showConfirmationBox("Play Again?", yes -> {
 			if (yes) {
 				getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
 				gameOver = false;
