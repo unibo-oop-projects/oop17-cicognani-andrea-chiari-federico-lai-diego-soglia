@@ -1,24 +1,39 @@
 package launcher;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.List;
+
+
+
 import com.almasb.fxgl.app.FXGL;
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.scene.FXGLMenu;
 import com.almasb.fxgl.scene.menu.MenuType;
 import com.almasb.fxgl.util.Supplier;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
 import javafx.geometry.Pos;
 
 import javafx.scene.Node;
 import javafx.scene.control.Button;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 
 import launcher.MowerApp;
+import scoreboard.Scoreboard;
 
 /**
 
@@ -199,8 +214,8 @@ public class Menu extends FXGLMenu {
         tb1.setFont(FXGL.getUIFactory().newFont(25));
 
         tb2.setFont(FXGL.getUIFactory().newFont(25));
-        tb1.setStyle("-fx-base: green;");
-        tb2.setStyle("-fx-base: green;");
+        tb1.setStyle("-fx-base: #32CD32;");
+        tb2.setStyle("-fx-base: #32CD32;");
 
         ToggleGroup group = new ToggleGroup();
 
@@ -248,7 +263,7 @@ public class Menu extends FXGLMenu {
 
         Button btnNew = createActionButton("go!", this::fireNewGame);
         Button btnGamemode = createContentButton("select mode", () -> new MenuContent(createGamemodeMenu()));
-        Button btnScore = createContentButton("donttouchbitch", () -> new MenuContent(createScoreMenu()));
+        Button btnScore = createContentButton("scoreboard", () -> new MenuContent(createScoreMenu()));
         Button btnExit = createActionButton("exit", this::fireExit);
 
 
@@ -257,13 +272,42 @@ public class Menu extends FXGLMenu {
     }
 
     private VBox createScoreMenu() {
-    	Button btnClassic = FXGL.getUIFactory().newButton("classic mode");
-    	btnClassic.setOnAction(e -> MowerApp.gameMode=false);
 
-        Button btnHard = FXGL.getUIFactory().newButton("hard mode");
-        btnHard.setOnAction(e -> MowerApp.gameMode=true);
 
-        return new VBox(10, btnClassic, btnHard);
+    	Gson gson = new Gson();
+    	String scr = null;
+		try {
+
+		   BufferedReader br = new BufferedReader(
+		     new FileReader("score.json"));
+		   //convert the json string back to object
+
+		   Type ScoreboardListType = new TypeToken<ArrayList<Scoreboard>>(){}.getType();
+		   List<Scoreboard> scoreboardlist = gson.fromJson(br, ScoreboardListType);
+		   for(Scoreboard s : scoreboardlist){
+
+			   if (scr==null){
+				   scr = s.getName()+"   "+s.getHighScore();
+			   }else{
+				   scr = scr+"\n"+s.getName()+"   "+s.getHighScore();
+			   }
+
+		   }
+
+		} catch (IOException e) {
+		   e.printStackTrace();
+		}
+
+	    TextArea text = new TextArea(scr);
+	    text.setEditable(false);
+		text.setMaxWidth(200);
+		text.setMaxHeight(180);
+		text.setStyle("-fx-base: #006400; -fx-text-fill: white;");
+
+
+
+
+        return new VBox(10, text);
 
     }
 

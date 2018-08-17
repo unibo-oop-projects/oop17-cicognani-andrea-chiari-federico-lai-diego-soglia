@@ -73,7 +73,7 @@ public class MowerApp extends GameApplication {
 	private String highScoreName;
 
 	//private Scoreboard savedData = null;
-	private final ArrayList <Scoreboard > scorelist = new ArrayList <>();
+	private ArrayList <Scoreboard > scorelist = new ArrayList <>();
 
 	private AStarGrid grid;
 
@@ -110,7 +110,7 @@ public class MowerApp extends GameApplication {
 
 	        FXGL.getAudioPlayer().loopBGM("bgm.mp3");
 
-/*
+
 	        Gson gson = new Gson();
 
 			  try {
@@ -120,13 +120,13 @@ public class MowerApp extends GameApplication {
 			   //convert the json string back to object
 
 			   Type ScoreboardListType = new TypeToken<ArrayList<Scoreboard>>(){}.getType();
-			   List<Scoreboard> founderList = gson.fromJson(br, ScoreboardListType);
-
+			   List<Scoreboard> scoreboardlist = gson.fromJson(br, ScoreboardListType);
+			   this.scorelist=(ArrayList<Scoreboard>) scoreboardlist;
 			  } catch (IOException e) {
 			   e.printStackTrace();
 			  }
 
-*/
+
 
 
 
