@@ -43,6 +43,7 @@ public class RandomMap {
 
 		try {
 			File file = new File(path + name);
+
 		    if(!file.exists()){
 			   	file.createNewFile();
 			   	System.out.println("Il file è creato in " + path + name);

@@ -34,6 +34,7 @@ public class Menu extends FXGLMenu {
 
     private Node menuBody;
 
+    private static String profile;
 
     public Menu(GameApplication app, MenuType type) {
 
@@ -135,12 +136,19 @@ public class Menu extends FXGLMenu {
 
     }
 
+    public static String getProfileName(){
+
+    	return profile;
+
+    }
+
 
 
     @Override
 
     protected Node createProfileView(String profileName) {
 
+    	profile=profileName;
         Text view = FXGL.getUIFactory().newText(profileName, 24);
 
         view.setTranslateX(app.getWidth() - view.getLayoutBounds().getWidth());
@@ -240,11 +248,22 @@ public class Menu extends FXGLMenu {
 
         Button btnNew = createActionButton("go!", this::fireNewGame);
         Button btnGamemode = createContentButton("select mode", () -> new MenuContent(createGamemodeMenu()));
-        Button btnScore = createActionButton("donttouchbitch", null);
+        Button btnScore = createContentButton("donttouchbitch", () -> new MenuContent(createScoreMenu()));
         Button btnExit = createActionButton("exit", this::fireExit);
 
 
         return new VBox(10, btnNew, btnGamemode, btnScore, btnExit);
+
+    }
+
+    private VBox createScoreMenu() {
+    	Button btnClassic = FXGL.getUIFactory().newButton("classic mode");
+    	btnClassic.setOnAction(e -> MowerApp.gameMode=false);
+
+        Button btnHard = FXGL.getUIFactory().newButton("hard mode");
+        btnHard.setOnAction(e -> MowerApp.gameMode=true);
+
+        return new VBox(10, btnClassic, btnHard);
 
     }
 

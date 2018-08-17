@@ -5,16 +5,11 @@ import com.almasb.fxgl.entity.components.CollidableComponent;
 import com.almasb.fxgl.entity.view.EntityView;
 import com.almasb.fxgl.physics.BoundingShape;
 import com.almasb.fxgl.physics.HitBox;
-import com.almasb.fxgl.physics.PhysicsComponent;
 import com.almasb.fxgl.texture.Texture;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
-import javafx.scene.shape.Rectangle;
+
 
 import javafx.geometry.Point2D;
-import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
-import launcher.MowerApp;
 
 import static com.almasb.fxgl.app.DSLKt.texture;
 

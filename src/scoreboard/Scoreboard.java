@@ -1,16 +1,15 @@
 package scoreboard;
 
-import java.io.Serializable;
 
-public class Scoreboard implements Serializable {
-	 private static final long serialVersionUID = 1L;
+public class Scoreboard {
+
 
 	 	private final String name;
-	    private final int highScore;
+	    private final int score;
 
 	    public Scoreboard(String name, int highScore) {
 	        this.name = name;
-	        this.highScore = highScore;
+	        this.score = highScore;
 	    }
 
 	    public String getName() {
@@ -18,7 +17,12 @@ public class Scoreboard implements Serializable {
 	    }
 
 	    public int getHighScore() {
-	        return highScore;
+	        return score;
+	    }
+
+	    public String toString(){
+	        String tot = this.name + ". Score:" + this.score ;
+	        return tot;
 	    }
 
 }

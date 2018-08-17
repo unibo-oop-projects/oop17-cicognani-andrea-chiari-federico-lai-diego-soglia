@@ -8,11 +8,14 @@ import com.almasb.fxgl.entity.components.CollidableComponent;
 import com.almasb.fxgl.extra.ai.pathfinding.AStarGrid;
 import com.almasb.fxgl.extra.ai.pathfinding.NodeState;
 import com.almasb.fxgl.input.UserAction;
-import com.almasb.fxgl.io.FS;
 import com.almasb.fxgl.parser.text.TextLevelParser;
 import com.almasb.fxgl.physics.CollisionHandler;
+import com.almasb.fxgl.scene.FXGLMenu;
 import com.almasb.fxgl.settings.GameSettings;
 import com.almasb.fxgl.ui.UI;
+
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import com.almasb.fxgl.app.FXGL;
 
 import controller.PlayerControl;
@@ -25,7 +28,16 @@ import gamemode.SpawnPosition;
 import javafx.scene.input.KeyCode;
 import javafx.util.Duration;
 import scoreboard.Scoreboard;
-
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.lang.reflect.Type;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.ListIterator;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -47,7 +59,7 @@ public class MowerApp extends GameApplication {
 	public static final int XRANDPOS = 0;
 	public static final int YRANDPOS = 0;
 
-
+	boolean exit=false;
 
 	// seconds
 	public static final int TIME_PER_LEVEL = 20;
@@ -60,7 +72,8 @@ public class MowerApp extends GameApplication {
 	private int highScore;
 	private String highScoreName;
 
-	private Scoreboard savedData = null;
+	//private Scoreboard savedData = null;
+	private final ArrayList <Scoreboard > scorelist = new ArrayList <>();
 
 	private AStarGrid grid;
 
@@ -95,7 +108,29 @@ public class MowerApp extends GameApplication {
 	        getAudioPlayer().setGlobalSoundVolume(0.4);
 	        getAudioPlayer().setGlobalMusicVolume(0.1);
 
-	        FXGL.getAudioPlayer().loopBGM("bgm.mp3");}
+	        FXGL.getAudioPlayer().loopBGM("bgm.mp3");
+
+/*
+	        Gson gson = new Gson();
+
+			  try {
+
+			   BufferedReader br = new BufferedReader(
+			     new FileReader("score.json"));
+			   //convert the json string back to object
+
+			   Type ScoreboardListType = new TypeToken<ArrayList<Scoreboard>>(){}.getType();
+			   List<Scoreboard> founderList = gson.fromJson(br, ScoreboardListType);
+
+			  } catch (IOException e) {
+			   e.printStackTrace();
+			  }
+
+*/
+
+
+
+	}
 
 	@Override
 	protected void initSettings(GameSettings settings) {
@@ -103,7 +138,6 @@ public class MowerApp extends GameApplication {
 		settings.setWidth(MAP_SIZE_X * BLOCK_SIZE);
 		settings.setHeight(MAP_SIZE_Y * BLOCK_SIZE);
 		settings.setTitle("Java Mower");
-		settings.setVersion("v0.1");
 		settings.setCloseConfirmation(true);
 		settings.setApplicationMode(ApplicationMode.DEVELOPER);
 		settings.setIntroEnabled(false);
@@ -172,7 +206,7 @@ public class MowerApp extends GameApplication {
 		vars.put("gas", TIME_PER_LEVEL);
 		vars.put("total", 0);
 	}
-
+/*
 	@Override
 	protected void initGame() {
 
@@ -183,7 +217,7 @@ public class MowerApp extends GameApplication {
 
 		initGame(savedData == null ? new Scoreboard("CPU", ACHIEVEMENT_MASTER_SCORER) : savedData);
 	}
-
+*/
 	private void mapSelector(String map) {
 		MowerFactory factory = new MowerFactory();
 		getGameWorld().addEntityFactory(factory);
@@ -224,12 +258,13 @@ public class MowerApp extends GameApplication {
 
 	}
 
-	private void initGame(Scoreboard data) {
+	protected void initGame(/*Scoreboard data*/) {
+
 
 		mapSelector(getMapByMode());
 
-		highScoreName = data.getName();
-		highScore = data.getHighScore();
+		//highScoreName = data.getName();
+		//highScore = data.getHighScore();
 
 		// init the A* underlying grid and mark nodes where blocks are as not
 		// walkable
@@ -414,6 +449,44 @@ public class MowerApp extends GameApplication {
 	}
 
 	private void showGameOver() {
+
+		scorelist.ensureCapacity(10);
+		int score = getGameState().getInt("score");
+		Scoreboard newscore = new Scoreboard(Menu.getProfileName(),score);
+
+
+		if(scorelist.size() == 10){
+			if(scorelist.get(9).getHighScore()<newscore.getHighScore()){
+				scorelist.remove(9);
+				scorelist.add(newscore);
+			}
+		}
+		else{
+			scorelist.add(newscore);
+		}
+
+		Collections.sort(scorelist, new Comparator<Scoreboard>() {
+	        @Override public int compare(Scoreboard s1, Scoreboard s2) {
+	            return s2.getHighScore() - s1.getHighScore();
+	        }
+		 });
+
+
+		Gson gson = new Gson();
+		String json = gson.toJson(scorelist);
+		try {
+			   //write converted json data to a file named "CountryGSON.json"
+			   FileWriter writer = new FileWriter("score.json");
+			   writer.write(json);
+			   writer.close();
+
+			  } catch (IOException e) {
+			   e.printStackTrace();
+			  }
+
+
+
+
 		getDisplay().showConfirmationBox("Play Again?", yes -> {
 			if (yes) {
 				getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
@@ -421,19 +494,10 @@ public class MowerApp extends GameApplication {
 				gameLevel=0;
 				startNewGame();
 			} else {
-				int score = getGameState().getInt("score");
-				if (score > highScore) {
-					getDisplay().showInputBox("High Score! Enter your name", playerName -> {
-						// we have to use file system directly, since we are
-						// running without menus
-						FS.writeDataTask(new Scoreboard(playerName, score), SAVE_DATA_NAME).run();
-						exit();
-					});
-				} else {
-					exit();
-				}
+				exit();
 			}
 		});
+
 	}
 
 	public static void main(String[] args) {

@@ -31,7 +31,7 @@ public class SpawnPosition {
 			do {
 					randomCol = ThreadLocalRandom.current().nextInt(min, max + 10);
 					randomRow = ThreadLocalRandom.current().nextInt(min, max);
-				
+
 
 				for (int i = 0; i < randomRow; i++) {
 					pos = br.readLine();
