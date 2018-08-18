@@ -1,29 +1,40 @@
 package collision;
 
+
+import static com.almasb.fxgl.app.DSLKt.inc;
 import com.almasb.fxgl.app.FXGL;
 import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.physics.CollisionHandler;
 import factory.MowerType;
-import model.JMowerApp;
+import javafx.util.Duration;
+import launcher.MowerApp;
 
-import com.almasb.fxgl.app.GameApplication;
+
 public class ColPlayerFuel extends CollisionHandler {
 
+	private MowerApp app;
+
+	public ColPlayerFuel() {
+		super(MowerType.PLAYER, MowerType.FUEL);
+
+		 app = (MowerApp) FXGL.getApp();
+
+	}
 
 
-	    private JMowerApp app;
+	@Override
+	protected void onCollisionBegin(Entity player, Entity fuel) {
 
-	    public ColPlayerFuel() {
-	        super(MowerType.PLAYER, MowerType.FUEL);
+		app.getGameState().setValue("gas", MowerApp.getTimePerLevel());
+		inc("score", +75);
+		app.getMasterTimer().runOnceAfter(() -> {
+			app.fuelSpawnPosition();
+		}, Duration.seconds(MowerApp.getFuelSpawnTime()));
 
-	        app = (JMowerApp) FXGL.getApp();
-	    }
+		fuel.removeFromWorld();
+	}
 
-	    @Override
-	    protected void onCollisionBegin(Entity player, Entity fuel) {
 
-	        app.onFuelPickup();
-	        fuel.removeFromWorld();
-	    }
 
 }
+

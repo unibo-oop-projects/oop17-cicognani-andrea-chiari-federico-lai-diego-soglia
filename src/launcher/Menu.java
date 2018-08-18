@@ -21,8 +21,6 @@ import javafx.geometry.Pos;
 
 import javafx.scene.Node;
 import javafx.scene.control.Button;
-import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.HBox;
@@ -263,11 +261,12 @@ public class Menu extends FXGLMenu {
 
         Button btnNew = createActionButton("go!", this::fireNewGame);
         Button btnGamemode = createContentButton("select mode", () -> new MenuContent(createGamemodeMenu()));
-        Button btnScore = createContentButton("scoreboard", () -> new MenuContent(createScoreMenu()));
+        Button btnScore = createContentButton("scoreboard CM", () -> new MenuContent(createScoreMenu()));
+        Button btnScoreHard = createContentButton("scoreboard HM", () -> new MenuContent(createScoreHardMenu()));
         Button btnExit = createActionButton("exit", this::fireExit);
 
 
-        return new VBox(10, btnNew, btnGamemode, btnScore, btnExit);
+        return new VBox(10, btnNew, btnGamemode, btnScore, btnScoreHard, btnExit);
 
     }
 
@@ -287,9 +286,9 @@ public class Menu extends FXGLMenu {
 		   for(Scoreboard s : scoreboardlist){
 
 			   if (scr==null){
-				   scr = s.getName()+"   "+s.getHighScore();
+				   scr = s.getName()+"       "+s.getHighScore();
 			   }else{
-				   scr = scr+"\n"+s.getName()+"   "+s.getHighScore();
+				   scr = scr+"\n"+s.getName()+"       "+s.getHighScore();
 			   }
 
 		   }
@@ -298,16 +297,54 @@ public class Menu extends FXGLMenu {
 		   e.printStackTrace();
 		}
 
-	    TextArea text = new TextArea(scr);
-	    text.setEditable(false);
-		text.setMaxWidth(200);
-		text.setMaxHeight(180);
-		text.setStyle("-fx-base: #006400; -fx-text-fill: white;");
+		Text text = new Text(scr);
+		text.setFont(Font.loadFont("file:src/assets/ui/fonts/sewer.ttf", 17));
+		text.setFill(Color.WHITE);
+
+		Text text2 = new Text("TOP10 scores classic");
+		text2.setFont(Font.loadFont("file:src/assets/ui/fonts/sewer.ttf", 17));
+		text2.setFill(Color.WHITE);
+
+        return new VBox(10, text2, text);
+
+    }
+
+    private VBox createScoreHardMenu() {
 
 
+    	Gson gson = new Gson();
+    	String scr = null;
+		try {
 
+		   BufferedReader br = new BufferedReader(
+		     new FileReader("scoreHard.json"));
+		   //convert the json string back to object
 
-        return new VBox(10, text);
+		   Type ScoreboardListType = new TypeToken<ArrayList<Scoreboard>>(){}.getType();
+		   List<Scoreboard> scoreboardlist = gson.fromJson(br, ScoreboardListType);
+		   for(Scoreboard s : scoreboardlist){
+
+			   if (scr==null){
+				   scr = s.getName()+"       "+s.getHighScore();
+			   }else{
+				   scr = scr+"\n"+s.getName()+"       "+s.getHighScore();
+			   }
+
+		   }
+
+		} catch (IOException e) {
+		   e.printStackTrace();
+		}
+
+		Text text = new Text(scr);
+		text.setFont(Font.loadFont("file:src/assets/ui/fonts/sewer.ttf", 17));
+		text.setFill(Color.LIGHTGREEN);
+
+		Text text2 = new Text("TOP10 scores hard");
+		text2.setFont(Font.loadFont("file:src/assets/ui/fonts/sewer.ttf", 17));
+		text2.setFill(Color.LIGHTGREEN);
+
+        return new VBox(10, text2, text);
 
     }
 
@@ -317,10 +354,9 @@ public class Menu extends FXGLMenu {
 
         Button btnHard = FXGL.getUIFactory().newButton("hard mode");
         btnHard.setOnAction(e -> MowerApp.gameMode=true);
-        //VBox box = new VBox(10, btnClassic, btnHard);
-        //box.setTranslateY(22);
+
         return new VBox(10, btnClassic, btnHard);
-        //return box;
+
     }
 
     private VBox createMenuBodyGameMenu() {

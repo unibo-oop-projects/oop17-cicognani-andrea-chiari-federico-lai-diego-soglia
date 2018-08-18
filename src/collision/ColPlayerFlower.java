@@ -1,36 +1,31 @@
-/**
- * This class implements collisions between player and flowers on the map.
- *
- * @param MowerType.PLAYER, MowerType.FLOWER
- * @return void?
- */
-
 package collision;
 
+
+import static com.almasb.fxgl.app.DSLKt.inc;
 import com.almasb.fxgl.app.FXGL;
 import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.physics.CollisionHandler;
 import factory.MowerType;
-import model.JMowerApp;
-
-import com.almasb.fxgl.app.GameApplication;
+import launcher.MowerApp;
 public class ColPlayerFlower extends CollisionHandler {
 
+	private MowerApp app;
+
+	public ColPlayerFlower() {
+		super(MowerType.PLAYER, MowerType.FLOWER);
+
+		 app = (MowerApp) FXGL.getApp();
+
+	}
 
 
-	    private JMowerApp app;
-
-	    public ColPlayerFlower() {
-	        super(MowerType.PLAYER, MowerType.FLOWER);
-
-	        app = (JMowerApp) FXGL.getApp();
-	    }
-
-	    @Override
-	    protected void onCollisionBegin(Entity player, Entity flower) {
-
-	        app.flowerCut();
-	        flower.removeFromWorld();
-	    }
+	@Override
+	protected void onCollisionBegin(Entity player, Entity flower) {
+		inc("gas", -3);
+		inc("score", -50);
+		app.getGameWorld().spawn("grass", flower.getX(), flower.getY());
+		flower.removeFromWorld();
+	}
 
 }
+

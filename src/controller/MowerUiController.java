@@ -39,7 +39,7 @@ public class MowerUiController implements UIController, StateListener {
         timeBar.setRotate(0);
         timeBar.setFill(Color.BLUE);
         timeBar.setLabelVisible(false);
-        timeBar.setMaxValue(MowerApp.TIME_PER_LEVEL);
+        timeBar.setMaxValue(MowerApp.getTimePerLevel());
         timeBar.setMinValue(0);
         timeBar.currentValueProperty().bind(FXGL.getApp().getGameState().intProperty("gas"));
 

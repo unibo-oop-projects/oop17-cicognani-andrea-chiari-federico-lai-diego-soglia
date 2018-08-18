@@ -9,18 +9,14 @@ import com.almasb.fxgl.entity.components.BoundingBoxComponent;
 import com.almasb.fxgl.entity.components.PositionComponent;
 import com.almasb.fxgl.entity.components.RotationComponent;
 import com.almasb.fxgl.entity.components.ViewComponent;
-//import com.almasb.fxgl.extra.ai.pathfinding.AStarGrid;
-//import com.almasb.fxgl.extra.ai.pathfinding.NodeState;
 import com.almasb.fxgl.texture.AnimatedTexture;
 import com.almasb.fxgl.texture.AnimationChannel;
 
 import factory.MowerType;
-import javafx.animation.FadeTransition;
 import javafx.util.Duration;
 import launcher.MowerApp;
 
 import java.util.List;
-import java.util.Random;
 
 public class PlayerControl extends Component {
     private PositionComponent position;
@@ -31,12 +27,11 @@ public class PlayerControl extends Component {
     private MoveDirection moveDir = MoveDirection.UP;
 
     private AnimatedTexture texture, textureY;
-    private AnimationChannel animIdle, animWalk, animIdleY, animWalkY;
+    private AnimationChannel animIdleY, animWalkY;
 
 
     public PlayerControl() {
-        //animIdle = new AnimationChannel("mowerX.png", 3, 48, 45, Duration.seconds(0.2), 0, 0);
-        //animWalk = new AnimationChannel("mowerX.png", 3, 48, 45, Duration.seconds(0.2), 0, 2);
+
         animIdleY = new AnimationChannel("mower.png", 3, 40, 40, Duration.seconds(0.2), 0, 2);
         animWalkY = new AnimationChannel("mower.png", 3, 40, 40, Duration.seconds(0.2), 0, 2);
         texture = new AnimatedTexture(animIdleY);
@@ -102,14 +97,6 @@ public class PlayerControl extends Component {
         rotation.setValue(270);
     }
 
-    /*private void playFadeAnimation() {
-        FadeTransition ft = new FadeTransition(Duration.seconds(0.5), view.getView());
-        ft.setFromValue(1);
-        ft.setToValue(0);
-        ft.setAutoReverse(true);
-        ft.setCycleCount(2);
-        ft.play();
-    }*/
 
     private List<Entity> blocks;
 

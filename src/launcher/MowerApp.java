@@ -4,18 +4,27 @@ import com.almasb.fxgl.app.ApplicationMode;
 import com.almasb.fxgl.app.GameApplication;
 import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.entity.Level;
-import com.almasb.fxgl.entity.components.CollidableComponent;
+
 import com.almasb.fxgl.extra.ai.pathfinding.AStarGrid;
 import com.almasb.fxgl.extra.ai.pathfinding.NodeState;
 import com.almasb.fxgl.input.UserAction;
 import com.almasb.fxgl.parser.text.TextLevelParser;
-import com.almasb.fxgl.physics.CollisionHandler;
-import com.almasb.fxgl.scene.FXGLMenu;
+
 import com.almasb.fxgl.settings.GameSettings;
 import com.almasb.fxgl.ui.UI;
 
 import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
+
+import collision.ColPlayerBlock;
+import collision.ColPlayerFlower;
+import collision.ColPlayerFuel;
+import collision.ColPlayerGravel;
+import collision.ColPlayerRock;
+import collision.ColPlayerSgravel;
+import collision.ColPlayerWater;
+import collision.ColPlayerWeed;
+
 import com.almasb.fxgl.app.FXGL;
 
 import controller.PlayerControl;
@@ -37,11 +46,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
-import java.util.ListIterator;
 import java.util.Map;
-import java.util.concurrent.ThreadLocalRandom;
 
-import static com.almasb.fxgl.app.DSLKt.geti;
+
 import static com.almasb.fxgl.app.DSLKt.inc;
 
 /**
@@ -52,28 +59,19 @@ public class MowerApp extends GameApplication {
 	public static final int BLOCK_SIZE = 40;
 	public static final int MAP_SIZE_X = 21;
 	public static final int MAP_SIZE_Y = 11;
-
-	public static final String SAVE_DATA_NAME = "./hiscore.dat";
-	public static final int ACHIEVEMENT_MASTER_SCORER = 1000;
-
 	public static final int XRANDPOS = 0;
 	public static final int YRANDPOS = 0;
-
-	boolean exit=false;
-
 	// seconds
-	public static final int TIME_PER_LEVEL = 20;
-	public static final int FUEL_SPAWN_TIME = 5;
+	private static final int TIME_PER_LEVEL = 20;
+	private static final int FUEL_SPAWN_TIME = 5;
 
 	private static final int MIN = 2;
 	private static final int MAX = 10;
 
 
-	private int highScore;
-	private String highScoreName;
-
 	//private Scoreboard savedData = null;
-	private ArrayList <Scoreboard > scorelist = new ArrayList <>();
+	private ArrayList <Scoreboard > scorelistClassic = new ArrayList <>();
+	private ArrayList <Scoreboard > scorelistHard = new ArrayList <>();
 
 	private AStarGrid grid;
 
@@ -101,6 +99,21 @@ public class MowerApp extends GameApplication {
 	}
 
 
+	public static int getTimePerLevel() {
+		return TIME_PER_LEVEL;
+	}
+
+	public static int getFuelSpawnTime() {
+		return FUEL_SPAWN_TIME;
+	}
+
+	public static int getMin() {
+		return MIN;
+	}
+
+	public static int getMax() {
+		return MAX;
+	}
 
 	// background music (menu and in game)
 	@Override
@@ -121,14 +134,23 @@ public class MowerApp extends GameApplication {
 
 			   Type ScoreboardListType = new TypeToken<ArrayList<Scoreboard>>(){}.getType();
 			   List<Scoreboard> scoreboardlist = gson.fromJson(br, ScoreboardListType);
-			   this.scorelist=(ArrayList<Scoreboard>) scoreboardlist;
+			   this.scorelistClassic=(ArrayList<Scoreboard>) scoreboardlist;
 			  } catch (IOException e) {
 			   e.printStackTrace();
 			  }
 
+			  try {
 
+				   BufferedReader br = new BufferedReader(
+				     new FileReader("scoreHard.json"));
+				   //convert the json string back to object
 
-
+				   Type ScoreboardListType = new TypeToken<ArrayList<Scoreboard>>(){}.getType();
+				   List<Scoreboard> scoreboardlist = gson.fromJson(br, ScoreboardListType);
+				   this.scorelistHard=(ArrayList<Scoreboard>) scoreboardlist;
+				  } catch (IOException e) {
+				   e.printStackTrace();
+				  }
 
 	}
 
@@ -206,18 +228,7 @@ public class MowerApp extends GameApplication {
 		vars.put("gas", TIME_PER_LEVEL);
 		vars.put("total", 0);
 	}
-/*
-	@Override
-	protected void initGame() {
 
-		// we have to use file system directly, since we are running without
-		// menus
-		FS.<Scoreboard>readDataTask(SAVE_DATA_NAME).onSuccess(data -> savedData = data).onFailure(ignore -> {
-		}).run();
-
-		initGame(savedData == null ? new Scoreboard("CPU", ACHIEVEMENT_MASTER_SCORER) : savedData);
-	}
-*/
 	private void mapSelector(String map) {
 		MowerFactory factory = new MowerFactory();
 		getGameWorld().addEntityFactory(factory);
@@ -231,13 +242,13 @@ public class MowerApp extends GameApplication {
 		XFUELPOS = (SpawnPosition.getXCoo()-1)*BLOCK_SIZE;
 		YFUELPOS = (SpawnPosition.getYCoo()-1)*BLOCK_SIZE;
 		getGameWorld().spawn("fuel", XFUELPOS, YFUELPOS);
-		System.out.println("xpos" + XFUELPOS + "ypos" + YFUELPOS);
+
 	}
 
 	private void timerStart(){
 		getMasterTimer().runAtInterval(() -> {
 			inc("gas", -1);
-			System.out.println("Tempo rimanente: " + geti("gas"));
+
 			getGameState().<Integer>addListener("gas", (old, now) -> {
 				if (now <= 0) {
 					gameOver=true;
@@ -258,16 +269,11 @@ public class MowerApp extends GameApplication {
 
 	}
 
-	protected void initGame(/*Scoreboard data*/) {
+	protected void initGame() {
 
 
 		mapSelector(getMapByMode());
 
-		//highScoreName = data.getName();
-		//highScore = data.getHighScore();
-
-		// init the A* underlying grid and mark nodes where blocks are as not
-		// walkable
 		grid = new AStarGrid(MAP_SIZE_X, MAP_SIZE_Y);
 
 		getGameWorld().getEntitiesByType(MowerType.BLOCK).stream().map(Entity::getPosition).forEach(point -> {
@@ -279,131 +285,26 @@ public class MowerApp extends GameApplication {
 
 		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
 		getGameState().setValue("total", getGameWorld().getEntitiesByType(MowerType.WEED).size());
-		//timers start
 		timerStart();
 
-		// playerControl = new PlayerControl();
 	}
 
-	// v Collisions v
 
 	@Override
 	protected void initPhysics() {
-		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.WEED) {
 
-			// order of types is the same as passed into the constructor
-			@Override
-			protected void onCollisionBegin(Entity player, Entity weed) {
+		getPhysicsWorld().addCollisionHandler(new ColPlayerWeed());
+		getPhysicsWorld().addCollisionHandler(new ColPlayerRock());
+		getPhysicsWorld().addCollisionHandler(new ColPlayerFlower());
+		getPhysicsWorld().addCollisionHandler(new ColPlayerFuel());
+		getPhysicsWorld().addCollisionHandler(new ColPlayerBlock());
+		getPhysicsWorld().addCollisionHandler(new ColPlayerGravel());
+		getPhysicsWorld().addCollisionHandler(new ColPlayerSgravel());
+		getPhysicsWorld().addCollisionHandler(new ColPlayerWater());
 
-				inc("weedtiles", -1);
-				inc("score", +50);
-
-				if (geti("weedtiles") == 0) {
-					gameOver();
-				}
-				System.out.println("Raccolto erba" + geti("weedtiles")+", score attuale: " + geti("score"));
-				System.out.println(geti("total"));
-				getGameWorld().spawn("grass", weed.getX(), weed.getY());
-				weed.removeFromWorld();
-			}
-		});
-
-		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.ROCK) {
-
-			// order of types is the same as passed into the constructor
-			@Override
-			protected void onCollisionBegin(Entity player, Entity rock) {
-				inc("gas", -5);
-				inc("score", -150);
-				System.out.println("Passato su un sasso, score attuale: " + geti("score"));
-			}
-		});
-
-		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.FLOWER) {
-
-			// order of types is the same as passed into the constructor
-			@Override
-			protected void onCollisionBegin(Entity player, Entity flower) {
-				inc("gas", -3);
-				inc("score", -50);
-				System.out.println("Tagliato fiore, score attuale: " + geti("score"));
-				getGameWorld().spawn("grass", flower.getX(), flower.getY());
-				flower.removeFromWorld();
-			}
-		});
-
-		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.FUEL) {
-
-			// order of types is the same as passed into the constructor
-			@Override
-			protected void onCollisionBegin(Entity player, Entity fuel) {
-
-				getGameState().setValue("gas", TIME_PER_LEVEL);
-				inc("score", +75);
-				System.out.println("Presa tanica, ora hai: " + geti("weedtiles") + " come livello di benzina"
-						+ ", score attuale:  " + geti("score"));
-				getMasterTimer().runOnceAfter(() -> {
-					fuelSpawnPosition();
-				}, Duration.seconds(FUEL_SPAWN_TIME));
-
-				fuel.removeFromWorld();
-			}
-		});
-
-		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.BLOCK) {
-
-			// order of types is the same as passed into the constructor
-			@Override
-			protected void onCollisionBegin(Entity player, Entity block) {
-				block.addComponent(new CollidableComponent(false));
-			}
-		});
-
-
-		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.GRAVEL) {
-
-			// order of types is the same as passed into the constructor
-			@Override
-			protected void onCollisionBegin(Entity player, Entity gravel) {
-
-				inc("gas", -5);
-				inc("score", -50);
-				System.out.println("Tagliato fiore, score attuale: " + geti("score"));
-				gravel.removeFromWorld();
-				for(int x = 0; x<4; x++){
-				int xrandpos = (ThreadLocalRandom.current().nextInt(MIN, MAX + 10))*BLOCK_SIZE;
-				int yrandpos = (ThreadLocalRandom.current().nextInt(MIN, MAX))*BLOCK_SIZE;
-				getGameWorld().spawn("sgravel", xrandpos, yrandpos);
-				getGameWorld().spawn("grass", gravel.getX(), gravel.getY());
-
-				}
-			}
-		});
-
-		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.SGRAVEL) {
-
-			// order of types is the same as passed into the constructor
-			@Override
-			protected void onCollisionBegin(Entity player, Entity sgravel) {
-
-				inc("gas", -3);
-				inc("score", -50);
-				sgravel.removeFromWorld();
-
-			}
-		});
-
-		getPhysicsWorld().addCollisionHandler(new CollisionHandler(MowerType.PLAYER, MowerType.WATER) {
-
-
-			@Override
-			protected void onCollisionBegin(Entity player, Entity water) {
-				getDisplay().showMessageBox("Oh no, you fell into the water. Game over!", () -> {
-					showGameOver();
-				});
-			}
-		});
 	}
+
+
 	public String getMapByMode(){
 		if(gameMode){
 			new RandomMap("src/assets/text/");
@@ -432,8 +333,7 @@ public class MowerApp extends GameApplication {
 		initUI();
 	}
 
-	private void gameOver() {
-		// VITTORIA, TUTTA L'ERBA � STATA TAGLIATA
+	public void gameOver() {
 		getDisplay().showMessageBox("Level completed, well done!", () -> {
 			gameLevel++;
 			nextMap();
@@ -448,46 +348,81 @@ public class MowerApp extends GameApplication {
 		});
 	}
 
-	private void showGameOver() {
+	public void showGameOver() {
 
-		scorelist.ensureCapacity(10);
-		int score = getGameState().getInt("score");
-		Scoreboard newscore = new Scoreboard(Menu.getProfileName(),score);
+		if(!gameMode){
+
+			scorelistClassic.ensureCapacity(10);
+			int score = getGameState().getInt("score");
+			Scoreboard newscore = new Scoreboard(Menu.getProfileName(),score);
 
 
-		if(scorelist.size() == 10){
-			if(scorelist.get(9).getHighScore()<newscore.getHighScore()){
-				scorelist.remove(9);
-				scorelist.add(newscore);
+			if(scorelistClassic.size() == 10){
+				if(scorelistClassic.get(9).getHighScore()<newscore.getHighScore()){
+					scorelistClassic.remove(9);
+					scorelistClassic.add(newscore);
+				}
+			}
+			else{
+				scorelistClassic.add(newscore);
+			}
+
+			Collections.sort(scorelistClassic, new Comparator<Scoreboard>() {
+				@Override public int compare(Scoreboard s1, Scoreboard s2) {
+					return s2.getHighScore() - s1.getHighScore();
+				}
+			});
+
+
+			Gson gson = new Gson();
+			String json = gson.toJson(scorelistClassic);
+			try {
+				FileWriter writer = new FileWriter("score.json");
+				writer.write(json);
+				writer.close();
+
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}else{
+			scorelistHard.ensureCapacity(10);
+			int score = getGameState().getInt("score");
+			Scoreboard newscore = new Scoreboard(Menu.getProfileName(),score);
+
+
+			if(scorelistHard.size() == 10){
+				if(scorelistHard.get(9).getHighScore()<newscore.getHighScore()){
+					scorelistHard.remove(9);
+					scorelistHard.add(newscore);
+				}
+			}
+			else{
+				scorelistHard.add(newscore);
+			}
+
+			Collections.sort(scorelistHard, new Comparator<Scoreboard>() {
+				@Override public int compare(Scoreboard s1, Scoreboard s2) {
+					return s2.getHighScore() - s1.getHighScore();
+				}
+			});
+
+
+			Gson gson = new Gson();
+			String json = gson.toJson(scorelistHard);
+			try {
+
+				FileWriter writer = new FileWriter("scoreHard.json");
+				writer.write(json);
+				writer.close();
+
+			} catch (IOException e) {
+				e.printStackTrace();
 			}
 		}
-		else{
-			scorelist.add(newscore);
-		}
-
-		Collections.sort(scorelist, new Comparator<Scoreboard>() {
-	        @Override public int compare(Scoreboard s1, Scoreboard s2) {
-	            return s2.getHighScore() - s1.getHighScore();
-	        }
-		 });
-
-
-		Gson gson = new Gson();
-		String json = gson.toJson(scorelist);
-		try {
-			   //write converted json data to a file named "CountryGSON.json"
-			   FileWriter writer = new FileWriter("score.json");
-			   writer.write(json);
-			   writer.close();
-
-			  } catch (IOException e) {
-			   e.printStackTrace();
-			  }
 
 
 
-
-		getDisplay().showConfirmationBox("Play Again?", yes -> {
+	getDisplay().showConfirmationBox("Play Again?", yes -> {
 			if (yes) {
 				getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
 				gameOver = false;
