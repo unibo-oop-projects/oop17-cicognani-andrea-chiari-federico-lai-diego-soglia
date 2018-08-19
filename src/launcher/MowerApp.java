@@ -234,16 +234,13 @@ public class MowerApp extends GameApplication {
 	}
 
 	public void fuelSpawnPosition() {
-		System.out.println("spawn");
 		getGameWorld().getEntitiesByType(MowerType.WEED).stream().map(Entity::getPosition).forEach(point -> {
-			System.out.println(index);
 			xArray[index]= (int) point.getX(); 
 			yArray[index]= (int) point.getY();
 			index++;
 		});
 		if(!gameMode){
 			getGameWorld().getEntitiesByType(MowerType.GRASS).stream().map(Entity::getPosition).forEach(point -> {
-				System.out.println(index);
 				xArray[index]= (int) point.getX(); 
 				yArray[index]= (int) point.getY();
 				index++;
