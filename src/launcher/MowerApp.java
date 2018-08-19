@@ -33,7 +33,6 @@ import factory.MenuFactory;
 import factory.MowerFactory;
 import factory.MowerType;
 import gamemode.RandomMap;
-import gamemode.SpawnPosition;
 import javafx.scene.input.KeyCode;
 import javafx.util.Duration;
 import scoreboard.Scoreboard;
@@ -47,6 +46,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ThreadLocalRandom;
 
 import static com.almasb.fxgl.app.DSLKt.inc;
 
@@ -74,8 +74,9 @@ public class MowerApp extends GameApplication {
 	private AStarGrid grid;
 
 	// variabili per provare gli spawn della tanica
-	private int XFUELPOS = (SpawnPosition.getXCoo()) * 40;
-	private int YFUELPOS = (SpawnPosition.getXCoo()) * 40;
+	private int index=0;
+	private int[] xArray = new int[200];
+	private int[] yArray = new int[200];
 
 	// variabili per gestione dei livelli
 	private String[] CMmapSelection = { "map1.txt", "maptry.txt", "map2.txt", "map3.txt" };
@@ -233,11 +234,25 @@ public class MowerApp extends GameApplication {
 	}
 
 	public void fuelSpawnPosition() {
-		new SpawnPosition("src/assets/text/", getMapByMode());
-		XFUELPOS = (SpawnPosition.getXCoo() - 1) * BLOCK_SIZE;
-		YFUELPOS = (SpawnPosition.getYCoo() - 1) * BLOCK_SIZE;
-		getGameWorld().spawn("fuel", XFUELPOS, YFUELPOS);
-
+		System.out.println("spawn");
+		getGameWorld().getEntitiesByType(MowerType.WEED).stream().map(Entity::getPosition).forEach(point -> {
+			System.out.println(index);
+			xArray[index]= (int) point.getX(); 
+			yArray[index]= (int) point.getY();
+			index++;
+		});
+		if(!gameMode){
+			getGameWorld().getEntitiesByType(MowerType.GRASS).stream().map(Entity::getPosition).forEach(point -> {
+				System.out.println(index);
+				xArray[index]= (int) point.getX(); 
+				yArray[index]= (int) point.getY();
+				index++;
+			});
+		}
+		
+		int spPosition= ThreadLocalRandom.current().nextInt(0, index);
+		getGameWorld().spawn("fuel", xArray[spPosition], yArray[spPosition]);
+		index=0;
 	}
 
 	private void timerStart() {
@@ -426,7 +441,6 @@ public class MowerApp extends GameApplication {
 		while (!RM.getReady()) {
 			posX = RM.getXPosition();
 			posY = RM.getYPosition();
-
 			String spawnEntity = RM.getSpawnEntity();
 			switch (spawnEntity) {
 			case "0":

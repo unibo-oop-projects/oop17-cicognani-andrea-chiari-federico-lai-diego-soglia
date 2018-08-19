@@ -23,7 +23,7 @@ public class RandomMap {
 	static final private String[][] block5 = {{"0", "0", "0", "0"}, {"0", "0", "0", "0"}, {"G", "G", "G", "G"}, {"G", "G", "G", "G"}};
 	static final private String[][] block6 = {{"0", "W", "W", "W"}, {"0", "0", "0", "W"}, {"0", "0", "0", "W"}, {"0", "0", "0", "0"}};
 	static final private String[][] block7 = {{"0", "F", "0", "0"}, {"0", "0", "0", "W"}, {"G", "0", "0", "0"}, {"0", "0", "R", "0"}};
-	static final private String[][] block8 = {{"F", "F", "0", "0"}, {"F", "R", "R", "0"}, {"F", "R", "R", "0"}, {"R", "R", "0", "0"}};
+	static final private String[][] block8 = {{"F", "F", "F", "R"}, {"F", "R", "R", "R"}, {"0", "R", "R", "0"}, {"0", "0", "0", "0"}};
 	static final private String[][] block9 = {{"F", "F", "0", "0"}, {"F", "0", "0", "0"}, {"0", "0", "0", "R"}, {"0", "0", "R", "R"}};
 	static final private String[][] block10 = {{"0", "G", "G", "0"}, {"0", "G", "G", "0"}, {"0", "G", "G", "0"}, {"0", "G", "G", "0"}};
 	static final private String[][] block11 = {{"W", "R", "0", "0"}, {"R", "R", "0", "F"}, {"0", "0", "0", "G"}, {"0", "F", "G", "G"}};
@@ -75,7 +75,6 @@ public class RandomMap {
 		if(pos<127){
 			pos++;
 		}
-		System.out.println(pos);
 		return block[pos];
 	}
 	
@@ -98,7 +97,6 @@ public class RandomMap {
 				block[pos] = fourthBlock[i][j];
 			}
 		}
-		System.out.println("exit");
 	}
 	
 	private void blockComposer(){
