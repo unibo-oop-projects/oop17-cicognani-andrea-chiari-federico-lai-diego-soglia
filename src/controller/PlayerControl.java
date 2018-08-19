@@ -1,4 +1,9 @@
-
+/**
+ *
+ * Class for player control, where commands and movements rules are set up.
+ *
+ *
+ */
 package controller;
 
 import com.almasb.fxgl.app.FXGL;
@@ -19,117 +24,135 @@ import launcher.MowerApp;
 import java.util.List;
 
 public class PlayerControl extends Component {
-    private PositionComponent position;
-    private BoundingBoxComponent bbox;
-    private ViewComponent view;
-    private RotationComponent rotation;
+	private PositionComponent position;
+	private BoundingBoxComponent bbox;
+	private ViewComponent view;
+	private RotationComponent rotation;
 
-    private MoveDirection moveDir = MoveDirection.UP;
+	private MoveDirection moveDir = MoveDirection.UP;
 
-    private AnimatedTexture texture, textureY;
-    private AnimationChannel animIdleY, animWalkY;
-
-
-    public PlayerControl() {
-
-        animIdleY = new AnimationChannel("mower.png", 3, 40, 40, Duration.seconds(0.2), 0, 2);
-        animWalkY = new AnimationChannel("mower.png", 3, 40, 40, Duration.seconds(0.2), 0, 2);
-        texture = new AnimatedTexture(animIdleY);
-
-    }
-
-    public MoveDirection getMoveDirection() {
-        return moveDir;
-    }
-
-    private double speed = 0;
-
-    @Override
-    public void onUpdate(double tpf) {
-        speed = tpf * 60;
-
-        if (position.getX() < 0) {
-            position.setX(MowerApp.BLOCK_SIZE * MowerApp.MAP_SIZE_X - bbox.getWidth() - 5);
-        }
-
-        if (bbox.getMaxXWorld() > MowerApp.BLOCK_SIZE * MowerApp.MAP_SIZE_X) {
-            position.setX(0);
-        }
-    }
-
-    public void turbo() {
-        speed = 2;
-    }
-
-    public void up() {
-        moveDir = MoveDirection.UP;
-
-        move(0, -3 * speed);
-
-        rotation.setValue(180);
-        view.getView().setScaleX(1);
-    }
-
-    public void down() {
-        moveDir = MoveDirection.DOWN;
-
-        move(0, 3 * speed);
-
-        rotation.setValue(0);
-        view.getView().setScaleX(1);
-    }
-
-    public void left() {
-        moveDir = MoveDirection.LEFT;
-
-        move(-3 * speed,0);
-
-        view.getView().setScaleX(-1);
-        rotation.setValue(90);
-    }
-
-    public void right() {
-        moveDir = MoveDirection.RIGHT;
-
-        move(3 * speed,0);
-
-        view.getView().setScaleX(1);
-        rotation.setValue(270);
-    }
+	private AnimatedTexture texture, textureY;
+	private AnimationChannel animIdleY, animWalkY;
 
 
-    private List<Entity> blocks;
+	public PlayerControl() {
 
-    private void move(double dx, double dy) {
-        if (!getEntity().isActive())
-            return;
+		animIdleY = new AnimationChannel("mower.png", 3, 40, 40, Duration.seconds(0.2), 0, 2);
+		animWalkY = new AnimationChannel("mower.png", 3, 40, 40, Duration.seconds(0.2), 0, 2);
+		texture = new AnimatedTexture(animIdleY);
 
-        if (blocks == null) {
-            blocks = FXGL.getApp().getGameWorld().getEntitiesByType(MowerType.BLOCK);
-        }
+	}
 
-        double mag = Math.sqrt(dx * dx + dy * dy);
-        long length = Math.round(mag);
+	public MoveDirection getMoveDirection() {
+		return moveDir;
+	}
 
-        double unitX = dx / mag;
-        double unitY = dy / mag;
+	private double speed = 0;
 
-        for (int i = 0; i < length; i++) {
-            position.translate(unitX, unitY);
+	@Override
+	public void onUpdate(double tpf) {
+		speed = tpf * 60;
 
-            boolean collision = false;
+		if (position.getX() < 0) {
+			position.setX(MowerApp.BLOCK_SIZE * MowerApp.MAP_SIZE_X - bbox.getWidth() - 5);
+		}
 
-            for (int j = 0; j < blocks.size(); j++) {
-                if (blocks.get(j).getBoundingBoxComponent().isCollidingWith(bbox)) {
-                    collision = true;
-                    break;
-                }
-            }
+		if (bbox.getMaxXWorld() > MowerApp.BLOCK_SIZE * MowerApp.MAP_SIZE_X) {
+			position.setX(0);
+		}
+	}
 
-            if (collision) {
-                position.translate(-unitX, -unitY);
-                break;
-            }
-        }
-    }
+	public void turbo() {
+
+		speed = 1; //this is the turbo boost!
+
+		switch (moveDir){
+
+		case UP:
+			move(0, -3 * speed);
+			break;
+		case DOWN:
+			move(0, 3 * speed);
+			break;
+		case LEFT:
+			move(-3 * speed, 0);
+			break;
+		case RIGHT:
+			move(3 * speed, 0);
+			break;
+		}
+
+	}
+
+	public void up() {
+		moveDir = MoveDirection.UP;
+
+		move(0, -3 * speed);
+
+		rotation.setValue(180);
+		view.getView().setScaleX(1);
+	}
+
+	public void down() {
+		moveDir = MoveDirection.DOWN;
+
+		move(0, 3 * speed);
+
+		rotation.setValue(0);
+		view.getView().setScaleX(1);
+	}
+
+	public void left() {
+		moveDir = MoveDirection.LEFT;
+
+		move(-3 * speed,0);
+
+		view.getView().setScaleX(-1);
+		rotation.setValue(90);
+	}
+
+	public void right() {
+		moveDir = MoveDirection.RIGHT;
+
+		move(3 * speed,0);
+
+		view.getView().setScaleX(1);
+		rotation.setValue(270);
+	}
+
+
+	private List<Entity> blocks;
+
+	private void move(double dx, double dy) {
+		if (!getEntity().isActive())
+			return;
+
+		if (blocks == null) {
+			blocks = FXGL.getApp().getGameWorld().getEntitiesByType(MowerType.BLOCK);
+		}
+
+		double mag = Math.sqrt(dx * dx + dy * dy);
+		long length = Math.round(mag);
+
+		double unitX = dx / mag;
+		double unitY = dy / mag;
+
+		for (int i = 0; i < length; i++) {
+			position.translate(unitX, unitY);
+
+			boolean collision = false;
+
+			for (int j = 0; j < blocks.size(); j++) {
+				if (blocks.get(j).getBoundingBoxComponent().isCollidingWith(bbox)) {
+					collision = true;
+					break;
+				}
+			}
+
+			if (collision) {
+				position.translate(-unitX, -unitY);
+				break;
+			}
+		}
+	}
 }

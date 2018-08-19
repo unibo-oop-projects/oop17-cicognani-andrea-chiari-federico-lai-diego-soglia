@@ -11,7 +11,7 @@ import javafx.scene.paint.Color;
 import launcher.MowerApp;
 
 /**
- * @author
+ * Class for user interface
  */
 public class MowerUiController implements UIController, StateListener {
 

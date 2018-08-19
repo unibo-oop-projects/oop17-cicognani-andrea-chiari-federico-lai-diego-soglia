@@ -1,4 +1,8 @@
-
+/**
+ *
+ * Class for setting move directions
+ *
+ */
 package controller;
 
 public enum MoveDirection {

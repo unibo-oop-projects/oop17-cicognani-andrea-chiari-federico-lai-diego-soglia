@@ -1,7 +1,7 @@
-/*
+/**
 *
 *
-*Changing controls during events
+* Class for changing controls during events
 *
 *
  */

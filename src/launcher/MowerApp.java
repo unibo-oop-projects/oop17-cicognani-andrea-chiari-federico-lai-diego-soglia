@@ -1,3 +1,10 @@
+/**
+ *
+ * Main file - launcher
+ *
+ *
+ */
+
 package launcher;
 
 import com.almasb.fxgl.app.ApplicationMode;
