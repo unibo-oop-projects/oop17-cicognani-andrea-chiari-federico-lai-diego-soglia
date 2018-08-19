@@ -48,7 +48,6 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-
 import static com.almasb.fxgl.app.DSLKt.inc;
 
 /**
@@ -68,19 +67,18 @@ public class MowerApp extends GameApplication {
 	private static final int MIN = 2;
 	private static final int MAX = 10;
 
-
-	//private Scoreboard savedData = null;
-	private ArrayList <Scoreboard > scorelistClassic = new ArrayList <>();
-	private ArrayList <Scoreboard > scorelistHard = new ArrayList <>();
+	// private Scoreboard savedData = null;
+	private ArrayList<Scoreboard> scorelistClassic = new ArrayList<>();
+	private ArrayList<Scoreboard> scorelistHard = new ArrayList<>();
 
 	private AStarGrid grid;
 
 	// variabili per provare gli spawn della tanica
-	private int XFUELPOS = (SpawnPosition.getXCoo())*40;
-	private int YFUELPOS = (SpawnPosition.getXCoo())*40;
+	private int XFUELPOS = (SpawnPosition.getXCoo()) * 40;
+	private int YFUELPOS = (SpawnPosition.getXCoo()) * 40;
 
 	// variabili per gestione dei livelli
-	private String[] CMmapSelection = {"map1.txt", "maptry.txt", "map2.txt", "map3.txt"};
+	private String[] CMmapSelection = { "map1.txt", "maptry.txt", "map2.txt", "map3.txt" };
 	private int gameLevel = 0;
 	public static boolean gameMode = false;
 	boolean gameOver = false;
@@ -97,7 +95,6 @@ public class MowerApp extends GameApplication {
 	public AStarGrid getGrid() {
 		return grid;
 	}
-
 
 	public static int getTimePerLevel() {
 		return TIME_PER_LEVEL;
@@ -118,39 +115,38 @@ public class MowerApp extends GameApplication {
 	// background music (menu and in game)
 	@Override
 	protected void preInit() {
-	        getAudioPlayer().setGlobalSoundVolume(0.4);
-	        getAudioPlayer().setGlobalMusicVolume(0.1);
+		getAudioPlayer().setGlobalSoundVolume(0.4);
+		getAudioPlayer().setGlobalMusicVolume(0.1);
 
-	        FXGL.getAudioPlayer().loopBGM("bgm.mp3");
+		FXGL.getAudioPlayer().loopBGM("bgm.mp3");
 
+		Gson gson = new Gson();
 
-	        Gson gson = new Gson();
+		try {
 
-			  try {
+			BufferedReader br = new BufferedReader(new FileReader("score.json"));
+			// convert the json string back to object
 
-			   BufferedReader br = new BufferedReader(
-			     new FileReader("score.json"));
-			   //convert the json string back to object
+			Type ScoreboardListType = new TypeToken<ArrayList<Scoreboard>>() {
+			}.getType();
+			List<Scoreboard> scoreboardlist = gson.fromJson(br, ScoreboardListType);
+			this.scorelistClassic = (ArrayList<Scoreboard>) scoreboardlist;
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 
-			   Type ScoreboardListType = new TypeToken<ArrayList<Scoreboard>>(){}.getType();
-			   List<Scoreboard> scoreboardlist = gson.fromJson(br, ScoreboardListType);
-			   this.scorelistClassic=(ArrayList<Scoreboard>) scoreboardlist;
-			  } catch (IOException e) {
-			   e.printStackTrace();
-			  }
+		try {
 
-			  try {
+			BufferedReader br = new BufferedReader(new FileReader("scoreHard.json"));
+			// convert the json string back to object
 
-				   BufferedReader br = new BufferedReader(
-				     new FileReader("scoreHard.json"));
-				   //convert the json string back to object
-
-				   Type ScoreboardListType = new TypeToken<ArrayList<Scoreboard>>(){}.getType();
-				   List<Scoreboard> scoreboardlist = gson.fromJson(br, ScoreboardListType);
-				   this.scorelistHard=(ArrayList<Scoreboard>) scoreboardlist;
-				  } catch (IOException e) {
-				   e.printStackTrace();
-				  }
+			Type ScoreboardListType = new TypeToken<ArrayList<Scoreboard>>() {
+			}.getType();
+			List<Scoreboard> scoreboardlist = gson.fromJson(br, ScoreboardListType);
+			this.scorelistHard = (ArrayList<Scoreboard>) scoreboardlist;
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
 
 	}
 
@@ -165,7 +161,6 @@ public class MowerApp extends GameApplication {
 		settings.setIntroEnabled(false);
 		settings.setMenuEnabled(true);
 		settings.setSceneFactory(new MenuFactory());
-
 	}
 
 	private MowerUiController uiController;
@@ -237,24 +232,24 @@ public class MowerApp extends GameApplication {
 		getGameWorld().setLevel(level);
 	}
 
-	public void fuelSpawnPosition(){
+	public void fuelSpawnPosition() {
 		new SpawnPosition("src/assets/text/", getMapByMode());
-		XFUELPOS = (SpawnPosition.getXCoo()-1)*BLOCK_SIZE;
-		YFUELPOS = (SpawnPosition.getYCoo()-1)*BLOCK_SIZE;
+		XFUELPOS = (SpawnPosition.getXCoo() - 1) * BLOCK_SIZE;
+		YFUELPOS = (SpawnPosition.getYCoo() - 1) * BLOCK_SIZE;
 		getGameWorld().spawn("fuel", XFUELPOS, YFUELPOS);
 
 	}
 
-	private void timerStart(){
+	private void timerStart() {
 		getMasterTimer().runAtInterval(() -> {
 			inc("gas", -1);
 
 			getGameState().<Integer>addListener("gas", (old, now) -> {
 				if (now <= 0) {
-					gameOver=true;
+					gameOver = true;
 				}
 			});
-			if(gameOver==true){
+			if (gameOver == true) {
 				showGameOver();
 			}
 
@@ -266,11 +261,9 @@ public class MowerApp extends GameApplication {
 		}, Duration.seconds(FUEL_SPAWN_TIME));
 
 		getGameWorld().spawn("grass", getPlayer().getPosition());
-
 	}
 
 	protected void initGame() {
-
 
 		mapSelector(getMapByMode());
 
@@ -286,9 +279,7 @@ public class MowerApp extends GameApplication {
 		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
 		getGameState().setValue("total", getGameWorld().getEntitiesByType(MowerType.WEED).size());
 		timerStart();
-
 	}
-
 
 	@Override
 	protected void initPhysics() {
@@ -301,30 +292,29 @@ public class MowerApp extends GameApplication {
 		getPhysicsWorld().addCollisionHandler(new ColPlayerGravel());
 		getPhysicsWorld().addCollisionHandler(new ColPlayerSgravel());
 		getPhysicsWorld().addCollisionHandler(new ColPlayerWater());
-
 	}
 
-
-	public String getMapByMode(){
-		if(gameMode){
-			new RandomMap("src/assets/text/");
+	private String getMapByMode() {
+		if (gameMode) {
 			return "RandomMap.txt";
-		}else{
+		} else {
 			return CMmapSelection[gameLevel];
 		}
 	}
 
-
-	//resets all paramethers required and loads new levels
-	private void nextMap(){
-		if(gameMode==false){
-			if(gameLevel>=CMmapSelection.length){
-				gameLevel=0;
+	// resets all paramethers required and loads new levels
+	private void nextMap() {
+		if (gameMode == false) {
+			if (gameLevel >= CMmapSelection.length) {
+				gameLevel = 0;
 				showGameOver();
 			}
 		}
 		getGameWorld().clear();
 		mapSelector(getMapByMode());
+		if (gameMode) {
+			getRandomMap();
+		}
 		getMasterTimer().clear();
 		timerStart();
 		getGameState().setValue("gas", TIME_PER_LEVEL);
@@ -341,7 +331,7 @@ public class MowerApp extends GameApplication {
 
 	}
 
-// GAMEOVER, BENZINA FINITA
+	// GAMEOVER, BENZINA FINITA
 	public void onPlayerKilled() {
 		getDisplay().showMessageBox("Out of fuel. Game over!", () -> {
 			showGameOver();
@@ -350,29 +340,27 @@ public class MowerApp extends GameApplication {
 
 	public void showGameOver() {
 
-		if(!gameMode){
+		if (!gameMode) {
 
 			scorelistClassic.ensureCapacity(10);
 			int score = getGameState().getInt("score");
-			Scoreboard newscore = new Scoreboard(Menu.getProfileName(),score);
+			Scoreboard newscore = new Scoreboard(Menu.getProfileName(), score);
 
-
-			if(scorelistClassic.size() == 10){
-				if(scorelistClassic.get(9).getHighScore()<newscore.getHighScore()){
+			if (scorelistClassic.size() == 10) {
+				if (scorelistClassic.get(9).getHighScore() < newscore.getHighScore()) {
 					scorelistClassic.remove(9);
 					scorelistClassic.add(newscore);
 				}
-			}
-			else{
+			} else {
 				scorelistClassic.add(newscore);
 			}
 
 			Collections.sort(scorelistClassic, new Comparator<Scoreboard>() {
-				@Override public int compare(Scoreboard s1, Scoreboard s2) {
+				@Override
+				public int compare(Scoreboard s1, Scoreboard s2) {
 					return s2.getHighScore() - s1.getHighScore();
 				}
 			});
-
 
 			Gson gson = new Gson();
 			String json = gson.toJson(scorelistClassic);
@@ -384,28 +372,26 @@ public class MowerApp extends GameApplication {
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
-		}else{
+		} else {
 			scorelistHard.ensureCapacity(10);
 			int score = getGameState().getInt("score");
-			Scoreboard newscore = new Scoreboard(Menu.getProfileName(),score);
+			Scoreboard newscore = new Scoreboard(Menu.getProfileName(), score);
 
-
-			if(scorelistHard.size() == 10){
-				if(scorelistHard.get(9).getHighScore()<newscore.getHighScore()){
+			if (scorelistHard.size() == 10) {
+				if (scorelistHard.get(9).getHighScore() < newscore.getHighScore()) {
 					scorelistHard.remove(9);
 					scorelistHard.add(newscore);
 				}
-			}
-			else{
+			} else {
 				scorelistHard.add(newscore);
 			}
 
 			Collections.sort(scorelistHard, new Comparator<Scoreboard>() {
-				@Override public int compare(Scoreboard s1, Scoreboard s2) {
+				@Override
+				public int compare(Scoreboard s1, Scoreboard s2) {
 					return s2.getHighScore() - s1.getHighScore();
 				}
 			});
-
 
 			Gson gson = new Gson();
 			String json = gson.toJson(scorelistHard);
@@ -420,19 +406,47 @@ public class MowerApp extends GameApplication {
 			}
 		}
 
-
-
-	getDisplay().showConfirmationBox("Play Again?", yes -> {
+		getDisplay().showConfirmationBox("Play Again?", yes -> {
 			if (yes) {
 				getGameWorld().getEntitiesCopy().forEach(Entity::removeFromWorld);
 				gameOver = false;
-				gameLevel=0;
+				gameLevel = 0;
 				startNewGame();
 			} else {
 				exit();
 			}
 		});
+	}
 
+	private void getRandomMap() {
+		int posX;
+		int posY;
+		RandomMap RM = new RandomMap();
+		RM.mapCreation();
+		while (!RM.getReady()) {
+			posX = RM.getXPosition();
+			posY = RM.getYPosition();
+
+			String spawnEntity = RM.getSpawnEntity();
+			switch (spawnEntity) {
+			case "0":
+				getGameWorld().spawn("weed", posX * BLOCK_SIZE, posY * BLOCK_SIZE);
+				break;
+			case "F":
+				getGameWorld().spawn("flower", posX * BLOCK_SIZE, posY * BLOCK_SIZE);
+				break;
+			case "R":
+				getGameWorld().spawn("rock", posX * BLOCK_SIZE, posY * BLOCK_SIZE);
+				break;
+			case "G":
+				getGameWorld().spawn("gravel", posX * BLOCK_SIZE, posY * BLOCK_SIZE);
+				break;
+			case "W":
+				getGameWorld().spawn("water", posX * BLOCK_SIZE, posY * BLOCK_SIZE);
+				break;
+			}
+		}
+		RM.setNotReady();
 	}
 
 	public static void main(String[] args) {

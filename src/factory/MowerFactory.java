@@ -39,7 +39,7 @@ public class MowerFactory implements TextEntityFactory {
 
     }
 
-
+    @Spawns("weed")
     @SpawnSymbol('0')
     public Entity newWeedPatch(SpawnData data) {
         EntityView view = new EntityView(texture("weedimage.png"));
@@ -59,7 +59,7 @@ public class MowerFactory implements TextEntityFactory {
                 .bbox(new HitBox("PLAYER_BODY", new Point2D(2, 2), BoundingShape.box(33, 33))).viewFromNode(view)
                 .with(new CollidableComponent(true)).with(new PlayerControl()).build();
     }
-
+    @Spawns("flower")
     @SpawnSymbol('F')
     public Entity newFlowerPatch(SpawnData data) {
         EntityView view = new EntityView(texture("flowersimageV2.png"));
@@ -70,6 +70,7 @@ public class MowerFactory implements TextEntityFactory {
                 .build();
     }
 
+    @Spawns("rock")
     @SpawnSymbol('R')
     public Entity newRock(SpawnData data) {
         EntityView view = new EntityView(texture("rocksimageV2.png"));
@@ -93,7 +94,7 @@ public class MowerFactory implements TextEntityFactory {
                 .build();
     }
 
-
+    @Spawns("gravel")
     @SpawnSymbol('G')
     public Entity newGravel(SpawnData data) {
         EntityView view = new EntityView(texture("gravel.png"));
@@ -113,7 +114,8 @@ public class MowerFactory implements TextEntityFactory {
                 .viewFromNodeWithBBox(view).renderLayer(RenderLayer.BACKGROUND).with(new CollidableComponent(true))
                 .build();
     }
-
+    
+    @Spawns("water")
     @SpawnSymbol('W')
     public Entity newWater(SpawnData data) {
         EntityView view = new EntityView(texture("water.png"));
