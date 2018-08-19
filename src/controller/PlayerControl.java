@@ -64,7 +64,7 @@ public class PlayerControl extends Component {
     public void up() {
         moveDir = MoveDirection.UP;
 
-        move(0, -5 * speed);
+        move(0, -3 * speed);
 
         rotation.setValue(180);
         view.getView().setScaleX(1);
@@ -73,7 +73,7 @@ public class PlayerControl extends Component {
     public void down() {
         moveDir = MoveDirection.DOWN;
 
-        move(0, 5 * speed);
+        move(0, 3 * speed);
 
         rotation.setValue(0);
         view.getView().setScaleX(1);
@@ -82,7 +82,7 @@ public class PlayerControl extends Component {
     public void left() {
         moveDir = MoveDirection.LEFT;
 
-        move(-5 * speed,0);
+        move(-3 * speed,0);
 
         view.getView().setScaleX(-1);
         rotation.setValue(90);
@@ -91,7 +91,7 @@ public class PlayerControl extends Component {
     public void right() {
         moveDir = MoveDirection.RIGHT;
 
-        move(5 * speed,0);
+        move(3 * speed,0);
 
         view.getView().setScaleX(1);
         rotation.setValue(270);
