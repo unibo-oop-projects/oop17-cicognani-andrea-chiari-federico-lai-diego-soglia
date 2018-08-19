@@ -11,6 +11,7 @@ import com.almasb.fxgl.input.UserAction;
 import com.almasb.fxgl.parser.text.TextLevelParser;
 
 import com.almasb.fxgl.settings.GameSettings;
+import com.almasb.fxgl.texture.Texture;
 import com.almasb.fxgl.ui.UI;
 
 import com.google.gson.Gson;
@@ -49,6 +50,7 @@ import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
 import static com.almasb.fxgl.app.DSLKt.inc;
+import static com.almasb.fxgl.app.DSLKt.geti;
 
 /**
  * Java Mower Launcher
@@ -66,6 +68,7 @@ public class MowerApp extends GameApplication {
 
 	private static final int MIN = 2;
 	private static final int MAX = 10;
+	private static final int NUMBER_OF_LIVES = 3;
 
 	// private Scoreboard savedData = null;
 	private ArrayList<Scoreboard> scorelistClassic = new ArrayList<>();
@@ -83,6 +86,8 @@ public class MowerApp extends GameApplication {
 	private int gameLevel = 0;
 	public static boolean gameMode = false;
 	boolean gameOver = false;
+	private int lvlscore;
+	private int lvllives;
 
 	public Entity getPlayer() {
 		return getGameWorld().getSingleton(MowerType.PLAYER).get();
@@ -172,7 +177,15 @@ public class MowerApp extends GameApplication {
 
 		UI ui = getAssetLoader().loadUI("mower_ui.fxml", uiController);
 		ui.getRoot().setTranslateX(MAP_SIZE_X);
+		if(!gameMode){
+			Texture brickTexture = getAssetLoader().loadTexture("lifeimage.png");
+			brickTexture.setTranslateX(803);
+			brickTexture.setTranslateY(1);
 
+			getGameScene().addUINode(brickTexture);
+		}
+
+		uiController.getLabelLives().textProperty().bind(getGameState().intProperty("lives").asString("%d"));
 		uiController.getLabelScore().textProperty().bind(getGameState().intProperty("score").asString("Score:\n%d"));
 		uiController.getPercentBar().maxValueProperty().bind(getGameState().intProperty("total"));
 		getGameScene().addUI(ui);
@@ -223,6 +236,7 @@ public class MowerApp extends GameApplication {
 		vars.put("weedtiles", 0);
 		vars.put("gas", TIME_PER_LEVEL);
 		vars.put("total", 0);
+		vars.put("lives", NUMBER_OF_LIVES);
 	}
 
 	private void mapSelector(String map) {
@@ -235,18 +249,18 @@ public class MowerApp extends GameApplication {
 
 	public void fuelSpawnPosition() {
 		getGameWorld().getEntitiesByType(MowerType.WEED).stream().map(Entity::getPosition).forEach(point -> {
-			xArray[index]= (int) point.getX(); 
+			xArray[index]= (int) point.getX();
 			yArray[index]= (int) point.getY();
 			index++;
 		});
 		if(!gameMode){
 			getGameWorld().getEntitiesByType(MowerType.GRASS).stream().map(Entity::getPosition).forEach(point -> {
-				xArray[index]= (int) point.getX(); 
+				xArray[index]= (int) point.getX();
 				yArray[index]= (int) point.getY();
 				index++;
 			});
 		}
-		
+
 		int spPosition= ThreadLocalRandom.current().nextInt(0, index);
 		getGameWorld().spawn("fuel", xArray[spPosition], yArray[spPosition]);
 		index=0;
@@ -262,7 +276,7 @@ public class MowerApp extends GameApplication {
 				}
 			});
 			if (gameOver == true) {
-				showGameOver();
+				onPlayerKilled();
 			}
 
 		}, Duration.seconds(1));
@@ -329,10 +343,11 @@ public class MowerApp extends GameApplication {
 		}
 		getMasterTimer().clear();
 		timerStart();
+		lvlscore=geti("score");
 		getGameState().setValue("gas", TIME_PER_LEVEL);
 		getGameState().setValue("weedtiles", getGameWorld().getEntitiesByType(MowerType.WEED).size());
 		getGameState().setValue("total", getGameWorld().getEntitiesByType(MowerType.WEED).size());
-		initUI();
+
 	}
 
 	public void gameOver() {
@@ -345,14 +360,27 @@ public class MowerApp extends GameApplication {
 
 	// GAMEOVER, BENZINA FINITA
 	public void onPlayerKilled() {
-		getDisplay().showMessageBox("Out of fuel. Game over!", () -> {
-			showGameOver();
-		});
+		if(!gameMode && geti("lives")>1){
+
+			getDisplay().showMessageBox("Game over! Try again", () -> {
+				inc("lives",-1);
+				getGameState().setValue("score", lvlscore);
+				nextMap();
+			});
+
+		}else{
+			getDisplay().showMessageBox("Game over!", () -> {
+				showGameOver();
+			});
+		}
 	}
+
+
 
 	public void showGameOver() {
 
 		if (!gameMode) {
+
 
 			scorelistClassic.ensureCapacity(10);
 			int score = getGameState().getInt("score");

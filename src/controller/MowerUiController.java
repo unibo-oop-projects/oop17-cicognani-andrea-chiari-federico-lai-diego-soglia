@@ -23,12 +23,17 @@ public class MowerUiController implements UIController, StateListener {
 
     @FXML
     private Label labelScore;
+    @FXML
+    private Label labelLives;
 
 
     public Label getLabelScore() {
         return labelScore;
     }
 
+    public Label getLabelLives() {
+        return labelLives;
+    }
 
     @Override
     public void init() {
@@ -53,12 +58,16 @@ public class MowerUiController implements UIController, StateListener {
         percentBar.setMinValue(0);
         percentBar.currentValueProperty().bind(FXGL.getApp().getGameState().intProperty("weedtiles"));
 
-
         root.getChildren().addAll(timeBar, percentBar);
 
+        if (MowerApp.gameMode){
 
+        	labelLives.setVisible(false);
+
+        }
 
         labelScore.setFont(FXGL.getUIFactory().newFont(15));
+        labelLives.setFont(FXGL.getUIFactory().newFont(30));
 
     }
 

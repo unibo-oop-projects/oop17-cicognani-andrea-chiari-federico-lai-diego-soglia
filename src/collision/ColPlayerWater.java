@@ -22,7 +22,7 @@ public class ColPlayerWater extends CollisionHandler {
 	@Override
 	protected void onCollisionBegin(Entity player, Entity water) {
 		app.getDisplay().showMessageBox("Oh no, you fell into the water. Game over!", () -> {
-			app.showGameOver();
+			app.onPlayerKilled();
 		});
 	}
 }

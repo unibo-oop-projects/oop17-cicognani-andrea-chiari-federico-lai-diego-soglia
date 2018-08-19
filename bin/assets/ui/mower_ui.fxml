@@ -16,5 +16,6 @@
 
 	<Label fx:id="labelScore"  translateY="0.5" textFill="white" />
 
+	<Label fx:id="labelLives"  translateY="0.01" translateX="770" textFill="white" />
 
 </Pane>
