@@ -302,6 +302,9 @@ public class MowerApp extends GameApplication {
 	protected void initGame() {
 
 		mapSelector(getMapByMode());
+		if(gameMode){
+			getRandomMap();
+		}
 
 		grid = new AStarGrid(MAP_SIZE_X, MAP_SIZE_Y);
 
