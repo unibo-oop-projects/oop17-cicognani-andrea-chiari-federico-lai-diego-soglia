@@ -131,7 +131,7 @@ public class MowerApp extends GameApplication {
 	// background music (menu and in game)
 	@Override
 	protected void preInit() {
-		getAudioPlayer().setGlobalSoundVolume(0.4);
+		getAudioPlayer().setGlobalSoundVolume(0.3);
 		getAudioPlayer().setGlobalMusicVolume(0.1);
 
 		FXGL.getAudioPlayer().loopBGM("bgm.mp3");
@@ -281,8 +281,14 @@ public class MowerApp extends GameApplication {
 			inc("gas", -1);
 
 			getGameState().<Integer>addListener("gas", (old, now) -> {
+
+				if (now <=5) {
+					FXGL.getAudioPlayer().playSound("lowfuel.wav");
+				}
+
 				if (now <= 0) {
 					gameOver = true;
+					FXGL.getAudioPlayer().playSound("lose.wav");
 				}
 			});
 			if (gameOver == true) {
@@ -367,6 +373,7 @@ public class MowerApp extends GameApplication {
 	}
 
 	public void gameOver() {
+		FXGL.getAudioPlayer().playSound("winner.wav");
 		getDisplay().showMessageBox("Level completed, well done!", () -> {
 			gameLevel++;
 			nextMap();

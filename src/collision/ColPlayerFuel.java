@@ -49,6 +49,8 @@ public class ColPlayerFuel extends CollisionHandler {
 		}, Duration.seconds(MowerApp.getFuelSpawnTime()));
 
 		fuel.removeFromWorld();
+
+		FXGL.getAudioPlayer().playSound("fuel.wav");
 	}
 
 

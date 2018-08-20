@@ -163,6 +163,8 @@ public class MowerFactory implements TextEntityFactory {
         EntityView view = new EntityView(texture("sgravel.png"));
         view.setTranslateX(2.5);
 
+        FXGL.getAudioPlayer().playSound("sgravel.wav");
+
         return Entities.builder().from(data).type(MowerType.SGRAVEL).bbox(new HitBox("Main", BoundingShape.box(40, 40)))
                 .viewFromNodeWithBBox(view).renderLayer(RenderLayer.BACKGROUND).with(new CollidableComponent(true))
                 .build();
