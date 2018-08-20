@@ -7,10 +7,23 @@ import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.physics.CollisionHandler;
 import factory.MowerType;
 import launcher.MowerApp;
+
+
+/**
+*
+* @author Nicola
+*
+* This class generates a collision handler between player and flower
+*
+*/
 public class ColPlayerFlower extends CollisionHandler {
 
 	private MowerApp app;
 
+
+	/**
+	 * empty constructor
+	 */
 	public ColPlayerFlower() {
 		super(MowerType.PLAYER, MowerType.FLOWER);
 
@@ -19,6 +32,10 @@ public class ColPlayerFlower extends CollisionHandler {
 	}
 
 
+	/**
+	 * @param player **Entity player**
+	 * @param gravel  **Entity flower**
+	 */
 	@Override
 	protected void onCollisionBegin(Entity player, Entity flower) {
 		inc("gas", -3);

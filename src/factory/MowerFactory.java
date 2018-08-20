@@ -17,8 +17,20 @@ import com.almasb.fxgl.app.FXGL;
 
 import controller.PlayerControl;
 
+/**
+ *
+ * @author Nicola
+ *
+ * This class containes the entities that are generated on the game field
+ *
+ */
 public class MowerFactory implements TextEntityFactory {
 
+	/**
+	 *
+	 * @param data
+	 * @return the Entity block
+	 */
     @SpawnSymbol('1')
     public Entity newBlock(SpawnData data) {
         EntityView view = new EntityView(texture("wall.png"));
@@ -28,7 +40,11 @@ public class MowerFactory implements TextEntityFactory {
 
     }
 
-
+    /**
+     *
+     * @param data
+     * @return the Entity grass
+     */
     @Spawns("grass")
 	@SpawnSymbol(' ')
     public Entity newGrass(SpawnData data) {
@@ -39,6 +55,11 @@ public class MowerFactory implements TextEntityFactory {
 
     }
 
+    /**
+     *
+     * @param data
+     * @return Entity weed
+     */
     @Spawns("weed")
     @SpawnSymbol('0')
     public Entity newWeedPatch(SpawnData data) {
@@ -49,6 +70,11 @@ public class MowerFactory implements TextEntityFactory {
                 .build();
     }
 
+    /**
+     *
+     * @param data
+     * @return Entity player
+     */
     @SpawnSymbol('P')
     public Entity newPlayer(SpawnData data) {
         // Texture view = texture("mower.png").toAnimatedTexture(2, Duration.seconds(0.33));
@@ -59,6 +85,12 @@ public class MowerFactory implements TextEntityFactory {
                 .bbox(new HitBox("PLAYER_BODY", new Point2D(2, 2), BoundingShape.box(33, 33))).viewFromNode(view)
                 .with(new CollidableComponent(true)).with(new PlayerControl()).build();
     }
+
+    /**
+     *
+     * @param data
+     * @return	Entity flower
+     */
     @Spawns("flower")
     @SpawnSymbol('F')
     public Entity newFlowerPatch(SpawnData data) {
@@ -70,6 +102,12 @@ public class MowerFactory implements TextEntityFactory {
                 .build();
     }
 
+
+    /**
+     *
+     * @param data
+     * @return	Entity Rock
+     */
     @Spawns("rock")
     @SpawnSymbol('R')
     public Entity newRock(SpawnData data) {
@@ -81,6 +119,11 @@ public class MowerFactory implements TextEntityFactory {
                 .build();
     }
 
+    /**
+     *
+     * @param data
+     * @return	Entity Fuel
+     */
     @Spawns("fuel")
     @SpawnSymbol('T')
     public Entity newTank(SpawnData data) {
@@ -94,6 +137,11 @@ public class MowerFactory implements TextEntityFactory {
                 .build();
     }
 
+    /**
+     *
+     * @param data
+     * @return	Entity gravel
+     */
     @Spawns("gravel")
     @SpawnSymbol('G')
     public Entity newGravel(SpawnData data) {
@@ -105,6 +153,11 @@ public class MowerFactory implements TextEntityFactory {
                 .build();
     }
 
+    /**
+     *
+     * @param data
+     * @return	Entity Sgravel
+     */
     @Spawns("sgravel")
     public Entity newSGravel(SpawnData data) {
         EntityView view = new EntityView(texture("sgravel.png"));
@@ -115,6 +168,11 @@ public class MowerFactory implements TextEntityFactory {
                 .build();
     }
 
+    /**
+     *
+     * @param data
+     * @return	Entity water
+     */
     @Spawns("water")
     @SpawnSymbol('W')
     public Entity newWater(SpawnData data) {
@@ -126,19 +184,27 @@ public class MowerFactory implements TextEntityFactory {
                 .build();
     }
 
-
+    /**
+     * @return the standard height of a block
+     */
     @Override
     public int blockHeight() {
 
         return 40;
     }
 
+    /**
+     * @return the standard width of a block
+     */
     @Override
     public int blockWidth() {
 
         return 40;
     }
 
+    /**
+     * @return a empty char
+     */
     @Override
     public char emptyChar() {
 

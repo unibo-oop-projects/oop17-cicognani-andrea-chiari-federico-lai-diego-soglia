@@ -8,11 +8,20 @@ import com.almasb.fxgl.physics.CollisionHandler;
 import factory.MowerType;
 import launcher.MowerApp;
 
-
+/**
+*
+* @author Nicola
+*
+* This class generates a collision handler between player and gravel
+*
+*/
 public class ColPlayerGravel extends CollisionHandler {
 
 	private MowerApp app;
 
+	/**
+	 * empty constructor
+	 */
 	public ColPlayerGravel() {
 		super(MowerType.PLAYER, MowerType.GRAVEL);
 
@@ -20,6 +29,11 @@ public class ColPlayerGravel extends CollisionHandler {
 
 	}
 
+
+	/**
+	 * @param player **Entity player**
+	 * @param gravel  **Entity gravel**
+	 */
 	@Override
 	protected void onCollisionBegin(Entity player, Entity gravel) {
 

@@ -10,10 +10,22 @@ import javafx.util.Duration;
 import launcher.MowerApp;
 
 
+
+/**
+*
+* @author Nicola
+*
+* This class generates a collision handler between player and fuel
+*
+*/
 public class ColPlayerFuel extends CollisionHandler {
 
 	private MowerApp app;
 
+
+	/**
+	 * empty constructor
+	 */
 	public ColPlayerFuel() {
 		super(MowerType.PLAYER, MowerType.FUEL);
 
@@ -22,6 +34,11 @@ public class ColPlayerFuel extends CollisionHandler {
 	}
 
 
+
+	/**
+	 * @param player **Entity player**
+	 * @param gravel  **Entity fuel**
+	 */
 	@Override
 	protected void onCollisionBegin(Entity player, Entity fuel) {
 

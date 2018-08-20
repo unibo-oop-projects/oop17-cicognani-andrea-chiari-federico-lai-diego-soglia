@@ -6,10 +6,22 @@ import com.almasb.fxgl.entity.Entity;
 import com.almasb.fxgl.physics.CollisionHandler;
 import factory.MowerType;
 import launcher.MowerApp;
+
+
+/**
+*
+* @author Nicola
+*
+* This class generates a collision handler between player and water
+*
+*/
 public class ColPlayerWater extends CollisionHandler {
 
 	private MowerApp app;
 
+	/**
+	 * empty constructor
+	 */
 	public ColPlayerWater() {
 		super(MowerType.PLAYER, MowerType.WATER);
 
@@ -19,6 +31,10 @@ public class ColPlayerWater extends CollisionHandler {
 
 
 
+	/**
+	 * @param player **Entity player**
+	 * @param gravel  **Entity water**
+	 */
 	@Override
 	protected void onCollisionBegin(Entity player, Entity water) {
 		app.getDisplay().showMessageBox("Oh no, you fell into the water. Game over!", () -> {
