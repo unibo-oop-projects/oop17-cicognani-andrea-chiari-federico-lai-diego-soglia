@@ -19,6 +19,7 @@ public class Jtesting {
 
 	private PlayerControl controller;
 
+	//controller.getMoveDirection();
 
 
 	  @Test
