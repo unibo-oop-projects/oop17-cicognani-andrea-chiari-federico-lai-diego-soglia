@@ -33,10 +33,13 @@ import javafx.scene.text.Text;
 import launcher.MowerApp;
 import scoreboard.Scoreboard;
 
+
 /**
-
- * @author
-
+ * this class creates MainMenu and GameMenu
+ *
+ * @author Daniele
+ *
+ *
  */
 
 public class Menu extends FXGLMenu {
@@ -48,6 +51,15 @@ public class Menu extends FXGLMenu {
     private Node menuBody;
 
     private static String profile;
+
+
+    /**
+    * constructor class
+    *
+    * @param app the GameApplication app we need to launch from menu
+    * @param type the type of menu, main or game
+    *
+    */
 
     public Menu(GameApplication app, MenuType type) {
 
@@ -105,7 +117,13 @@ public class Menu extends FXGLMenu {
 
     }
 
-
+    /**
+    *
+    * @param width the width of background's texture
+    * @param height the height of background's texture
+    * @return the label lableWeed
+    *
+    */
 
     @Override
 
@@ -115,7 +133,11 @@ public class Menu extends FXGLMenu {
 
     }
 
-
+    /**
+    * @param title app's name
+    * @return the text for the title
+    *
+    */
 
     @Override
 
@@ -131,7 +153,12 @@ public class Menu extends FXGLMenu {
 
     }
 
-
+    /**
+    *
+    * @param version app's version
+    * @return the text for the version
+    *
+    */
 
     @Override
 
@@ -149,13 +176,24 @@ public class Menu extends FXGLMenu {
 
     }
 
+    /**
+    *
+    * @return the profile's name
+    *
+    */
+
     public static String getProfileName(){
 
     	return profile;
 
     }
 
-
+    /**
+    *
+    * @param profileName profile's name
+    * @return the text for profiles's name
+    *
+    */
 
     @Override
 
@@ -164,17 +202,23 @@ public class Menu extends FXGLMenu {
     	profile=profileName;
         Text view = FXGL.getUIFactory().newText(profileName, 24);
 
-        view.setTranslateX(app.getWidth() - view.getLayoutBounds().getWidth());
+        view.setTranslateX(50);
 
-        view.setTranslateY(50);
+        view.setTranslateY(35);
 
-        view.setVisible(false);
+        view.setVisible(true);
 
         return view;
 
     }
 
-
+    /**
+    *
+    * set the view of menuBox
+    *
+    * @param menuBox selected menuBox for switch
+    *
+    */
 
     @Override
 
@@ -185,6 +229,13 @@ public class Menu extends FXGLMenu {
     }
 
 
+    /**
+    *
+    * set the view of menuContent
+    *
+    * @param content selected views to be placed it in menuContent
+    *
+    */
 
     @Override
 
@@ -195,6 +246,13 @@ public class Menu extends FXGLMenu {
     }
 
 
+    /**
+    *
+    * method for create main menu
+    *
+    * @return hBox that contains Menu
+    *
+    */
 
     private HBox makeMenuBar() {
 
@@ -254,6 +312,13 @@ public class Menu extends FXGLMenu {
     }
 
 
+    /**
+    *
+    * set the view of Menu toogleBar
+    *
+    * @return VBox that contains menu buttons
+    *
+    */
 
     private VBox createMenuBodyMainMenu() {
 
@@ -269,6 +334,15 @@ public class Menu extends FXGLMenu {
         return new VBox(10, btnNew, btnGamemode, btnScore, btnScoreHard, btnExit);
 
     }
+
+
+    /**
+    *
+    * create the view of classic scoreboard
+    *
+    * @return VBox that contains classic scoreboard
+    *
+    */
 
     private VBox createScoreMenu() {
 
@@ -309,6 +383,15 @@ public class Menu extends FXGLMenu {
 
     }
 
+
+    /**
+    *
+    * create the view of hard scoreboard
+    *
+    * @return VBox that contains hard scoreboard
+    *
+    */
+
     private VBox createScoreHardMenu() {
 
 
@@ -348,6 +431,14 @@ public class Menu extends FXGLMenu {
 
     }
 
+    /**
+    *
+    * create the VBox with selection of game modes
+    *
+    * @return VBox that contains buttons for game mode selection
+    *
+    */
+
     private VBox createGamemodeMenu() {
     	Button btnClassic = FXGL.getUIFactory().newButton("classic mode");
     	btnClassic.setOnAction(e -> MowerApp.gameMode=false);
@@ -358,6 +449,14 @@ public class Menu extends FXGLMenu {
         return new VBox(10, btnClassic, btnHard);
 
     }
+
+    /**
+    *
+    * create the view of in-game menu
+    *
+    * @return VBox that contains in-game menu
+    *
+    */
 
     private VBox createMenuBodyGameMenu() {
 
@@ -371,7 +470,13 @@ public class Menu extends FXGLMenu {
 
     }
 
-
+    /**
+    *
+    * create the view of options toogleBar
+    *
+    * @return VBox that contains options' buttons
+    *
+    */
 
     private VBox makeOptionsMenu() {
 
@@ -443,4 +548,3 @@ public class Menu extends FXGLMenu {
     }
 
 }
-

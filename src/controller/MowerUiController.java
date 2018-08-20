@@ -12,6 +12,10 @@ import launcher.MowerApp;
 
 /**
  * Class for user interface
+ *
+ * @author Daniele
+ *
+ *
  */
 public class MowerUiController implements UIController, StateListener {
 
@@ -28,17 +32,42 @@ public class MowerUiController implements UIController, StateListener {
     @FXML
     private Label labelWeed;
 
+    /**
+     * 
+     * @return the label lableWeed
+     * 
+     */
+
     public Label getLabelWeed() {
         return labelWeed;
     }
+    
+    /**
+     * 
+     * @return the label lableScore
+     * 
+     */
+
 
     public Label getLabelScore() {
         return labelScore;
     }
+    
+    /**
+     * 
+     * @return the label lableLives
+     * 
+     */
+
 
     public Label getLabelLives() {
         return labelLives;
     }
+    
+    /**
+     * method for initialization and creation of in-game UI
+     *
+     */
 
     @Override
     public void init() {
@@ -76,12 +105,24 @@ public class MowerUiController implements UIController, StateListener {
         labelWeed.setFont(FXGL.getUIFactory().newFont(15));
 
     }
+    
+    /**
+     * 
+     * @return the ProgressBar percentBar
+     * 
+     */
 
     public ProgressBar getPercentBar(){
 
     	return percentBar;
 
     }
+    
+    /**
+     * 
+     * @return the label lableLives
+     * 
+     */
 
 
     @Override
