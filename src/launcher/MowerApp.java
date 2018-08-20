@@ -89,12 +89,15 @@ public class MowerApp extends GameApplication {
 	private int[] yArray = new int[200];
 
 	// variabili per gestione dei livelli
-	private String[] CMmapSelection = { "map1.txt", "maptry.txt", "map2.txt", "map3.txt" };
+	private String[] CMmapSelection = { "map1.txt", "map2.txt", "map3.txt", "map4.txt", "map5.txt", "map6.txt", "map7.txt", "map8.txt", "map9.txt", "map10.txt" };
 	private int gameLevel = 0;
 	public static boolean gameMode = false;
-	boolean gameOver = false;
+	private boolean gameOver = false;
 	private int lvlscore;
-	private int lvllives;
+
+	public void setGameOver(boolean gameOver) {
+		this.gameOver = gameOver;
+	}
 
 	public Entity getPlayer() {
 		return getGameWorld().getSingleton(MowerType.PLAYER).get();
@@ -186,12 +189,12 @@ public class MowerApp extends GameApplication {
 		ui.getRoot().setTranslateX(MAP_SIZE_X);
 		if(!gameMode){
 			Texture brickTexture = getAssetLoader().loadTexture("lifeimage.png");
-			brickTexture.setTranslateX(803);
-			brickTexture.setTranslateY(1);
+			brickTexture.setTranslateX(808);
+			brickTexture.setTranslateY(7);
 
 			getGameScene().addUINode(brickTexture);
 		}
-
+		uiController.getLabelWeed().textProperty().set("weed\nleft");
 		uiController.getLabelLives().textProperty().bind(getGameState().intProperty("lives").asString("%d"));
 		uiController.getLabelScore().textProperty().bind(getGameState().intProperty("score").asString("Score:\n%d"));
 		uiController.getPercentBar().maxValueProperty().bind(getGameState().intProperty("total"));
@@ -340,7 +343,9 @@ public class MowerApp extends GameApplication {
 		if (gameMode == false) {
 			if (gameLevel >= CMmapSelection.length) {
 				gameLevel = 0;
-				showGameOver();
+				getDisplay().showMessageBox("Classic mode completed!", () -> {
+					showGameOver();
+				});
 			}
 		}
 		getGameWorld().clear();
@@ -348,6 +353,7 @@ public class MowerApp extends GameApplication {
 		if (gameMode) {
 			getRandomMap();
 		}
+		gameOver = false;
 		getMasterTimer().clear();
 		timerStart();
 		lvlscore=geti("score");
@@ -368,7 +374,7 @@ public class MowerApp extends GameApplication {
 	// GAMEOVER, BENZINA FINITA
 	public void onPlayerKilled() {
 		if(!gameMode && geti("lives")>1){
-
+			gameOver = false;
 			getDisplay().showMessageBox("Game over! Try again", () -> {
 				inc("lives",-1);
 				getGameState().setValue("score", lvlscore);

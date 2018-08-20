@@ -53,6 +53,13 @@ public class PlayerControl extends Component {
 	public void onUpdate(double tpf) {
 		speed = tpf * 60;
 
+		if (speed != 0) {
+
+            if (texture.getAnimationChannel() == animIdleY) {
+                texture.loopAnimationChannel(animWalkY);
+            }
+		}
+
 		if (position.getX() < 0) {
 			position.setX(MowerApp.BLOCK_SIZE * MowerApp.MAP_SIZE_X - bbox.getWidth() - 5);
 		}
@@ -60,6 +67,11 @@ public class PlayerControl extends Component {
 		if (bbox.getMaxXWorld() > MowerApp.BLOCK_SIZE * MowerApp.MAP_SIZE_X) {
 			position.setX(0);
 		}
+	}
+
+	@Override
+	public void onAdded() {
+	    entity.setView(texture);
 	}
 
 	public void turbo() {

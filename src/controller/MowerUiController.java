@@ -25,7 +25,12 @@ public class MowerUiController implements UIController, StateListener {
     private Label labelScore;
     @FXML
     private Label labelLives;
+    @FXML
+    private Label labelWeed;
 
+    public Label getLabelWeed() {
+        return labelWeed;
+    }
 
     public Label getLabelScore() {
         return labelScore;
@@ -68,6 +73,7 @@ public class MowerUiController implements UIController, StateListener {
 
         labelScore.setFont(FXGL.getUIFactory().newFont(15));
         labelLives.setFont(FXGL.getUIFactory().newFont(30));
+        labelWeed.setFont(FXGL.getUIFactory().newFont(15));
 
     }
 

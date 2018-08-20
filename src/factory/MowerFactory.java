@@ -114,7 +114,7 @@ public class MowerFactory implements TextEntityFactory {
                 .viewFromNodeWithBBox(view).renderLayer(RenderLayer.BACKGROUND).with(new CollidableComponent(true))
                 .build();
     }
-    
+
     @Spawns("water")
     @SpawnSymbol('W')
     public Entity newWater(SpawnData data) {

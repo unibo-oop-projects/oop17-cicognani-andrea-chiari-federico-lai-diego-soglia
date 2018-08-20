@@ -18,4 +18,6 @@
 
 	<Label fx:id="labelLives"  translateY="0.01" translateX="770" textFill="white" />
 
+	<Label fx:id="labelWeed"  translateY="70" translateX="780" textFill="white" />
+
 </Pane>
