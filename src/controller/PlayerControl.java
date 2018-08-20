@@ -1,10 +1,14 @@
-/**
- *
- * Class for player control, where commands and movements rules are set up.
- *
- *
- */
+
 package controller;
+
+/**
+*
+* Class for player control, where commands and movements rules are set up.
+*
+*@author Diego
+*
+*
+*/
 
 import com.almasb.fxgl.app.FXGL;
 import com.almasb.fxgl.entity.Entity;
@@ -34,6 +38,11 @@ public class PlayerControl extends Component {
 	private AnimatedTexture texture, textureY;
 	private AnimationChannel animIdleY, animWalkY;
 
+	/**
+	 *
+	 * Set up player image and animations
+	 *
+	 */
 
 	public PlayerControl() {
 
@@ -43,12 +52,25 @@ public class PlayerControl extends Component {
 
 	}
 
+	/**
+	 * Gets move direction from MoveDirection.java
+	 *
+	 * @return moveDir
+	 */
+
 	public MoveDirection getMoveDirection() {
 		return moveDir;
 	}
 
 	private double speed = 0;
 
+	/**
+	 *
+	 * @param tpf
+	 *This method updates player position after a direction is defined
+	 *
+	 *
+	 */
 	@Override
 	public void onUpdate(double tpf) {
 		speed = tpf * 60;
@@ -69,10 +91,23 @@ public class PlayerControl extends Component {
 		}
 	}
 
+	/**
+	 *
+	 * Setting the right entity and his texture when the game starts
+	 *
+	 */
+
 	@Override
 	public void onAdded() {
 	    entity.setView(texture);
 	}
+
+	/**
+	 *
+	 *
+	 * Set up the "Turbo" mechanics that is a boost of the others direction buttons
+	 *
+	 */
 
 	public void turbo() {
 
@@ -96,14 +131,26 @@ public class PlayerControl extends Component {
 
 	}
 
+	/**
+	 *
+	 * This method gets the button UP call and moves player is the right direction
+	 *
+	 */
+
 	public void up() {
 		moveDir = MoveDirection.UP;
-
+		System.out.println(moveDir);
 		move(0, -3 * speed);
 
 		rotation.setValue(180);
 		view.getView().setScaleX(1);
 	}
+
+	/**
+	 *
+	 * This method gets the button DOWN call and moves player is the right direction
+	 *
+	 */
 
 	public void down() {
 		moveDir = MoveDirection.DOWN;
@@ -114,6 +161,12 @@ public class PlayerControl extends Component {
 		view.getView().setScaleX(1);
 	}
 
+	/**
+	 *
+	 * This method gets the button LEFT call and moves player is the right direction
+	 *
+	 */
+
 	public void left() {
 		moveDir = MoveDirection.LEFT;
 
@@ -122,6 +175,12 @@ public class PlayerControl extends Component {
 		view.getView().setScaleX(-1);
 		rotation.setValue(90);
 	}
+
+	/**
+	 *
+	 * This method gets the button RIGHT call and moves player is the right direction
+	 *
+	 */
 
 	public void right() {
 		moveDir = MoveDirection.RIGHT;
@@ -134,6 +193,12 @@ public class PlayerControl extends Component {
 
 
 	private List<Entity> blocks;
+
+	/**
+	* This method verify that the movement requested by the player is possible or if there is a wall or an UNWALKABLE object
+	 * @param dx
+	 * @param dy
+	 */
 
 	private void move(double dx, double dy) {
 		if (!getEntity().isActive())

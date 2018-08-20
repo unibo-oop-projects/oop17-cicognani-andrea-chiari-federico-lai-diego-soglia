@@ -1,7 +1,6 @@
 /**
-*
-*
-* Class for changing controls during events
+ * Class for changing controls during events
+* @author Diego
 *
 *
  */
@@ -25,10 +24,22 @@ public class PaletteChangingControl extends Component {
     private ViewComponent view;
     private Texture texture;
 
+    /**
+     * Set up texture control
+     *
+     * @param texture
+     */
+
     public PaletteChangingControl(Texture texture) {
         this.texture = texture;
     }
 
+    /**
+     *
+     * @param texture
+     * Add texture on game and give it the right position and animation
+     *
+     */
     @Override
     public void onAdded() {
         view.setView(texture);
@@ -44,6 +55,11 @@ public class PaletteChangingControl extends Component {
     private Random random = FXGLMath.getRandom();
 
     @Override
+    /**
+     *
+     *@param tpf (timeToSwitch)
+     *@return movement direction and animation
+     */
     public void onUpdate(double tpf) {
         timeToSwitch += tpf;
 
