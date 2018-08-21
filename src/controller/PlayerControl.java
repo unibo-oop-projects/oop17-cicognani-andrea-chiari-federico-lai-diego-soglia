@@ -6,6 +6,7 @@ package controller;
 * Class for player control, where commands and movements rules are set up.
 *
 *@author Diego
+*@author Andrea
 *
 *
 */

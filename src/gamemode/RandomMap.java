@@ -4,8 +4,6 @@ import java.util.concurrent.ThreadLocalRandom;
 
 /**
  *
- * @author Federico Chiari
- *
  * Create and return position per position the map random-generated. It insert in the base map eight of the sixteen default
  * blocks picked random. when the all X and Y position are returned it set the flag as true so the map is completed.
  * To return the all position row by row there is an array composed by the rows of all blocks drawn.
@@ -59,6 +57,10 @@ public class RandomMap {
 	public void setNotReady(){
 		ready = false;
 	}
+	
+	/**
+	 * Reset all position to let a new map to generate
+	 */
 
 	public void randomMapReset(){
 		 positionX=0;
@@ -108,6 +110,7 @@ public class RandomMap {
 		if(pos<127){
 			pos++;
 		}
+		System.out.println(pos);
 		return block[pos];
 	}
 

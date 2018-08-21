@@ -46,8 +46,8 @@ public class ColPlayerWeed extends CollisionHandler {
 			}
 			app.getGameWorld().spawn("grass", weed.getX(), weed.getY());
 			weed.removeFromWorld();
-
-			//FXGL.getAudioPlayer().playSound("run.wav");
+			
+			FXGL.getAudioPlayer().playSound("run.wav");
 		}
 
 

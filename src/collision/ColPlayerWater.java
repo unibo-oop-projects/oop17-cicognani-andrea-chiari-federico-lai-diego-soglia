@@ -11,6 +11,7 @@ import launcher.MowerApp;
 /**
 *
 * @author Nicola
+* @author Andrea
 *
 * This class generates a collision handler between player and water
 *

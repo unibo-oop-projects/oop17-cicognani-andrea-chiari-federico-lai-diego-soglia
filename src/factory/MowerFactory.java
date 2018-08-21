@@ -20,6 +20,7 @@ import controller.PlayerControl;
 /**
  *
  * @author Nicola
+ * @author Andrea
  *
  * This class containes the entities that are generated on the game field
  *

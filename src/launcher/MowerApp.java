@@ -1,10 +1,3 @@
-/**
- *
- * Main file - launcher
- *
- *
- */
-
 package launcher;
 
 import com.almasb.fxgl.app.ApplicationMode;
@@ -60,7 +53,14 @@ import static com.almasb.fxgl.app.DSLKt.inc;
 import static com.almasb.fxgl.app.DSLKt.geti;
 
 /**
- * Java Mower Launcher
+ *
+ * @author Daniele
+ * @author Nicola
+ * @author Federico
+ * @author Andrea
+ * @author Diego
+ *
+ * This class initialize the whole game
  */
 public class MowerApp extends GameApplication {
 
@@ -95,38 +95,89 @@ public class MowerApp extends GameApplication {
 	private boolean gameOver = false;
 	private int lvlscore;
 
+	/**
+	 * Method to set gameOver variable
+	 * @param gameOver
+	 */
 	public void setGameOver(boolean gameOver) {
 		this.gameOver = gameOver;
 	}
 
+	/**
+	 *
+	 * @return   player entity
+	 *
+	 */
 	public Entity getPlayer() {
 		return getGameWorld().getSingleton(MowerType.PLAYER).get();
 	}
 
+	/**
+	 *
+	 * @return   playerControl class
+	 *
+	 */
+
 	public PlayerControl getPlayerControl() {
 		return getPlayer().getComponent(PlayerControl.class);
-
 	}
+
+	/**
+	 *
+	 * @return   grid game
+	 *
+	 */
 
 	public AStarGrid getGrid() {
 		return grid;
 	}
 
+	/**
+	 *
+	 * @return   TIME_PER_LEVEL variable
+	 *
+	 */
+
 	public static int getTimePerLevel() {
 		return TIME_PER_LEVEL;
 	}
+
+	/**
+	 *
+	 * @return   FUEL_SPAWN_TIME variable
+	 *
+	 */
 
 	public static int getFuelSpawnTime() {
 		return FUEL_SPAWN_TIME;
 	}
 
+	/**
+	 *
+	 * @return   MIN variable for setting min Y coordinate
+	 *
+	 */
+
 	public static int getMin() {
 		return MIN;
 	}
 
+	/**
+	 *
+	 * @return   MAX variable for setting max Y coordinate
+	 *
+	 */
+
 	public static int getMax() {
 		return MAX;
 	}
+
+	/**
+	 *
+	 * method that initializes global audio settings and reads scoreboard
+	 *
+	 *
+	 */
 
 	// background music (menu and in game)
 	@Override
@@ -166,6 +217,13 @@ public class MowerApp extends GameApplication {
 
 	}
 
+	/**
+	 *
+	 * method that initializes game window's size, title, menu and scenefactory
+	 *
+	 *
+	 */
+
 	@Override
 	protected void initSettings(GameSettings settings) {
 
@@ -173,13 +231,20 @@ public class MowerApp extends GameApplication {
 		settings.setHeight(MAP_SIZE_Y * BLOCK_SIZE);
 		settings.setTitle("Java Mower");
 		settings.setCloseConfirmation(true);
-		settings.setApplicationMode(ApplicationMode.DEVELOPER);
+		settings.setApplicationMode(ApplicationMode.RELEASE);
 		settings.setIntroEnabled(false);
 		settings.setMenuEnabled(true);
 		settings.setSceneFactory(new MenuFactory());
 	}
 
 	private MowerUiController uiController;
+
+	/**
+	 *
+	 * method that initializes UI
+	 *
+	 *
+	 */
 
 	protected void initUI() {
 		uiController = new MowerUiController();
@@ -200,6 +265,13 @@ public class MowerApp extends GameApplication {
 		uiController.getPercentBar().maxValueProperty().bind(getGameState().intProperty("total"));
 		getGameScene().addUI(ui);
 	}
+
+	/**
+	 *
+	 * method that initializes inputs
+	 *
+	 *
+	 */
 
 	@Override
 	protected void initInput() {
@@ -240,6 +312,13 @@ public class MowerApp extends GameApplication {
 
 	}
 
+	/**
+	 *
+	 * method that initializes games properties
+	 *
+	 *
+	 */
+
 	@Override
 	protected void initGameVars(Map<String, Object> vars) {
 		vars.put("score", 0);
@@ -249,6 +328,14 @@ public class MowerApp extends GameApplication {
 		vars.put("lives", NUMBER_OF_LIVES);
 	}
 
+	/**
+	 *
+	 * this method reads a map
+	 *
+	 * @param map name of a map
+	 *
+	 */
+
 	private void mapSelector(String map) {
 		MowerFactory factory = new MowerFactory();
 		getGameWorld().addEntityFactory(factory);
@@ -256,6 +343,13 @@ public class MowerApp extends GameApplication {
 		Level level = parser.parse(map);
 		getGameWorld().setLevel(level);
 	}
+
+	/**
+	 *
+	 * this method selects random position for fuel's spawn
+	 *
+	 *
+	 */
 
 	public void fuelSpawnPosition() {
 		getGameWorld().getEntitiesByType(MowerType.WEED).stream().map(Entity::getPosition).forEach(point -> {
@@ -275,6 +369,8 @@ public class MowerApp extends GameApplication {
 		getGameWorld().spawn("fuel", xArray[spPosition], yArray[spPosition]);
 		index=0;
 	}
+
+
 
 	private void timerStart() {
 		getMasterTimer().runAtInterval(() -> {
@@ -305,6 +401,13 @@ public class MowerApp extends GameApplication {
 		getGameWorld().spawn("grass", getPlayer().getPosition());
 	}
 
+	/**
+	 *
+	 * this method initializes game's grid, game properties and starts the timer
+	 *
+	 *
+	 */
+
 	protected void initGame() {
 
 		mapSelector(getMapByMode());
@@ -325,6 +428,13 @@ public class MowerApp extends GameApplication {
 		getGameState().setValue("total", getGameWorld().getEntitiesByType(MowerType.WEED).size());
 		timerStart();
 	}
+
+	/**
+	 *
+	 * method that initializes collisions classes
+	 *
+	 *
+	 */
 
 	@Override
 	protected void initPhysics() {
@@ -372,6 +482,13 @@ public class MowerApp extends GameApplication {
 
 	}
 
+	/**
+	 *
+	 * this method show levelcompleted box and start next map
+	 *
+	 *
+	 */
+
 	public void gameOver() {
 		FXGL.getAudioPlayer().playSound("winner.wav");
 		getDisplay().showMessageBox("Level completed, well done!", () -> {
@@ -381,7 +498,13 @@ public class MowerApp extends GameApplication {
 
 	}
 
-	// GAMEOVER, BENZINA FINITA
+	/**
+	 *
+	 * method that decreases lifes in classic mode and show game over message in both modes
+	 *
+	 *
+	 */
+
 	public void onPlayerKilled() {
 		if(!gameMode && geti("lives")>1){
 			gameOver = false;
@@ -398,7 +521,12 @@ public class MowerApp extends GameApplication {
 		}
 	}
 
-
+	/**
+	 *
+	 * method that saves final score in scoreboard and shows play again message
+	 *
+	 *
+	 */
 
 	public void showGameOver() {
 
@@ -481,9 +609,16 @@ public class MowerApp extends GameApplication {
 		});
 	}
 
+	/**
+	 *
+	 * this method places entities in hard mode
+	 *
+	 *
+	 */
+
 	private void getRandomMap() {
-		int posX;
-		int posY;
+		int posX=0;
+		int posY=0;
 		RandomMap RM = new RandomMap();
 		RM.mapCreation();
 		while (!RM.getReady()) {
@@ -508,6 +643,8 @@ public class MowerApp extends GameApplication {
 				break;
 			}
 		}
+		if((posX==1) && (posY==1))
+			getGameWorld().spawn("rock", posX * BLOCK_SIZE, posY * BLOCK_SIZE);
 		RM.setNotReady();
 	}
 

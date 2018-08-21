@@ -12,6 +12,7 @@ import launcher.MowerApp;
 /**
 *
 * @author Nicola
+* @author Andrea
 *
 * This class generates a collision handler between player and flower
 *
@@ -42,6 +43,8 @@ public class ColPlayerFlower extends CollisionHandler {
 		inc("score", -50);
 		app.getGameWorld().spawn("grass", flower.getX(), flower.getY());
 		flower.removeFromWorld();
+		
+		FXGL.getAudioPlayer().playSound("run.wav");
 	}
 
 }
