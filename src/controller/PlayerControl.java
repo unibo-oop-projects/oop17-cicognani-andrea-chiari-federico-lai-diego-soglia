@@ -36,7 +36,7 @@ public class PlayerControl extends Component {
 
 	private MoveDirection moveDir = MoveDirection.UP;
 
-	private AnimatedTexture texture, textureY;
+	private AnimatedTexture texture;
 	private AnimationChannel animIdleY, animWalkY;
 
 	/**
@@ -140,7 +140,6 @@ public class PlayerControl extends Component {
 
 	public void up() {
 		moveDir = MoveDirection.UP;
-		System.out.println(moveDir);
 		move(0, -3 * speed);
 
 		rotation.setValue(180);
