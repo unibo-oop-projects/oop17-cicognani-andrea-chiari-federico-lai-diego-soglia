@@ -57,7 +57,7 @@ public class RandomMap {
 	public void setNotReady(){
 		ready = false;
 	}
-	
+
 	/**
 	 * Reset all position to let a new map to generate
 	 */
@@ -110,7 +110,6 @@ public class RandomMap {
 		if(pos<127){
 			pos++;
 		}
-		System.out.println(pos);
 		return block[pos];
 	}
 
