@@ -625,6 +625,12 @@ public class MowerApp extends GameApplication {
 			posX = RM.getXPosition();
 			posY = RM.getYPosition();
 			String spawnEntity = RM.getSpawnEntity();
+
+			if((posX==1) && (posY==1)) {
+				 spawnEntity="R";
+			}
+
+
 			switch (spawnEntity) {
 			case "0":
 				getGameWorld().spawn("weed", posX * BLOCK_SIZE, posY * BLOCK_SIZE);
@@ -643,8 +649,7 @@ public class MowerApp extends GameApplication {
 				break;
 			}
 		}
-		if((posX==1) && (posY==1))
-			getGameWorld().spawn("rock", posX * BLOCK_SIZE, posY * BLOCK_SIZE);
+
 		RM.setNotReady();
 	}
 
