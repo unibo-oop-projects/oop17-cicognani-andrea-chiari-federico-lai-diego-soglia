@@ -1,0 +1,40 @@
+Found a 22 line (129 tokens) duplication in the following files: 
+Starting at line 355 of /home/danysk/git/oop17-cicognani-andrea-chiari-federico-lai-diego-soglia/src/launcher/Menu.java
+Starting at line 403 of /home/danysk/git/oop17-cicognani-andrea-chiari-federico-lai-diego-soglia/src/launcher/Menu.java
+
+		     new FileReader("score.json"));
+		   //convert the json string back to object
+
+		   Type ScoreboardListType = new TypeToken<ArrayList<Scoreboard>>(){}.getType();
+		   List<Scoreboard> scoreboardlist = gson.fromJson(br, ScoreboardListType);
+		   for(Scoreboard s : scoreboardlist){
+
+			   if (scr==null){
+				   scr = s.getName()+"       "+s.getHighScore();
+			   }else{
+				   scr = scr+"\n"+s.getName()+"       "+s.getHighScore();
+			   }
+
+		   }
+
+		} catch (IOException e) {
+		   e.printStackTrace();
+		}
+
+		Text text = new Text(scr);
+		text.setFont(Font.loadFont("file:src/assets/ui/fonts/sewer.ttf", 17));
+		text.setFill(Color.WHITE);
+=====================================================================
+Found a 9 line (51 tokens) duplication in the following files: 
+Starting at line 549 of /home/danysk/git/oop17-cicognani-andrea-chiari-federico-lai-diego-soglia/src/launcher/MowerApp.java
+Starting at line 580 of /home/danysk/git/oop17-cicognani-andrea-chiari-federico-lai-diego-soglia/src/launcher/MowerApp.java
+
+			Collections.sort(scorelistClassic, new Comparator<Scoreboard>() {
+				@Override
+				public int compare(Scoreboard s1, Scoreboard s2) {
+					return s2.getHighScore() - s1.getHighScore();
+				}
+			});
+
+			Gson gson = new Gson();
+			String json = gson.toJson(scorelistClassic);

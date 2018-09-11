@@ -1,0 +1,218 @@
+src/collision/ColPlayerBlock.java:32:	Parameter 'block' is not assigned and could be declared final
+src/collision/ColPlayerBlock.java:32:	Parameter 'player' is not assigned and could be declared final
+src/collision/ColPlayerFlower.java:22:	Private field 'app' could be made final; it is only initialized in the declaration or constructor.
+src/collision/ColPlayerFlower.java:41:	Parameter 'flower' is not assigned and could be declared final
+src/collision/ColPlayerFlower.java:41:	Parameter 'player' is not assigned and could be declared final
+src/collision/ColPlayerFuel.java:24:	Private field 'app' could be made final; it is only initialized in the declaration or constructor.
+src/collision/ColPlayerFuel.java:44:	Parameter 'fuel' is not assigned and could be declared final
+src/collision/ColPlayerFuel.java:44:	Parameter 'player' is not assigned and could be declared final
+src/collision/ColPlayerGravel.java:20:	Private field 'app' could be made final; it is only initialized in the declaration or constructor.
+src/collision/ColPlayerGravel.java:38:	Parameter 'gravel' is not assigned and could be declared final
+src/collision/ColPlayerGravel.java:38:	Parameter 'player' is not assigned and could be declared final
+src/collision/ColPlayerGravel.java:44:	Local variable 'xrandpos' could be declared final
+src/collision/ColPlayerGravel.java:45:	Local variable 'yrandpos' could be declared final
+src/collision/ColPlayerRock.java:32:	Parameter 'player' is not assigned and could be declared final
+src/collision/ColPlayerRock.java:32:	Parameter 'rock' is not assigned and could be declared final
+src/collision/ColPlayerSgravel.java:33:	Parameter 'player' is not assigned and could be declared final
+src/collision/ColPlayerSgravel.java:33:	Parameter 'sgravel' is not assigned and could be declared final
+src/collision/ColPlayerWater.java:21:	Private field 'app' could be made final; it is only initialized in the declaration or constructor.
+src/collision/ColPlayerWater.java:40:	Parameter 'player' is not assigned and could be declared final
+src/collision/ColPlayerWater.java:40:	Parameter 'water' is not assigned and could be declared final
+src/collision/ColPlayerWeed.java:21:	Private field 'app' could be made final; it is only initialized in the declaration or constructor.
+src/collision/ColPlayerWeed.java:39:	Parameter 'player' is not assigned and could be declared final
+src/collision/ColPlayerWeed.java:39:	Parameter 'weed' is not assigned and could be declared final
+src/controller/MowerUiController.java:25:	Perhaps 'timeBar' could be replaced by a local variable.
+src/controller/MowerUiController.java:129:	Parameter 'tpf' is not assigned and could be declared final
+src/controller/PaletteChangingControl.java:25:	Private field 'texture' could be made final; it is only initialized in the declaration or constructor.
+src/controller/PaletteChangingControl.java:33:	Parameter 'texture' is not assigned and could be declared final
+src/controller/PaletteChangingControl.java:49:	Avoid using redundant field initializer for 'lastX'
+src/controller/PaletteChangingControl.java:49:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/controller/PaletteChangingControl.java:50:	Avoid using redundant field initializer for 'lastY'
+src/controller/PaletteChangingControl.java:50:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/controller/PaletteChangingControl.java:52:	Avoid using redundant field initializer for 'timeToSwitch'
+src/controller/PaletteChangingControl.java:52:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/controller/PaletteChangingControl.java:53:	Avoid using redundant field initializer for 'spriteColor'
+src/controller/PaletteChangingControl.java:53:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/controller/PaletteChangingControl.java:55:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/controller/PaletteChangingControl.java:55:	Private field 'random' could be made final; it is only initialized in the declaration or constructor.
+src/controller/PaletteChangingControl.java:63:	Parameter 'tpf' is not assigned and could be declared final
+src/controller/PaletteChangingControl.java:71:	Local variable 'dx' could be declared final
+src/controller/PaletteChangingControl.java:72:	Local variable 'dy' could be declared final
+src/controller/PlayerControl.java:39:	Private field 'texture' could be made final; it is only initialized in the declaration or constructor.
+src/controller/PlayerControl.java:40:	Private field 'animIdleY' could be made final; it is only initialized in the declaration or constructor.
+src/controller/PlayerControl.java:40:	Private field 'animWalkY' could be made final; it is only initialized in the declaration or constructor.
+src/controller/PlayerControl.java:66:	Avoid using redundant field initializer for 'speed'
+src/controller/PlayerControl.java:66:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/controller/PlayerControl.java:76:	Parameter 'tpf' is not assigned and could be declared final
+src/controller/PlayerControl.java:117:	Switch statements should have a default label
+src/controller/PlayerControl.java:195:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/controller/PlayerControl.java:203:	Parameter 'dx' is not assigned and could be declared final
+src/controller/PlayerControl.java:203:	Parameter 'dy' is not assigned and could be declared final
+src/controller/PlayerControl.java:204:	Avoid using if statements without curly braces
+src/controller/PlayerControl.java:211:	Local variable 'mag' could be declared final
+src/controller/PlayerControl.java:212:	Local variable 'length' could be declared final
+src/controller/PlayerControl.java:214:	Local variable 'unitX' could be declared final
+src/controller/PlayerControl.java:215:	Local variable 'unitY' could be declared final
+src/factory/MenuFactory.java:36:	Parameter 'app' is not assigned and could be declared final
+src/factory/MenuFactory.java:49:	Parameter 'app' is not assigned and could be declared final
+src/factory/MowerFactory.java:3:	Avoid unused imports such as 'com.almasb.fxgl.entity'
+src/factory/MowerFactory.java:36:	Parameter 'data' is not assigned and could be declared final
+src/factory/MowerFactory.java:37:	Local variable 'view' could be declared final
+src/factory/MowerFactory.java:51:	Parameter 'data' is not assigned and could be declared final
+src/factory/MowerFactory.java:52:	Local variable 'view' could be declared final
+src/factory/MowerFactory.java:66:	Parameter 'data' is not assigned and could be declared final
+src/factory/MowerFactory.java:67:	Local variable 'view' could be declared final
+src/factory/MowerFactory.java:69:	The String literal "Main" appears 7 times in this file; the first occurrence is on line 69
+src/factory/MowerFactory.java:80:	Parameter 'data' is not assigned and could be declared final
+src/factory/MowerFactory.java:82:	Local variable 'view' could be declared final
+src/factory/MowerFactory.java:97:	Parameter 'data' is not assigned and could be declared final
+src/factory/MowerFactory.java:98:	Local variable 'view' could be declared final
+src/factory/MowerFactory.java:114:	Parameter 'data' is not assigned and could be declared final
+src/factory/MowerFactory.java:115:	Local variable 'view' could be declared final
+src/factory/MowerFactory.java:130:	Parameter 'data' is not assigned and could be declared final
+src/factory/MowerFactory.java:131:	Local variable 'view' could be declared final
+src/factory/MowerFactory.java:148:	Parameter 'data' is not assigned and could be declared final
+src/factory/MowerFactory.java:149:	Local variable 'view' could be declared final
+src/factory/MowerFactory.java:163:	Parameter 'data' is not assigned and could be declared final
+src/factory/MowerFactory.java:164:	Local variable 'view' could be declared final
+src/factory/MowerFactory.java:181:	Parameter 'data' is not assigned and could be declared final
+src/factory/MowerFactory.java:182:	Local variable 'view' could be declared final
+src/gamemode/RandomMap.java:15:	Variables that are final and static should be all capitals, 'min' is not all capitals.
+src/gamemode/RandomMap.java:16:	Variables that are final and static should be all capitals, 'max' is not all capitals.
+src/gamemode/RandomMap.java:17:	Variables that are final and static should be all capitals, 'mapWidth' is not all capitals.
+src/gamemode/RandomMap.java:18:	Variables that are final and static should be all capitals, 'mapHeight' is not all capitals.
+src/gamemode/RandomMap.java:23:	Avoid using redundant field initializer for 'positionX'
+src/gamemode/RandomMap.java:26:	Avoid using redundant field initializer for 'ready'
+src/gamemode/RandomMap.java:30:	Variables that are final and static should be all capitals, 'block1' is not all capitals.
+src/gamemode/RandomMap.java:31:	Variables that are final and static should be all capitals, 'block2' is not all capitals.
+src/gamemode/RandomMap.java:32:	Variables that are final and static should be all capitals, 'block3' is not all capitals.
+src/gamemode/RandomMap.java:33:	Variables that are final and static should be all capitals, 'block4' is not all capitals.
+src/gamemode/RandomMap.java:34:	Variables that are final and static should be all capitals, 'block5' is not all capitals.
+src/gamemode/RandomMap.java:35:	Variables that are final and static should be all capitals, 'block6' is not all capitals.
+src/gamemode/RandomMap.java:36:	Variables that are final and static should be all capitals, 'block7' is not all capitals.
+src/gamemode/RandomMap.java:37:	Variables that are final and static should be all capitals, 'block8' is not all capitals.
+src/gamemode/RandomMap.java:38:	Variables that are final and static should be all capitals, 'block9' is not all capitals.
+src/gamemode/RandomMap.java:39:	Variables that are final and static should be all capitals, 'block10' is not all capitals.
+src/gamemode/RandomMap.java:40:	Variables that are final and static should be all capitals, 'block11' is not all capitals.
+src/gamemode/RandomMap.java:41:	Variables that are final and static should be all capitals, 'block12' is not all capitals.
+src/gamemode/RandomMap.java:42:	Variables that are final and static should be all capitals, 'block13' is not all capitals.
+src/gamemode/RandomMap.java:43:	Variables that are final and static should be all capitals, 'block14' is not all capitals.
+src/gamemode/RandomMap.java:44:	Variables that are final and static should be all capitals, 'block15' is not all capitals.
+src/gamemode/RandomMap.java:45:	Variables that are final and static should be all capitals, 'block16' is not all capitals.
+src/gamemode/RandomMap.java:50:	A getX() method which returns a boolean should be named isX()
+src/gamemode/RandomMap.java:146:	Local variable 'randomNum' could be declared final
+src/gamemode/RandomMap.java:147:	Switch statements should have a default label
+src/launcher/Menu.java:33:	No need to import a type that lives in the same package
+src/launcher/Menu.java:49:	Private field 'vbox' could be made final; it is only initialized in the declaration or constructor.
+src/launcher/Menu.java:51:	Private field 'menuBody' could be made final; it is only initialized in the declaration or constructor.
+src/launcher/Menu.java:64:	Parameter 'app' is not assigned and could be declared final
+src/launcher/Menu.java:64:	Parameter 'type' is not assigned and could be declared final
+src/launcher/Menu.java:130:	Parameter 'height' is not assigned and could be declared final
+src/launcher/Menu.java:130:	Parameter 'width' is not assigned and could be declared final
+src/launcher/Menu.java:144:	Parameter 'title' is not assigned and could be declared final
+src/launcher/Menu.java:146:	Local variable 'titleView' could be declared final
+src/launcher/Menu.java:165:	Parameter 'version' is not assigned and could be declared final
+src/launcher/Menu.java:167:	Local variable 'view' could be declared final
+src/launcher/Menu.java:200:	Parameter 'profileName' is not assigned and could be declared final
+src/launcher/Menu.java:203:	Local variable 'view' could be declared final
+src/launcher/Menu.java:225:	Parameter 'menuBox' is not assigned and could be declared final
+src/launcher/Menu.java:242:	Parameter 'content' is not assigned and could be declared final
+src/launcher/Menu.java:259:	Local variable 'tb1' could be declared final
+src/launcher/Menu.java:261:	Local variable 'tb2' could be declared final
+src/launcher/Menu.java:276:	Local variable 'group' could be declared final
+src/launcher/Menu.java:306:	Local variable 'hbox' could be declared final
+src/launcher/Menu.java:327:	Local variable 'btnNew' could be declared final
+src/launcher/Menu.java:328:	Local variable 'btnGamemode' could be declared final
+src/launcher/Menu.java:329:	Local variable 'btnScore' could be declared final
+src/launcher/Menu.java:330:	Local variable 'btnScoreHard' could be declared final
+src/launcher/Menu.java:331:	Local variable 'btnExit' could be declared final
+src/launcher/Menu.java:350:	Local variable 'gson' could be declared final
+src/launcher/Menu.java:354:	Local variable 'br' could be declared final
+src/launcher/Menu.java:358:	Local variable 'ScoreboardListType' could be declared final
+src/launcher/Menu.java:358:	Variables should start with a lowercase character, 'ScoreboardListType' starts with uppercase character.
+src/launcher/Menu.java:359:	Local variable 'scoreboardlist' could be declared final
+src/launcher/Menu.java:360:	Local variable 's' could be declared final
+src/launcher/Menu.java:363:	The String literal "       " appears 4 times in this file; the first occurrence is on line 363
+src/launcher/Menu.java:374:	Local variable 'text' could be declared final
+src/launcher/Menu.java:375:	The String literal "file:src/assets/ui/fonts/sewer.ttf" appears 4 times in this file; the first occurrence is on line 375
+src/launcher/Menu.java:378:	Local variable 'text2' could be declared final
+src/launcher/Menu.java:398:	Local variable 'gson' could be declared final
+src/launcher/Menu.java:402:	Local variable 'br' could be declared final
+src/launcher/Menu.java:406:	Local variable 'ScoreboardListType' could be declared final
+src/launcher/Menu.java:406:	Variables should start with a lowercase character, 'ScoreboardListType' starts with uppercase character.
+src/launcher/Menu.java:407:	Local variable 'scoreboardlist' could be declared final
+src/launcher/Menu.java:408:	Local variable 's' could be declared final
+src/launcher/Menu.java:422:	Local variable 'text' could be declared final
+src/launcher/Menu.java:426:	Local variable 'text2' could be declared final
+src/launcher/Menu.java:443:	Local variable 'btnClassic' could be declared final
+src/launcher/Menu.java:446:	Local variable 'btnHard' could be declared final
+src/launcher/Menu.java:463:	Local variable 'btnResume' could be declared final
+src/launcher/Menu.java:465:	Local variable 'btnExit' could be declared final
+src/launcher/Menu.java:485:	Local variable 'btnControls' could be declared final
+src/launcher/Menu.java:487:	Local variable 'btnAudio' could be declared final
+src/launcher/Menu.java:511:	Parameter 'action' is not assigned and could be declared final
+src/launcher/Menu.java:511:	Parameter 'name' is not assigned and could be declared final
+src/launcher/Menu.java:513:	Local variable 'btn' could be declared final
+src/launcher/Menu.java:538:	Parameter 'contentSupplier' is not assigned and could be declared final
+src/launcher/Menu.java:538:	Parameter 'name' is not assigned and could be declared final
+src/launcher/Menu.java:540:	Local variable 'btn' could be declared final
+src/launcher/MowerApp.java:81:	Avoid using implementation types like 'ArrayList'; use the interface instead
+src/launcher/MowerApp.java:82:	Avoid using implementation types like 'ArrayList'; use the interface instead
+src/launcher/MowerApp.java:87:	Avoid using redundant field initializer for 'index'
+src/launcher/MowerApp.java:92:	Private field 'CMmapSelection' could be made final; it is only initialized in the declaration or constructor.
+src/launcher/MowerApp.java:92:	Variables should start with a lowercase character, 'CMmapSelection' starts with uppercase character.
+src/launcher/MowerApp.java:93:	Avoid using redundant field initializer for 'gameLevel'
+src/launcher/MowerApp.java:94:	Avoid using redundant field initializer for 'gameMode'
+src/launcher/MowerApp.java:95:	Avoid using redundant field initializer for 'gameOver'
+src/launcher/MowerApp.java:95:	Field gameOver has the same name as a method
+src/launcher/MowerApp.java:102:	Parameter 'gameOver' is not assigned and could be declared final
+src/launcher/MowerApp.java:190:	Local variable 'gson' could be declared final
+src/launcher/MowerApp.java:194:	Local variable 'br' could be declared final
+src/launcher/MowerApp.java:197:	Local variable 'ScoreboardListType' could be declared final
+src/launcher/MowerApp.java:197:	Variables should start with a lowercase character, 'ScoreboardListType' starts with uppercase character.
+src/launcher/MowerApp.java:199:	Local variable 'scoreboardlist' could be declared final
+src/launcher/MowerApp.java:207:	Local variable 'br' could be declared final
+src/launcher/MowerApp.java:210:	Local variable 'ScoreboardListType' could be declared final
+src/launcher/MowerApp.java:210:	Variables should start with a lowercase character, 'ScoreboardListType' starts with uppercase character.
+src/launcher/MowerApp.java:212:	Local variable 'scoreboardlist' could be declared final
+src/launcher/MowerApp.java:228:	Parameter 'settings' is not assigned and could be declared final
+src/launcher/MowerApp.java:240:	Fields should be declared at the top of the class, before any method declarations, constructors, initializers or inner classes.
+src/launcher/MowerApp.java:240:	Perhaps 'uiController' could be replaced by a local variable.
+src/launcher/MowerApp.java:253:	Local variable 'ui' could be declared final
+src/launcher/MowerApp.java:256:	Local variable 'brickTexture' could be declared final
+src/launcher/MowerApp.java:263:	The String literal "lives" appears 4 times in this file; the first occurrence is on line 263
+src/launcher/MowerApp.java:264:	The String literal "score" appears 6 times in this file; the first occurrence is on line 264
+src/launcher/MowerApp.java:265:	The String literal "total" appears 4 times in this file; the first occurrence is on line 265
+src/launcher/MowerApp.java:323:	Parameter 'vars' is not assigned and could be declared final
+src/launcher/MowerApp.java:326:	The String literal "gas" appears 4 times in this file; the first occurrence is on line 326
+src/launcher/MowerApp.java:339:	Parameter 'map' is not assigned and could be declared final
+src/launcher/MowerApp.java:340:	Local variable 'factory' could be declared final
+src/launcher/MowerApp.java:342:	Local variable 'parser' could be declared final
+src/launcher/MowerApp.java:343:	Local variable 'level' could be declared final
+src/launcher/MowerApp.java:368:	Local variable 'spPosition' could be declared final
+src/launcher/MowerApp.java:390:	Avoid unnecessary comparisons in boolean expressions
+src/launcher/MowerApp.java:421:	Local variable 'x' could be declared final
+src/launcher/MowerApp.java:422:	Local variable 'y' could be declared final
+src/launcher/MowerApp.java:462:	Avoid unnecessary comparisons in boolean expressions
+src/launcher/MowerApp.java:537:	Local variable 'score' could be declared final
+src/launcher/MowerApp.java:538:	Local variable 'newscore' could be declared final
+src/launcher/MowerApp.java:551:	Parameter 's1' is not assigned and could be declared final
+src/launcher/MowerApp.java:551:	Parameter 's2' is not assigned and could be declared final
+src/launcher/MowerApp.java:556:	Local variable 'gson' could be declared final
+src/launcher/MowerApp.java:557:	Local variable 'json' could be declared final
+src/launcher/MowerApp.java:559:	Local variable 'writer' could be declared final
+src/launcher/MowerApp.java:568:	Local variable 'score' could be declared final
+src/launcher/MowerApp.java:569:	Local variable 'newscore' could be declared final
+src/launcher/MowerApp.java:582:	Parameter 's1' is not assigned and could be declared final
+src/launcher/MowerApp.java:582:	Parameter 's2' is not assigned and could be declared final
+src/launcher/MowerApp.java:587:	Local variable 'gson' could be declared final
+src/launcher/MowerApp.java:588:	Local variable 'json' could be declared final
+src/launcher/MowerApp.java:591:	Local variable 'writer' could be declared final
+src/launcher/MowerApp.java:622:	Local variable 'RM' could be declared final
+src/launcher/MowerApp.java:622:	Variables should start with a lowercase character, 'RM' starts with uppercase character.
+src/launcher/MowerApp.java:634:	Switch statements should have a default label
+src/launcher/MowerApp.java:656:	Parameter 'args' is not assigned and could be declared final
+src/scoreboard/Scoreboard.java:21:	Parameter 'highScore' is not assigned and could be declared final
+src/scoreboard/Scoreboard.java:21:	Parameter 'name' is not assigned and could be declared final
+src/scoreboard/Scoreboard.java:46:	Local variable 'tot' could be declared final
+src/scoreboard/Scoreboard.java:47:	Consider simply returning the value vs storing it in local variable 'tot'
